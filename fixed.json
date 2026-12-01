@@ -12,7 +12,7 @@
       "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
     },
     "version": "1.1.1",
-    "x-n8n-version": "2.50.3"
+    "x-n8n-version": "3.4.1"
   },
   "servers": [
     {
@@ -340,6 +340,217 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          }
+        },
+        "x-required-scope": "agent:delete"
+      }
+    },
+    "/agents/{agentId}/publish": {
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "summary": "Publish an agent",
+        "description": "Publish an agent. Omit versionId to publish the current draft. Send versionId to publish a saved version.\n\nRequires the \u0060agent:publish\u0060 API key scope.",
+        "operationId": "PublishAgent",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "description": "The ID of the agent.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishAgentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPublicDtoGenerated"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessableEntity"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          }
+        },
+        "x-required-scope": "agent:publish"
+      }
+    },
+    "/agents/{agentId}/unpublish": {
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "summary": "Unpublish an agent",
+        "description": "Unpublish an agent. This stops the published version and disconnects its live channels.\n\nRequires the \u0060agent:unpublish\u0060 API key scope.",
+        "operationId": "UnpublishAgent",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "description": "The ID of the agent.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPublicDtoGenerated"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          }
+        },
+        "x-required-scope": "agent:unpublish"
+      }
+    },
+    "/agents/{agentId}/archive": {
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "summary": "Archive an agent",
+        "description": "Soft-deletes an agent by archiving it. Idempotent: archiving an already archived agent returns 200 with the current agent.\n\nRequires the \u0060agent:delete\u0060 API key scope.",
+        "operationId": "ArchiveAgent",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "description": "The ID of the agent.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPublicDtoGenerated"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          }
+        },
+        "x-required-scope": "agent:delete"
+      }
+    },
+    "/agents/{agentId}/unarchive": {
+      "post": {
+        "tags": [
+          "Agent"
+        ],
+        "summary": "Unarchive an agent",
+        "description": "Restores an archived agent.\n\nRequires the \u0060agent:delete\u0060 API key scope.",
+        "operationId": "UnarchiveAgent",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "description": "The ID of the agent.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPublicDtoGenerated"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
           },
           "401": {
             "$ref": "#/components/responses/unauthorized"
@@ -2957,7 +3168,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -3014,7 +3225,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -3083,7 +3294,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -3144,7 +3355,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -3205,7 +3416,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -6105,13 +6316,97 @@
         "x-required-scope": "project:manageMembers"
       }
     },
+    "/promotions/settings": {
+      "get": {
+        "tags": [
+          "Promotions"
+        ],
+        "summary": "Beta: Get the promotion settings",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns who can promote, approve, and apply in their own projects. Instance owners and admins can always do all three.\n\nRequires the \u0060securitySettings:manage\u0060 API key scope.",
+        "operationId": "GetPromotionSettings",
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromotionSettingsPublicDtoGenerated"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "securitySettings:manage"
+      },
+      "put": {
+        "tags": [
+          "Promotions"
+        ],
+        "summary": "Beta: Update the promotion settings",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReplaces who can promote, approve, and apply in their own projects. Send every setting. A \u0060GET\u0060 response can be sent back as the body. Each setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes.\n\nRequires the \u0060securitySettings:manage\u0060 API key scope.",
+        "operationId": "UpdatePromotionSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePromotionSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PromotionSettingsPublicDtoGenerated"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "securitySettings:manage"
+      }
+    },
     "/promotions/providers": {
       "post": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: Create a promotion provider",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCreates a provider and its authentication material. A Git host provider validates authenticated API access before it saves. For GitLab, the service uses n8n as the Git transport username. Its auth.username is optional. The service ignores any supplied username. Plain Git token authentication requires auth.username. An SSH provider returns the generated public key; add it to the remote as a deploy key.\n\nRequires the \u0060promotions:create\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCreates a provider and its authentication material. A Git host provider validates authenticated API access before it saves. For GitLab, the service uses n8n as the Git transport username. Its auth.username is optional. The service ignores any supplied username. Plain Git token authentication requires auth.username. An SSH provider returns the generated public key; add it to the remote as a deploy key.\n\nRequires the \u0060promotions:manageProviders\u0060 API key scope.",
         "operationId": "CreatePromotionProvider",
         "parameters": [
           {
@@ -6175,14 +6470,14 @@
             "x-client-success-response-status": "201"
           }
         },
-        "x-required-scope": "promotions:create"
+        "x-required-scope": "promotions:manageProviders"
       },
       "get": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: List promotion providers",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns a cursor-paginated list of providers, without their public configuration.\n\nRequires the \u0060promotions:list\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns a cursor-paginated list of providers, without their public configuration.\n\nRequires the \u0060promotions:readProviders\u0060 API key scope.",
         "operationId": "GetPromotionProviders",
         "parameters": [
           {
@@ -6219,7 +6514,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:list"
+        "x-required-scope": "promotions:readProviders"
       }
     },
     "/promotions/providers/{promotionProviderId}": {
@@ -6228,7 +6523,7 @@
           "Promotions"
         ],
         "summary": "Beta: Retrieve a promotion provider",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the provider with its public configuration. Secrets are never returned.\n\nRequires the \u0060promotions:read\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the provider with its public configuration. Secrets are never returned.\n\nRequires the \u0060promotions:readProviders\u0060 API key scope.",
         "operationId": "GetPromotionProvider",
         "parameters": [
           {
@@ -6268,14 +6563,14 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:read"
+        "x-required-scope": "promotions:readProviders"
       },
       "put": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: Update a promotion provider",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRenames the provider, and replaces its credentials when \u0060auth\u0060 is sent. A Git host provider can also update its base URL. A different API destination requires \u0060auth\u0060 in the same request. Changed credentials and host settings are validated before they save. If another request changes the credentials or configuration before this update saves, the update returns 409. Reload the provider and try again. For GitLab, the service uses n8n as the Git transport username. Its auth.username is optional. The service ignores any supplied username. Plain Git token authentication requires auth.username. New credentials apply to every environment that uses this provider. The authentication method cannot change. A change of the base URL returns 423 while another operation runs on an environment that uses this provider.\n\nRequires the \u0060promotions:update\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRenames the provider, and replaces its credentials when \u0060auth\u0060 is sent. A Git host provider can also update its base URL. A different API destination requires \u0060auth\u0060 in the same request. Changed credentials and host settings are validated before they save. If another request changes the credentials or configuration before this update saves, the update returns 409. Reload the provider and try again. For GitLab, the service uses n8n as the Git transport username. Its auth.username is optional. The service ignores any supplied username. Plain Git token authentication requires auth.username. New credentials apply to every environment that uses this provider. The authentication method cannot change. A change of the base URL returns 423 while another operation runs on an environment that uses this provider.\n\nRequires the \u0060promotions:manageProviders\u0060 API key scope.",
         "operationId": "UpdatePromotionProvider",
         "parameters": [
           {
@@ -6337,14 +6632,14 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:update"
+        "x-required-scope": "promotions:manageProviders"
       },
       "delete": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: Delete a promotion provider",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nA provider used by an environment cannot be deleted.\n\nRequires the \u0060promotions:delete\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nA provider used by an environment cannot be deleted.\n\nRequires the \u0060promotions:manageProviders\u0060 API key scope.",
         "operationId": "DeletePromotionProvider",
         "parameters": [
           {
@@ -6380,7 +6675,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:delete"
+        "x-required-scope": "promotions:manageProviders"
       }
     },
     "/promotions/providers/{promotionProviderId}/repositories": {
@@ -6389,7 +6684,7 @@
           "Promotions"
         ],
         "summary": "Beta: List repositories of a promotion provider",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLists repositories where the GitLab token identity has at least the Developer role. The token also needs Git write scope for promotions. Protected branches can restrict pushes. Use remoteUrl as an environment remote. Search matches names and namespaces in similarity order. Unfiltered results use ascending repository ID order. The limit is an upper bound. GitLab returns at most 100 items per page. Follow nextCursor even when a page has fewer items than the requested limit. A saved environment is not required. Invalid credentials return an error, not an empty list. If a response is too large, restart the list with a smaller limit and no cursor.\n\nRequires the \u0060promotions:discover\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLists repositories where the GitLab token identity has at least the Developer role. The token also needs Git write scope for promotions. Protected branches can restrict pushes. Use remoteUrl as an environment remote. Search matches names and namespaces in similarity order. Unfiltered results use ascending repository ID order. The limit is an upper bound. GitLab returns at most 100 items per page. Follow nextCursor even when a page has fewer items than the requested limit. A saved environment is not required. Invalid credentials return an error, not an empty list. If a response is too large, restart the list with a smaller limit and no cursor.\n\nRequires the \u0060promotions:manageProviders\u0060 API key scope.",
         "operationId": "GetPromotionProviderRepositories",
         "parameters": [
           {
@@ -6446,7 +6741,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:discover"
+        "x-required-scope": "promotions:manageProviders"
       }
     },
     "/promotions/providers/{promotionProviderId}/repositories/{repositoryId}/branches": {
@@ -6455,7 +6750,7 @@
           "Promotions"
         ],
         "summary": "Beta: List branches of a promotion repository",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLists branches of the selected GitLab repository and identifies its default branch. Pass the URL-encoded fullPath from repository discovery, or the repositoryPath of a saved GitLab environment, as repositoryId. GitLab project IDs are also accepted, but environments do not store them. Supports branch search and cursor pagination. The limit is an upper bound. GitLab returns at most 100 items per page. Follow nextCursor even when a page has fewer items than the requested limit. A saved environment is not required. Invalid credentials and inaccessible repositories return errors, not empty lists. If a response is too large, restart the list with a smaller limit and no cursor.\n\nRequires the \u0060promotions:discover\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLists branches of the selected GitLab repository and identifies its default branch. Pass the URL-encoded fullPath from repository discovery, or the repositoryPath of a saved GitLab environment, as repositoryId. GitLab project IDs are also accepted, but environments do not store them. Supports branch search and cursor pagination. The limit is an upper bound. GitLab returns at most 100 items per page. Follow nextCursor even when a page has fewer items than the requested limit. A saved environment is not required. Invalid credentials and inaccessible repositories return errors, not empty lists. If a response is too large, restart the list with a smaller limit and no cursor.\n\nRequires the \u0060promotions:manageProviders\u0060 API key scope.",
         "operationId": "GetPromotionProviderRepositoryBranches",
         "parameters": [
           {
@@ -6523,7 +6818,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:discover"
+        "x-required-scope": "promotions:manageProviders"
       }
     },
     "/promotions/environments": {
@@ -6532,7 +6827,7 @@
           "Promotions"
         ],
         "summary": "Beta: Create a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCreates an environment for one direction on an existing provider. The settings must match the direction. A GitLab remote URL must belong to the saved provider. The environment stores only the repository path and derives remoteUrl from the current provider base URL. Plain Git environments keep the full remote URL. The instance can have one environment for each direction.\n\nRequires the \u0060promotions:create\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCreates an environment for one direction on an existing provider. The settings must match the direction. A GitLab remote URL must belong to the saved provider. The environment stores only the repository path and derives remoteUrl from the current provider base URL. Plain Git environments keep the full remote URL. The instance can have one environment for each direction.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "CreatePromotionEnvironment",
         "parameters": [
           {
@@ -6599,14 +6894,14 @@
             "x-client-success-response-status": "201"
           }
         },
-        "x-required-scope": "promotions:create"
+        "x-required-scope": "promotions:manageEnvironments"
       },
       "get": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: List promotion environments",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns a cursor-paginated list of environments. Filter by \u0060scope\u0060 and \u0060direction\u0060 for the instance environments, or by \u0060providerId\u0060 to see which environments a provider edit affects.\n\nRequires the \u0060promotions:list\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns a cursor-paginated list of environments. Filter by \u0060scope\u0060 and \u0060direction\u0060 for the instance environments, or by \u0060providerId\u0060 to see which environments a provider edit affects.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
         "operationId": "GetPromotionEnvironments",
         "parameters": [
           {
@@ -6666,7 +6961,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:list"
+        "x-required-scope": "promotions:readEnvironments"
       }
     },
     "/promotions/environments/{promotionEnvironmentId}": {
@@ -6675,7 +6970,7 @@
           "Promotions"
         ],
         "summary": "Beta: Retrieve a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the environment with its provider summary and the state of its local checkout.\n\nRequires the \u0060promotions:read\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the environment with its provider summary and the state of its local checkout.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
         "operationId": "GetPromotionEnvironment",
         "parameters": [
           {
@@ -6716,14 +7011,14 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:read"
+        "x-required-scope": "promotions:readEnvironments"
       },
       "put": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: Update a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nUpdates the name, provider, remote, or settings. A remote replaces the whole saved remote, and settings replace the whole saved settings. The settings must match the direction of the environment, so \u0060createBranchOnPromotion\u0060 is always required for Promote. GitLab environments store a repository path and derive remoteUrl from the provider. Plain Git environments keep the full remote URL. A new provider type or repository closes the open promotion reviews of the environment in n8n. Their merge requests stay open on the Git host. If the provider changes during the update, the update returns 409. Reload the environment and try again. Direction and scope cannot change. A change of the remote, provider, or branch returns 423 while another operation runs on the environment.\n\nRequires the \u0060promotions:update\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nUpdates the name, provider, remote, or settings. A remote replaces the whole saved remote, and settings replace the whole saved settings. The settings must match the direction of the environment, so \u0060createBranchOnPromotion\u0060 is always required for Promote. GitLab environments store a repository path and derive remoteUrl from the provider. Plain Git environments keep the full remote URL. A new provider type or repository closes the open promotion reviews of the environment in n8n. Their merge requests stay open on the Git host. If the provider changes during the update, the update returns 409. Reload the environment and try again. Direction and scope cannot change. A change of the remote, provider, or branch returns 423 while another operation runs on the environment.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "UpdatePromotionEnvironment",
         "parameters": [
           {
@@ -6786,14 +7081,14 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:update"
+        "x-required-scope": "promotions:manageEnvironments"
       },
       "delete": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: Delete a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nDeletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:delete\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nDeletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "DeletePromotionEnvironment",
         "parameters": [
           {
@@ -6830,7 +7125,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:delete"
+        "x-required-scope": "promotions:manageEnvironments"
       }
     },
     "/promotions/environments/{promotionEnvironmentId}/connect": {
@@ -6839,7 +7134,7 @@
           "Promotions"
         ],
         "summary": "Beta: Connect an environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nPrepares the environment on the instance that handles the request. For a Git provider, this clones the configured branch into local storage. Safe to call repeatedly. This call is optional: other operations prepare the environment when they need it. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:connect\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nPrepares the environment on the instance that handles the request. For a Git provider, this clones the configured branch into local storage. Safe to call repeatedly. This call is optional: other operations prepare the environment when they need it. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "ConnectPromotionCheckout",
         "parameters": [
           {
@@ -6895,7 +7190,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:connect"
+        "x-required-scope": "promotions:manageEnvironments"
       }
     },
     "/promotions/environments/{promotionEnvironmentId}/disconnect": {
@@ -6904,7 +7199,7 @@
           "Promotions"
         ],
         "summary": "Beta: Remove an environment\u0027s local checkout",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRemoves the local checkout on this instance, asks the other main instances to remove theirs, and keeps the environment, its credentials, and the trusted SSH host keys. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:connect\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRemoves the local checkout on this instance, asks the other main instances to remove theirs, and keeps the environment, its credentials, and the trusted SSH host keys. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "DisconnectPromotionCheckout",
         "parameters": [
           {
@@ -6948,7 +7243,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:connect"
+        "x-required-scope": "promotions:manageEnvironments"
       }
     },
     "/promotions/environments/{promotionEnvironmentId}/projects": {
@@ -6957,7 +7252,7 @@
           "Promotions"
         ],
         "summary": "Beta: List projects linked to a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRequires the \u0060promotions:read\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
         "operationId": "GetPromotionEnvironmentProjects",
         "parameters": [
           {
@@ -6998,7 +7293,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:read"
+        "x-required-scope": "promotions:readEnvironments"
       }
     },
     "/promotions/environments/{promotionEnvironmentId}/missing-projects": {
@@ -7007,7 +7302,7 @@
           "Promotions"
         ],
         "summary": "Beta: List package projects that are missing on this instance",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReads the package at the Apply branch tip and returns its team projects whose IDs do not exist on this instance. Projects are matched by ID, not by name. An ID that a personal project uses counts as existing. Create each project with \u0060POST /projects\u0060, using the returned id, name, icon, description, and customTelemetryTags. The new project is empty, and the caller becomes its project admin. Then use the project Apply flow to apply its resources. An empty \u0060data\u0060 means that no setup is needed. \u0060git\u0060 is null when the branch has no package yet. Requires an Apply environment with instance scope.\n\nRequires the \u0060promotions:read\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReads the package at the Apply branch tip and returns its team projects whose IDs do not exist on this instance. Projects are matched by ID, not by name. An ID that a personal project uses counts as existing. Create each project with \u0060POST /projects\u0060, using the returned id, name, icon, description, and customTelemetryTags. The new project is empty, and the caller becomes its project admin. Then use the project Apply flow to apply its resources. An empty \u0060data\u0060 means that no setup is needed. \u0060git\u0060 is null when the branch has no package yet. Requires an Apply environment with instance scope.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
         "operationId": "GetPromotionEnvironmentMissingProjects",
         "parameters": [
           {
@@ -7054,7 +7349,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:read"
+        "x-required-scope": "promotions:readEnvironments"
       }
     },
     "/promotions/environments/{promotionEnvironmentId}/projects/{projectId}": {
@@ -7063,7 +7358,7 @@
           "Promotions"
         ],
         "summary": "Beta: Link a project to a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLinks a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment.\n\nRequires the \u0060promotions:manageProjects\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLinks a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "AddProjectToPromotionEnvironment",
         "parameters": [
           {
@@ -7125,14 +7420,14 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:manageProjects"
+        "x-required-scope": "promotions:manageEnvironments"
       },
       "delete": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: Unlink a project from a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRequires the \u0060promotions:manageProjects\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "RemoveProjectFromPromotionEnvironment",
         "parameters": [
           {
@@ -7178,7 +7473,7 @@
             "$ref": "#/components/responses/serviceUnavailable"
           }
         },
-        "x-required-scope": "promotions:manageProjects"
+        "x-required-scope": "promotions:manageEnvironments"
       }
     },
     "/promotions/environments/{promotionEnvironmentId}/promote": {
@@ -7187,7 +7482,7 @@
           "Promotions"
         ],
         "summary": "Beta: Promote all team projects",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nExports every team project, commits it, and pushes to the configured base branch or a new timestamped branch. The response reports the target branch in \u0060git.branchName\u0060. Personal projects are ignored. A workflow on the branch that moved to a personal project is refused with 400, because the destination would delete it. A workflow or folder on the branch that moved to another team project is refused with 400 while its old project still exists, because Apply can\u0027t move it between projects. Requires a Promote environment with instance scope. The API key also needs variable:list when the workflows reference variables. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nExports every team project, commits it, and pushes to the configured base branch or a new timestamped branch. The response reports the target branch in \u0060git.branchName\u0060. Personal projects are ignored. A workflow on the branch that moved to a personal project is refused with 400, because the destination would delete it. A workflow or folder on the branch that moved to another team project is refused with 400 while its old project still exists, because Apply can\u0027t move it between projects. Requires a Promote environment with instance scope. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
         "operationId": "PromotePackage",
         "parameters": [
           {
@@ -7475,7 +7770,7 @@
           "Promotions"
         ],
         "summary": "Beta: Read the content of resources in the whole-instance Apply preview",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the content before and after the change for up to 50 resources of the whole-instance Apply preview. Send the \u0060commitSha\u0060 and the resource \u0060key\u0060 values from the preview. The branch side is read at that commit. The instance side is read now, so a \u0060revision\u0060 that differs from the preview means the resource changed after the preview. A data table that a deleted project owns but no workflow uses has its current content as \u0060before\u0060. \u0060missingKeys\u0060 lists requested resources that neither side holds anymore, and such credentials and variables, which have no content to show. Credential content holds expressions only. Variable values are left out, and \u0060valueHidden\u0060 is true, unless the API key and the user have the variable:list scope.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the content before and after the change for up to 50 resources of the whole-instance Apply preview. Send the \u0060commitSha\u0060 and the resource \u0060key\u0060 values from the preview. The branch side is read at that commit. The instance side is read now, so a \u0060revision\u0060 that differs from the preview means the resource changed after the preview. A data table that a deleted project owns but no workflow uses has its current content as \u0060before\u0060. \u0060missingKeys\u0060 lists requested resources that neither side holds anymore, and such credentials and variables, which have no content to show. Credential content holds expressions only. Variable values are left out, and \u0060valueHidden\u0060 is true, unless the user has the variable:list scope.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
         "operationId": "GetInstanceApplyChangeDetails",
         "parameters": [
           {
@@ -7620,7 +7915,7 @@
           "Promotions"
         ],
         "summary": "Beta: Read the content of changed resources",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the content before and after the change for up to 50 resources of a change preview. Send the \u0060commitSha\u0060 and the resource \u0060key\u0060 values from the preview. The branch side is read at that commit. The instance side is read now, so a \u0060revision\u0060 that differs from the preview means the resource changed after the preview. \u0060missingKeys\u0060 lists requested resources that neither side holds anymore. Credential content holds expressions only. Variable values are left out, and \u0060valueHidden\u0060 is true, unless the API key and the user have the variable:list scope. The key needs the same scope as the preview for that direction.\n\nRequires one of these API key scopes: \u0060promotions:promote\u0060, \u0060promotions:apply\u0060.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the content before and after the change for up to 50 resources of a change preview. Send the \u0060commitSha\u0060 and the resource \u0060key\u0060 values from the preview. The branch side is read at that commit. The instance side is read now, so a \u0060revision\u0060 that differs from the preview means the resource changed after the preview. \u0060missingKeys\u0060 lists requested resources that neither side holds anymore. Credential content holds expressions only. Variable values are left out, and \u0060valueHidden\u0060 is true, unless the role of the user has the variable:list scope. The key needs the same scope as the preview for that direction.\n\nRequires one of these API key scopes: \u0060promotions:promote\u0060, \u0060promotions:apply\u0060.",
         "operationId": "GetPromotionChangeDetails",
         "parameters": [
           {
@@ -7706,7 +8001,7 @@
           "Promotions"
         ],
         "summary": "Beta: Promote a selection of a project\u0027s workflows and folders",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nPromotes a chosen set of a team project\u0027s workflows and folders to the branch of the project\u0027s Promote environment. The project\u0027s own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with \u0027Nothing to promote\u0027 means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project\u0027s change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). The API key also needs variable:list when the workflows reference variables. Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status \u0060preview-changed\u0060 means the project on this instance or its branch changed since that review, and nothing was pushed. Status \u0060promoted\u0060 includes counts and git. Inspect status before reading counts. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nPromotes a chosen set of a team project\u0027s workflows and folders to the branch of the project\u0027s Promote environment. The project\u0027s own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with \u0027Nothing to promote\u0027 means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project\u0027s change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status \u0060preview-changed\u0060 means the project on this instance or its branch changed since that review, and nothing was pushed. Status \u0060promoted\u0060 includes counts and git. Inspect status before reading counts. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
         "operationId": "PromoteProjectSelection",
         "parameters": [
           {
@@ -9931,7 +10226,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -9985,7 +10280,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10040,7 +10335,7 @@
             "$ref": "#/components/responses/notFound"
           },
           "409": {
-            "description": "Conflict, e.g. re-publication blocked by an open workflow review (then \u0060reason\u0060 and \u0060workflowReviewRequestId\u0060 are present), re-publication of a version without an approved review when the instance requires one (then \u0060reason\u0060 is \u0060review_required\u0060 and \u0060versionId\u0060 names the draft), or a webhook path conflict. A blocked re-publication still saves the update as a draft. To save without publishing, set \u0060publishIfActive=false\u0060.",
+            "description": "Conflict, e.g. re-publication blocked by an open workflow review (then \u0060reason\u0060 and \u0060workflowReviewRequestId\u0060 are present), re-publication of a version without an approved review when the instance or the project requires one (then \u0060reason\u0060 is \u0060review_required\u0060 and \u0060versionId\u0060 names the draft), or a webhook path conflict. A blocked re-publication still saves the update as a draft. To save without publishing, set \u0060publishIfActive=false\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10072,7 +10367,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10121,7 +10416,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10167,7 +10462,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10216,7 +10511,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10271,7 +10566,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10311,7 +10606,7 @@
             "$ref": "#/components/responses/notFound"
           },
           "409": {
-            "description": "Conflict, e.g. publication blocked by an open workflow review (then \u0060reason\u0060 and \u0060workflowReviewRequestId\u0060 are present), publication of a version without an approved review when the instance requires one (then \u0060reason\u0060 is \u0060review_required\u0060 and \u0060versionId\u0060 is present), or a webhook path conflict.",
+            "description": "Conflict, e.g. publication blocked by an open workflow review (then \u0060reason\u0060 and \u0060workflowReviewRequestId\u0060 are present), publication of a version without an approved review when the instance or the project requires one (then \u0060reason\u0060 is \u0060review_required\u0060 and \u0060versionId\u0060 is present), or a webhook path conflict.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10342,7 +10637,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10388,7 +10683,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10428,7 +10723,7 @@
             "$ref": "#/components/responses/notFound"
           },
           "409": {
-            "description": "Conflict, e.g. publication blocked by an open workflow review (then \u0060reason\u0060 and \u0060workflowReviewRequestId\u0060 are present), publication of a version without an approved review when the instance requires one (then \u0060reason\u0060 is \u0060review_required\u0060 and \u0060versionId\u0060 is present), or a webhook path conflict.",
+            "description": "Conflict, e.g. publication blocked by an open workflow review (then \u0060reason\u0060 and \u0060workflowReviewRequestId\u0060 are present), publication of a version without an approved review when the instance or the project requires one (then \u0060reason\u0060 is \u0060review_required\u0060 and \u0060versionId\u0060 is present), or a webhook path conflict.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10460,7 +10755,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10513,7 +10808,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10562,7 +10857,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10571,7 +10866,7 @@
           {
             "name": "workflowVersionId",
             "in": "path",
-            "description": "The ID of the workflow version.",
+            "description": "The ID of the workflow version",
             "required": true,
             "schema": {
               "type": "string"
@@ -10617,7 +10912,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10664,7 +10959,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10732,7 +11027,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10784,7 +11079,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10852,7 +11147,7 @@
           {
             "name": "workflowId",
             "in": "path",
-            "description": "The ID of the workflow.",
+            "description": "The ID of the workflow",
             "required": true,
             "schema": {
               "type": "string"
@@ -10861,7 +11156,7 @@
           {
             "name": "workflowVersionId",
             "in": "path",
-            "description": "The ID of the workflow version.",
+            "description": "The ID of the workflow version",
             "required": true,
             "schema": {
               "type": "string"
@@ -11946,6 +12241,25 @@
         "additionalProperties": false,
         "description": "The OpenTelemetry configuration, matching the fields exposed in the UI. On a write this is a full replacement: every field must be provided, except \u0060exporterProtocol\u0060, which defaults to \u0060http/protobuf\u0060 when omitted, and \u0060emitWorkflowStartSpan\u0060 and \u0060emitNodeStartSpan\u0060, which default to \u0060false\u0060 when omitted. Fields managed declaratively via environment variables are returned with their effective value. A write can repeat these values, but changing them returns 409."
       },
+      "PromotionSettingsPublicDtoGenerated": {
+        "required": [
+          "whoCanPromote",
+          "whoCanApprove",
+          "whoCanApply"
+        ],
+        "type": "object",
+        "properties": {
+          "whoCanPromote": {
+            "$ref": "#/components/schemas/PromotionSettingsPublicDtoGeneratedWhoCanPromote"
+          },
+          "whoCanApprove": {
+            "$ref": "#/components/schemas/PromotionSettingsPublicDtoGeneratedWhoCanApprove"
+          },
+          "whoCanApply": {
+            "$ref": "#/components/schemas/PromotionSettingsPublicDtoGeneratedWhoCanApply"
+          }
+        }
+      },
       "PromotionProviderPublicDtoGenerated": {
         "required": [
           "id",
@@ -12198,7 +12512,7 @@
           },
           "selectable": {
             "type": "boolean",
-            "description": "Whether the resource can be selected for Promote or Apply: a workflow, or a project or folder that is added or modified. Credentials, data tables, variables and tags come with the workflows that use them."
+            "description": "Whether the resource can be selected for Promote or Apply: a workflow, a project or folder that is added or modified, or on Promote a credential that the project owns and that is added or modified. Other credentials, data tables, variables and tags come with the workflows that use them."
           },
           "movedToProject": {
             "$ref": "#/components/schemas/PromotionResourceGeneratedMovedToProject"
@@ -19406,6 +19720,17 @@
           }
         }
       },
+      "PublishAgentRequest": {
+        "type": "object",
+        "properties": {
+          "versionId": {
+            "minLength": 1,
+            "type": "string",
+            "description": "The saved version to publish. Omit this field to publish the current draft."
+          }
+        },
+        "additionalProperties": false
+      },
       "ListAiPreferences200Response": {
         "required": [
           "data",
@@ -22161,6 +22486,26 @@
           }
         }
       },
+      "UpdatePromotionSettingsRequest": {
+        "required": [
+          "whoCanPromote",
+          "whoCanApprove",
+          "whoCanApply"
+        ],
+        "type": "object",
+        "properties": {
+          "whoCanPromote": {
+            "$ref": "#/components/schemas/UpdatePromotionSettingsRequestWhoCanPromote"
+          },
+          "whoCanApprove": {
+            "$ref": "#/components/schemas/UpdatePromotionSettingsRequestWhoCanApprove"
+          },
+          "whoCanApply": {
+            "$ref": "#/components/schemas/UpdatePromotionSettingsRequestWhoCanApply"
+          }
+        },
+        "additionalProperties": false
+      },
       "CreatePromotionProviderRequest": {
         "required": [
           "name",
@@ -22651,6 +22996,15 @@
               "type": "string"
             },
             "description": "Folders of the project to promote. Promote writes a selected folder with its current name and place, even when it is empty."
+          },
+          "credentialIds": {
+            "type": "array",
+            "items": {
+              "maxLength": 36,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Credentials that the project owns, to promote without a selected workflow that uses them. Promote writes a credential under the folder of its owner project. It never writes secret values."
           },
           "commitMessage": {
             "maxLength": 1000,
@@ -24399,11 +24753,11 @@
           },
           "name": {
             "type": "string",
-            "description": "Optional name for the workflow version during publication."
+            "description": "Optional name for the workflow version during publication"
           },
           "description": {
             "type": "string",
-            "description": "Optional description for the workflow version during publication."
+            "description": "Optional description for the workflow version during publication"
           }
         }
       },
@@ -32329,8 +32683,8 @@
                   "workflowId": "1",
                   "workflowName": "My Workflow",
                   "nodeId": "51eb5852-ce0b-4806-b4ff-e41322a4041a",
-                  "nodeName": "Ready Binary file",
-                  "nodeType": "n8n-nodes-base.readBinaryFile"
+                  "nodeName": "Spreadsheet File",
+                  "nodeType": "n8n-nodes-base.spreadsheetFile"
                 }
               ]
             }
@@ -37920,7 +38274,8 @@
           "ui",
           "aia",
           "mcp",
-          "api"
+          "api",
+          "import"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -37942,6 +38297,10 @@
             {
               "value": "api",
               "name": "Api"
+            },
+            {
+              "value": "import",
+              "name": "Import"
             }
           ]
         }
@@ -38150,6 +38509,87 @@
             {
               "value": "grpc",
               "name": "Grpc"
+            }
+          ]
+        }
+      },
+      "PromotionSettingsPublicDtoGeneratedWhoCanPromote": {
+        "enum": [
+          "instanceAdmins",
+          "projectAdmins",
+          "projectAdminsAndEditors"
+        ],
+        "type": "string",
+        "description": "Who can promote a project and see its promotion reviews. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
+        "x-ms-enum": {
+          "name": "PromotionSettingsPublicDtoGeneratedWhoCanPromote",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instanceAdmins",
+              "name": "InstanceAdmins"
+            },
+            {
+              "value": "projectAdmins",
+              "name": "ProjectAdmins"
+            },
+            {
+              "value": "projectAdminsAndEditors",
+              "name": "ProjectAdminsAndEditors"
+            }
+          ]
+        }
+      },
+      "PromotionSettingsPublicDtoGeneratedWhoCanApprove": {
+        "enum": [
+          "instanceAdmins",
+          "projectAdmins",
+          "projectAdminsAndEditors"
+        ],
+        "type": "string",
+        "description": "Who can see and approve the promotion reviews of a project. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
+        "x-ms-enum": {
+          "name": "PromotionSettingsPublicDtoGeneratedWhoCanApprove",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instanceAdmins",
+              "name": "InstanceAdmins"
+            },
+            {
+              "value": "projectAdmins",
+              "name": "ProjectAdmins"
+            },
+            {
+              "value": "projectAdminsAndEditors",
+              "name": "ProjectAdminsAndEditors"
+            }
+          ]
+        }
+      },
+      "PromotionSettingsPublicDtoGeneratedWhoCanApply": {
+        "enum": [
+          "instanceAdmins",
+          "projectAdmins",
+          "projectAdminsAndEditors"
+        ],
+        "type": "string",
+        "description": "Who can apply changes into a project. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
+        "x-ms-enum": {
+          "name": "PromotionSettingsPublicDtoGeneratedWhoCanApply",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instanceAdmins",
+              "name": "InstanceAdmins"
+            },
+            {
+              "value": "projectAdmins",
+              "name": "ProjectAdmins"
+            },
+            {
+              "value": "projectAdminsAndEditors",
+              "name": "ProjectAdminsAndEditors"
             }
           ]
         }
@@ -44088,6 +44528,87 @@
           ]
         }
       },
+      "UpdatePromotionSettingsRequestWhoCanPromote": {
+        "enum": [
+          "instanceAdmins",
+          "projectAdmins",
+          "projectAdminsAndEditors"
+        ],
+        "type": "string",
+        "description": "Who can promote a project and see its promotion reviews. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
+        "x-ms-enum": {
+          "name": "UpdatePromotionSettingsRequestWhoCanPromote",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instanceAdmins",
+              "name": "InstanceAdmins"
+            },
+            {
+              "value": "projectAdmins",
+              "name": "ProjectAdmins"
+            },
+            {
+              "value": "projectAdminsAndEditors",
+              "name": "ProjectAdminsAndEditors"
+            }
+          ]
+        }
+      },
+      "UpdatePromotionSettingsRequestWhoCanApprove": {
+        "enum": [
+          "instanceAdmins",
+          "projectAdmins",
+          "projectAdminsAndEditors"
+        ],
+        "type": "string",
+        "description": "Who can see and approve the promotion reviews of a project. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
+        "x-ms-enum": {
+          "name": "UpdatePromotionSettingsRequestWhoCanApprove",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instanceAdmins",
+              "name": "InstanceAdmins"
+            },
+            {
+              "value": "projectAdmins",
+              "name": "ProjectAdmins"
+            },
+            {
+              "value": "projectAdminsAndEditors",
+              "name": "ProjectAdminsAndEditors"
+            }
+          ]
+        }
+      },
+      "UpdatePromotionSettingsRequestWhoCanApply": {
+        "enum": [
+          "instanceAdmins",
+          "projectAdmins",
+          "projectAdminsAndEditors"
+        ],
+        "type": "string",
+        "description": "Who can apply changes into a project. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
+        "x-ms-enum": {
+          "name": "UpdatePromotionSettingsRequestWhoCanApply",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instanceAdmins",
+              "name": "InstanceAdmins"
+            },
+            {
+              "value": "projectAdmins",
+              "name": "ProjectAdmins"
+            },
+            {
+              "value": "projectAdminsAndEditors",
+              "name": "ProjectAdminsAndEditors"
+            }
+          ]
+        }
+      },
       "CreatePromotionProviderRequestType": {
         "enum": [
           "git",
@@ -45080,7 +45601,8 @@
           "ui",
           "aia",
           "mcp",
-          "api"
+          "api",
+          "import"
         ],
         "type": "string",
         "x-ms-enum": {
@@ -45102,6 +45624,10 @@
             {
               "value": "api",
               "name": "Api"
+            },
+            {
+              "value": "import",
+              "name": "Import"
             }
           ]
         }
@@ -49916,7 +50442,7 @@
           "false"
         ],
         "type": "string",
-        "description": "Set to \u0060true\u0060 to add \u0060parentFolder\u0060 to each workflow. \u0060parentFolder\u0060 holds the folder \u0060id\u0060, or is \u0060null\u0060 at the project root.",
+        "description": "Whether to add \u0060parentFolder\u0060 to each workflow. \u0060parentFolder\u0060 holds the ID of the folder that contains the workflow, or is \u0060null\u0060 at the project root.",
         "x-ms-enum": {
           "name": "GetWorkflowsIncludeParentFolderParameter",
           "modelAsString": false,

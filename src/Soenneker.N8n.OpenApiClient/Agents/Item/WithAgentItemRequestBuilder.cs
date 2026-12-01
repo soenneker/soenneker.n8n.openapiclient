@@ -3,6 +3,10 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.N8n.OpenApiClient.Agents.Item.Archive;
+using Soenneker.N8n.OpenApiClient.Agents.Item.Publish;
+using Soenneker.N8n.OpenApiClient.Agents.Item.Unarchive;
+using Soenneker.N8n.OpenApiClient.Agents.Item.Unpublish;
 using Soenneker.N8n.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +21,26 @@ namespace Soenneker.N8n.OpenApiClient.Agents.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WithAgentItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The archive property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Agents.Item.Archive.ArchiveRequestBuilder Archive
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Archive.ArchiveRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The publish property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Agents.Item.Publish.PublishRequestBuilder Publish
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Publish.PublishRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The unarchive property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Agents.Item.Unarchive.UnarchiveRequestBuilder Unarchive
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Unarchive.UnarchiveRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The unpublish property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Agents.Item.Unpublish.UnpublishRequestBuilder Unpublish
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Unpublish.UnpublishRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Agents.Item.WithAgentItemRequestBuilder"/> and sets the default values.
         /// </summary>

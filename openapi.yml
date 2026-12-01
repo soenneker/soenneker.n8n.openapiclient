@@ -10,7 +10,7 @@ info:
     name: Sustainable Use License
     url: https://github.com/n8n-io/n8n/blob/master/LICENSE.md
   version: 1.1.1
-  x-n8n-version: 2.50.3
+  x-n8n-version: 3.4.1
 externalDocs:
   description: n8n API documentation
   url: https://docs.n8n.io/api/
@@ -552,8 +552,8 @@ paths:
                                   workflowId: '1'
                                   workflowName: My Workflow
                                   nodeId: 51eb5852-ce0b-4806-b4ff-e41322a4041a
-                                  nodeName: Ready Binary file
-                                  nodeType: n8n-nodes-base.readBinaryFile
+                                  nodeName: Spreadsheet File
+                                  nodeType: n8n-nodes-base.spreadsheetFile
                       Nodes Risk Report:
                         type: object
                         properties:
@@ -1263,6 +1263,161 @@ paths:
           $ref: '#/components/responses/notFound'
         '429':
           $ref: '#/components/responses/tooManyRequests'
+  /agents/{agentId}/publish:
+    post:
+      operationId: publishAgent
+      tags:
+        - Agent
+      summary: Publish an agent
+      description: |-
+        Publish an agent. Omit versionId to publish the current draft. Send versionId to publish a saved version.
+
+        Requires the `agent:publish` API key scope.
+      x-required-scope: agent:publish
+      parameters:
+        - schema:
+            type: string
+          required: true
+          description: The ID of the agent.
+          name: agentId
+          in: path
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                versionId:
+                  type: string
+                  minLength: 1
+                  description: The saved version to publish. Omit this field to publish the current draft.
+              additionalProperties: false
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/agentPublicDto.generated'
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '409':
+          $ref: '#/components/responses/conflict'
+        '415':
+          $ref: '#/components/responses/unsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/unprocessableEntity'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+  /agents/{agentId}/unpublish:
+    post:
+      operationId: unpublishAgent
+      tags:
+        - Agent
+      summary: Unpublish an agent
+      description: |-
+        Unpublish an agent. This stops the published version and disconnects its live channels.
+
+        Requires the `agent:unpublish` API key scope.
+      x-required-scope: agent:unpublish
+      parameters:
+        - schema:
+            type: string
+          required: true
+          description: The ID of the agent.
+          name: agentId
+          in: path
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/agentPublicDto.generated'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '409':
+          $ref: '#/components/responses/conflict'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+  /agents/{agentId}/archive:
+    post:
+      operationId: archiveAgent
+      tags:
+        - Agent
+      summary: Archive an agent
+      description: |-
+        Soft-deletes an agent by archiving it. Idempotent: archiving an already archived agent returns 200 with the current agent.
+
+        Requires the `agent:delete` API key scope.
+      x-required-scope: agent:delete
+      parameters:
+        - schema:
+            type: string
+          required: true
+          description: The ID of the agent.
+          name: agentId
+          in: path
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/agentPublicDto.generated'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+  /agents/{agentId}/unarchive:
+    post:
+      operationId: unarchiveAgent
+      tags:
+        - Agent
+      summary: Unarchive an agent
+      description: |-
+        Restores an archived agent.
+
+        Requires the `agent:delete` API key scope.
+      x-required-scope: agent:delete
+      parameters:
+        - schema:
+            type: string
+          required: true
+          description: The ID of the agent.
+          name: agentId
+          in: path
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/agentPublicDto.generated'
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
   /ai-preferences:
     get:
       operationId: listAiPreferences
@@ -1329,6 +1484,7 @@ paths:
                             - aia
                             - mcp
                             - api
+                            - import
                         createdAt:
                           type: string
                         updatedAt:
@@ -4806,7 +4962,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
         - schema:
@@ -4927,7 +5083,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -4987,7 +5143,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
         - schema:
@@ -5089,7 +5245,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
         - schema:
@@ -5203,7 +5359,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
         - schema:
@@ -10800,6 +10956,98 @@ paths:
           $ref: '#/components/responses/notFound'
         '429':
           $ref: '#/components/responses/tooManyRequests'
+  /promotions/settings:
+    get:
+      operationId: getPromotionSettings
+      tags:
+        - Promotions
+      summary: 'Beta: Get the promotion settings'
+      description: |-
+        **Beta** — breaking changes may still occur without major version bump.
+
+        Returns who can promote, approve, and apply in their own projects. Instance owners and admins can always do all three.
+
+        Requires the `securitySettings:manage` API key scope.
+      x-required-scope: securitySettings:manage
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/promotionSettingsPublicDto.generated'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+        '503':
+          $ref: '#/components/responses/serviceUnavailable'
+    put:
+      operationId: updatePromotionSettings
+      tags:
+        - Promotions
+      summary: 'Beta: Update the promotion settings'
+      description: |-
+        **Beta** — breaking changes may still occur without major version bump.
+
+        Replaces who can promote, approve, and apply in their own projects. Send every setting. A `GET` response can be sent back as the body. Each setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes.
+
+        Requires the `securitySettings:manage` API key scope.
+      x-required-scope: securitySettings:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                whoCanPromote:
+                  type: string
+                  enum:
+                    - instanceAdmins
+                    - projectAdmins
+                    - projectAdminsAndEditors
+                  description: 'Who can promote a project and see its promotion reviews. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
+                whoCanApprove:
+                  type: string
+                  enum:
+                    - instanceAdmins
+                    - projectAdmins
+                    - projectAdminsAndEditors
+                  description: 'Who can see and approve the promotion reviews of a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
+                whoCanApply:
+                  type: string
+                  enum:
+                    - instanceAdmins
+                    - projectAdmins
+                    - projectAdminsAndEditors
+                  description: 'Who can apply changes into a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
+              required:
+                - whoCanPromote
+                - whoCanApprove
+                - whoCanApply
+              additionalProperties: false
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/promotionSettingsPublicDto.generated'
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '415':
+          $ref: '#/components/responses/unsupportedMediaType'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+        '503':
+          $ref: '#/components/responses/serviceUnavailable'
   /promotions/providers:
     post:
       operationId: createPromotionProvider
@@ -10811,8 +11059,8 @@ paths:
 
         Creates a provider and its authentication material. A Git host provider validates authenticated API access before it saves. For GitLab, the service uses n8n as the Git transport username. Its auth.username is optional. The service ignores any supplied username. Plain Git token authentication requires auth.username. An SSH provider returns the generated public key; add it to the remote as a deploy key.
 
-        Requires the `promotions:create` API key scope.
-      x-required-scope: promotions:create
+        Requires the `promotions:manageProviders` API key scope.
+      x-required-scope: promotions:manageProviders
       parameters:
         - $ref: '#/components/parameters/idempotencyKey'
       requestBody:
@@ -10999,8 +11247,8 @@ paths:
 
         Returns a cursor-paginated list of providers, without their public configuration.
 
-        Requires the `promotions:list` API key scope.
-      x-required-scope: promotions:list
+        Requires the `promotions:readProviders` API key scope.
+      x-required-scope: promotions:readProviders
       parameters:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/cursor'
@@ -11073,8 +11321,8 @@ paths:
 
         Returns the provider with its public configuration. Secrets are never returned.
 
-        Requires the `promotions:read` API key scope.
-      x-required-scope: promotions:read
+        Requires the `promotions:readProviders` API key scope.
+      x-required-scope: promotions:readProviders
       parameters:
         - schema:
             type: string
@@ -11109,8 +11357,8 @@ paths:
 
         Renames the provider, and replaces its credentials when `auth` is sent. A Git host provider can also update its base URL. A different API destination requires `auth` in the same request. Changed credentials and host settings are validated before they save. If another request changes the credentials or configuration before this update saves, the update returns 409. Reload the provider and try again. For GitLab, the service uses n8n as the Git transport username. Its auth.username is optional. The service ignores any supplied username. Plain Git token authentication requires auth.username. New credentials apply to every environment that uses this provider. The authentication method cannot change. A change of the base URL returns 423 while another operation runs on an environment that uses this provider.
 
-        Requires the `promotions:update` API key scope.
-      x-required-scope: promotions:update
+        Requires the `promotions:manageProviders` API key scope.
+      x-required-scope: promotions:manageProviders
       parameters:
         - schema:
             type: string
@@ -11213,8 +11461,8 @@ paths:
 
         A provider used by an environment cannot be deleted.
 
-        Requires the `promotions:delete` API key scope.
-      x-required-scope: promotions:delete
+        Requires the `promotions:manageProviders` API key scope.
+      x-required-scope: promotions:manageProviders
       parameters:
         - schema:
             type: string
@@ -11248,8 +11496,8 @@ paths:
 
         Lists repositories where the GitLab token identity has at least the Developer role. The token also needs Git write scope for promotions. Protected branches can restrict pushes. Use remoteUrl as an environment remote. Search matches names and namespaces in similarity order. Unfiltered results use ascending repository ID order. The limit is an upper bound. GitLab returns at most 100 items per page. Follow nextCursor even when a page has fewer items than the requested limit. A saved environment is not required. Invalid credentials return an error, not an empty list. If a response is too large, restart the list with a smaller limit and no cursor.
 
-        Requires the `promotions:discover` API key scope.
-      x-required-scope: promotions:discover
+        Requires the `promotions:manageProviders` API key scope.
+      x-required-scope: promotions:manageProviders
       parameters:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/cursor'
@@ -11324,8 +11572,8 @@ paths:
 
         Lists branches of the selected GitLab repository and identifies its default branch. Pass the URL-encoded fullPath from repository discovery, or the repositoryPath of a saved GitLab environment, as repositoryId. GitLab project IDs are also accepted, but environments do not store them. Supports branch search and cursor pagination. The limit is an upper bound. GitLab returns at most 100 items per page. Follow nextCursor even when a page has fewer items than the requested limit. A saved environment is not required. Invalid credentials and inaccessible repositories return errors, not empty lists. If a response is too large, restart the list with a smaller limit and no cursor.
 
-        Requires the `promotions:discover` API key scope.
-      x-required-scope: promotions:discover
+        Requires the `promotions:manageProviders` API key scope.
+      x-required-scope: promotions:manageProviders
       parameters:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/cursor'
@@ -11398,8 +11646,8 @@ paths:
 
         Creates an environment for one direction on an existing provider. The settings must match the direction. A GitLab remote URL must belong to the saved provider. The environment stores only the repository path and derives remoteUrl from the current provider base URL. Plain Git environments keep the full remote URL. The instance can have one environment for each direction.
 
-        Requires the `promotions:create` API key scope.
-      x-required-scope: promotions:create
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       parameters:
         - $ref: '#/components/parameters/idempotencyKey'
       requestBody:
@@ -11559,8 +11807,8 @@ paths:
 
         Returns a cursor-paginated list of environments. Filter by `scope` and `direction` for the instance environments, or by `providerId` to see which environments a provider edit affects.
 
-        Requires the `promotions:list` API key scope.
-      x-required-scope: promotions:list
+        Requires the `promotions:readEnvironments` API key scope.
+      x-required-scope: promotions:readEnvironments
       parameters:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/cursor'
@@ -11824,8 +12072,8 @@ paths:
 
         Returns the environment with its provider summary and the state of its local checkout.
 
-        Requires the `promotions:read` API key scope.
-      x-required-scope: promotions:read
+        Requires the `promotions:readEnvironments` API key scope.
+      x-required-scope: promotions:readEnvironments
       parameters:
         - schema:
             type: string
@@ -11861,8 +12109,8 @@ paths:
 
         Updates the name, provider, remote, or settings. A remote replaces the whole saved remote, and settings replace the whole saved settings. The settings must match the direction of the environment, so `createBranchOnPromotion` is always required for Promote. GitLab environments store a repository path and derive remoteUrl from the provider. Plain Git environments keep the full remote URL. A new provider type or repository closes the open promotion reviews of the environment in n8n. Their merge requests stay open on the Git host. If the provider changes during the update, the update returns 409. Reload the environment and try again. Direction and scope cannot change. A change of the remote, provider, or branch returns 423 while another operation runs on the environment.
 
-        Requires the `promotions:update` API key scope.
-      x-required-scope: promotions:update
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       parameters:
         - schema:
             type: string
@@ -11970,8 +12218,8 @@ paths:
 
         Deletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423.
 
-        Requires the `promotions:delete` API key scope.
-      x-required-scope: promotions:delete
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       parameters:
         - schema:
             type: string
@@ -12006,8 +12254,8 @@ paths:
 
         Prepares the environment on the instance that handles the request. For a Git provider, this clones the configured branch into local storage. Safe to call repeatedly. This call is optional: other operations prepare the environment when they need it. Another operation on the same environment returns 423.
 
-        Requires the `promotions:connect` API key scope.
-      x-required-scope: promotions:connect
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       parameters:
         - $ref: '#/components/parameters/idempotencyKey'
         - schema:
@@ -12053,8 +12301,8 @@ paths:
 
         Removes the local checkout on this instance, asks the other main instances to remove theirs, and keeps the environment, its credentials, and the trusted SSH host keys. Another operation on the same environment returns 423.
 
-        Requires the `promotions:connect` API key scope.
-      x-required-scope: promotions:connect
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       parameters:
         - schema:
             type: string
@@ -12091,8 +12339,8 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Requires the `promotions:read` API key scope.
-      x-required-scope: promotions:read
+        Requires the `promotions:readEnvironments` API key scope.
+      x-required-scope: promotions:readEnvironments
       parameters:
         - schema:
             type: string
@@ -12138,8 +12386,8 @@ paths:
 
         Reads the package at the Apply branch tip and returns its team projects whose IDs do not exist on this instance. Projects are matched by ID, not by name. An ID that a personal project uses counts as existing. Create each project with `POST /projects`, using the returned id, name, icon, description, and customTelemetryTags. The new project is empty, and the caller becomes its project admin. Then use the project Apply flow to apply its resources. An empty `data` means that no setup is needed. `git` is null when the branch has no package yet. Requires an Apply environment with instance scope.
 
-        Requires the `promotions:read` API key scope.
-      x-required-scope: promotions:read
+        Requires the `promotions:readEnvironments` API key scope.
+      x-required-scope: promotions:readEnvironments
       parameters:
         - schema:
             type: string
@@ -12240,8 +12488,8 @@ paths:
 
         Links a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment.
 
-        Requires the `promotions:manageProjects` API key scope.
-      x-required-scope: promotions:manageProjects
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       parameters:
         - $ref: '#/components/parameters/idempotencyKey'
         - schema:
@@ -12300,8 +12548,8 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Requires the `promotions:manageProjects` API key scope.
-      x-required-scope: promotions:manageProjects
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       parameters:
         - schema:
             type: string
@@ -12340,7 +12588,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Exports every team project, commits it, and pushes to the configured base branch or a new timestamped branch. The response reports the target branch in `git.branchName`. Personal projects are ignored. A workflow on the branch that moved to a personal project is refused with 400, because the destination would delete it. A workflow or folder on the branch that moved to another team project is refused with 400 while its old project still exists, because Apply can't move it between projects. Requires a Promote environment with instance scope. The API key also needs variable:list when the workflows reference variables. Another operation on the same environment returns 423.
+        Exports every team project, commits it, and pushes to the configured base branch or a new timestamped branch. The response reports the target branch in `git.branchName`. Personal projects are ignored. A workflow on the branch that moved to a personal project is refused with 400, because the destination would delete it. A workflow or folder on the branch that moved to another team project is refused with 400 while its old project still exists, because Apply can't move it between projects. Requires a Promote environment with instance scope. Another operation on the same environment returns 423.
 
         Requires the `promotions:promote` API key scope.
       x-required-scope: promotions:promote
@@ -12826,7 +13074,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Returns the content before and after the change for up to 50 resources of the whole-instance Apply preview. Send the `commitSha` and the resource `key` values from the preview. The branch side is read at that commit. The instance side is read now, so a `revision` that differs from the preview means the resource changed after the preview. A data table that a deleted project owns but no workflow uses has its current content as `before`. `missingKeys` lists requested resources that neither side holds anymore, and such credentials and variables, which have no content to show. Credential content holds expressions only. Variable values are left out, and `valueHidden` is true, unless the API key and the user have the variable:list scope.
+        Returns the content before and after the change for up to 50 resources of the whole-instance Apply preview. Send the `commitSha` and the resource `key` values from the preview. The branch side is read at that commit. The instance side is read now, so a `revision` that differs from the preview means the resource changed after the preview. A data table that a deleted project owns but no workflow uses has its current content as `before`. `missingKeys` lists requested resources that neither side holds anymore, and such credentials and variables, which have no content to show. Credential content holds expressions only. Variable values are left out, and `valueHidden` is true, unless the user has the variable:list scope.
 
         Requires the `promotions:apply` API key scope.
       x-required-scope: promotions:apply
@@ -13110,7 +13358,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Returns the content before and after the change for up to 50 resources of a change preview. Send the `commitSha` and the resource `key` values from the preview. The branch side is read at that commit. The instance side is read now, so a `revision` that differs from the preview means the resource changed after the preview. `missingKeys` lists requested resources that neither side holds anymore. Credential content holds expressions only. Variable values are left out, and `valueHidden` is true, unless the API key and the user have the variable:list scope. The key needs the same scope as the preview for that direction.
+        Returns the content before and after the change for up to 50 resources of a change preview. Send the `commitSha` and the resource `key` values from the preview. The branch side is read at that commit. The instance side is read now, so a `revision` that differs from the preview means the resource changed after the preview. `missingKeys` lists requested resources that neither side holds anymore. Credential content holds expressions only. Variable values are left out, and `valueHidden` is true, unless the role of the user has the variable:list scope. The key needs the same scope as the preview for that direction.
 
         Requires one of these API key scopes: `promotions:promote`, `promotions:apply`.
       x-required-scope: promotions:promote,promotions:apply
@@ -13191,7 +13439,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Promotes a chosen set of a team project's workflows and folders to the branch of the project's Promote environment. The project's own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with 'Nothing to promote' means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project's change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). The API key also needs variable:list when the workflows reference variables. Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status `preview-changed` means the project on this instance or its branch changed since that review, and nothing was pushed. Status `promoted` includes counts and git. Inspect status before reading counts. Another operation on the same environment returns 423.
+        Promotes a chosen set of a team project's workflows and folders to the branch of the project's Promote environment. The project's own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with 'Nothing to promote' means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project's change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status `preview-changed` means the project on this instance or its branch changed since that review, and nothing was pushed. Status `promoted` includes counts and git. Inspect status before reading counts. Another operation on the same environment returns 423.
 
         Requires the `promotions:promote` API key scope.
       x-required-scope: promotions:promote
@@ -13222,6 +13470,13 @@ paths:
                     minLength: 1
                     maxLength: 36
                   description: Folders of the project to promote. Promote writes a selected folder with its current name and place, even when it is empty.
+                credentialIds:
+                  type: array
+                  items:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
+                  description: Credentials that the project owns, to promote without a selected workflow that uses them. Promote writes a credential under the folder of its owner project. It never writes secret values.
                 commitMessage:
                   type: string
                   minLength: 1
@@ -16695,7 +16950,7 @@ paths:
               - 'true'
               - 'false'
             default: 'false'
-            description: Set to `true` to add `parentFolder` to each workflow. `parentFolder` holds the folder `id`, or is `null` at the project root.
+            description: Whether to add `parentFolder` to each workflow. `parentFolder` holds the ID of the folder that contains the workflow, or is `null` at the project root.
           required: false
           name: includeParentFolder
           in: query
@@ -18497,7 +18752,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
         - schema:
@@ -19183,7 +19438,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
         - schema:
@@ -20312,7 +20567,7 @@ paths:
         '404':
           $ref: '#/components/responses/notFound'
         '409':
-          description: Conflict, e.g. re-publication blocked by an open workflow review (then `reason` and `workflowReviewRequestId` are present), re-publication of a version without an approved review when the instance requires one (then `reason` is `review_required` and `versionId` names the draft), or a webhook path conflict. A blocked re-publication still saves the update as a draft. To save without publishing, set `publishIfActive=false`.
+          description: Conflict, e.g. re-publication blocked by an open workflow review (then `reason` and `workflowReviewRequestId` are present), re-publication of a version without an approved review when the instance or the project requires one (then `reason` is `review_required` and `versionId` names the draft), or a webhook path conflict. A blocked re-publication still saves the update as a draft. To save without publishing, set `publishIfActive=false`.
           content:
             application/json:
               schema:
@@ -20352,7 +20607,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -21004,7 +21259,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -21037,7 +21292,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -21072,7 +21327,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       requestBody:
@@ -21116,7 +21371,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       requestBody:
@@ -21130,10 +21385,10 @@ paths:
                   description: The specific version ID to publish. If not provided, the latest version is used.
                 name:
                   type: string
-                  description: Optional name for the workflow version during publication.
+                  description: Optional name for the workflow version during publication
                 description:
                   type: string
-                  description: Optional description for the workflow version during publication.
+                  description: Optional description for the workflow version during publication
       responses:
         '200':
           description: Operation successful.
@@ -21150,7 +21405,7 @@ paths:
         '404':
           $ref: '#/components/responses/notFound'
         '409':
-          description: Conflict, e.g. publication blocked by an open workflow review (then `reason` and `workflowReviewRequestId` are present), publication of a version without an approved review when the instance requires one (then `reason` is `review_required` and `versionId` is present), or a webhook path conflict.
+          description: Conflict, e.g. publication blocked by an open workflow review (then `reason` and `workflowReviewRequestId` are present), publication of a version without an approved review when the instance or the project requires one (then `reason` is `review_required` and `versionId` is present), or a webhook path conflict.
           content:
             application/json:
               schema:
@@ -21189,7 +21444,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -21223,7 +21478,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       requestBody:
@@ -21257,7 +21512,7 @@ paths:
         '404':
           $ref: '#/components/responses/notFound'
         '409':
-          description: Conflict, e.g. publication blocked by an open workflow review (then `reason` and `workflowReviewRequestId` are present), publication of a version without an approved review when the instance requires one (then `reason` is `review_required` and `versionId` is present), or a webhook path conflict.
+          description: Conflict, e.g. publication blocked by an open workflow review (then `reason` and `workflowReviewRequestId` are present), publication of a version without an approved review when the instance or the project requires one (then `reason` is `review_required` and `versionId` is present), or a webhook path conflict.
           content:
             application/json:
               schema:
@@ -21297,7 +21552,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -21332,7 +21587,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -21405,13 +21660,13 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
         - schema:
             type: string
           required: true
-          description: The ID of the workflow version.
+          description: The ID of the workflow version
           name: workflowVersionId
           in: path
       responses:
@@ -21588,7 +21843,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -21622,7 +21877,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       requestBody:
@@ -21676,7 +21931,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       responses:
@@ -21712,7 +21967,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
       requestBody:
@@ -21798,13 +22053,13 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the workflow.
+          description: The ID of the workflow
           name: workflowId
           in: path
         - schema:
             type: string
           required: true
-          description: The ID of the workflow version.
+          description: The ID of the workflow version
           name: workflowVersionId
           in: path
       responses:
@@ -22194,6 +22449,7 @@ components:
             - aia
             - mcp
             - api
+            - import
         createdAt:
           type: string
         updatedAt:
@@ -25159,6 +25415,34 @@ components:
         - productionExecutionsOnly
       additionalProperties: false
       description: 'The OpenTelemetry configuration, matching the fields exposed in the UI. On a write this is a full replacement: every field must be provided, except `exporterProtocol`, which defaults to `http/protobuf` when omitted, and `emitWorkflowStartSpan` and `emitNodeStartSpan`, which default to `false` when omitted. Fields managed declaratively via environment variables are returned with their effective value. A write can repeat these values, but changing them returns 409.'
+    promotionSettingsPublicDto.generated:
+      type: object
+      properties:
+        whoCanPromote:
+          type: string
+          enum:
+            - instanceAdmins
+            - projectAdmins
+            - projectAdminsAndEditors
+          description: 'Who can promote a project and see its promotion reviews. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
+        whoCanApprove:
+          type: string
+          enum:
+            - instanceAdmins
+            - projectAdmins
+            - projectAdminsAndEditors
+          description: 'Who can see and approve the promotion reviews of a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
+        whoCanApply:
+          type: string
+          enum:
+            - instanceAdmins
+            - projectAdmins
+            - projectAdminsAndEditors
+          description: 'Who can apply changes into a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
+      required:
+        - whoCanPromote
+        - whoCanApprove
+        - whoCanApply
     promotionProviderPublicDto.generated:
       type: object
       properties:
@@ -27239,7 +27523,7 @@ components:
           description: How the operation changes the resource. `unchanged` resources give context, such as a parent folder or a workflow that uses a changed credential.
         selectable:
           type: boolean
-          description: 'Whether the resource can be selected for Promote or Apply: a workflow, or a project or folder that is added or modified. Credentials, data tables, variables and tags come with the workflows that use them.'
+          description: 'Whether the resource can be selected for Promote or Apply: a workflow, a project or folder that is added or modified, or on Promote a credential that the project owns and that is added or modified. Other credentials, data tables, variables and tags come with the workflows that use them.'
         movedToProject:
           type: object
           properties:

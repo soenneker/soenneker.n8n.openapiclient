@@ -99,7 +99,7 @@ namespace Soenneker.N8n.OpenApiClient.Workflows.Item
             get => new global::Soenneker.N8n.OpenApiClient.Workflows.Item.Versions.VersionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.workflows.item.item collection</summary>
-        /// <param name="position">The ID of the workflow version.</param>
+        /// <param name="position">The ID of the workflow version</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Workflows.Item.Item.WithWorkflowVersionItemRequestBuilder"/></returns>
         [Obsolete("")]
         public global::Soenneker.N8n.OpenApiClient.Workflows.Item.Item.WithWorkflowVersionItemRequestBuilder this[string position]

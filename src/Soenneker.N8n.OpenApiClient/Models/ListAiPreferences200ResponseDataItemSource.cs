@@ -24,5 +24,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         #pragma warning disable CS1591
         Api,
         #pragma warning restore CS1591
+        [EnumMember(Value = "import")]
+        #pragma warning disable CS1591
+        Import,
+        #pragma warning restore CS1591
     }
 }

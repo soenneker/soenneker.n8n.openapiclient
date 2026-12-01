@@ -150,7 +150,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceGeneratedRevision Revision { get => _explicitNullValueRevision; set { _explicitNullValueRevision = value; AdditionalData?.Remove("revision"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("revision"); else _explicitNullProperties?.Remove("revision"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceGeneratedRevision _explicitNullValueRevision = default!;
 #endif
-        /// <summary>Whether the resource can be selected for Promote or Apply: a workflow, or a project or folder that is added or modified. Credentials, data tables, variables and tags come with the workflows that use them.</summary>
+        /// <summary>Whether the resource can be selected for Promote or Apply: a workflow, a project or folder that is added or modified, or on Promote a credential that the project owns and that is added or modified. Other credentials, data tables, variables and tags come with the workflows that use them.</summary>
         public bool? Selectable { get => _explicitNullValueSelectable; set { _explicitNullValueSelectable = value; AdditionalData?.Remove("selectable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selectable"); else _explicitNullProperties?.Remove("selectable"); } }
         private bool? _explicitNullValueSelectable = default!;
         /// <summary>The type property</summary>
