@@ -3,22 +3,29 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
+    /// <summary>`fail-policy`: the project exists and `projectConflictPolicy` is `fail`. The import endpoints return only this kind. They report the other kinds as a 403 error: `not-team` (the id belongs to a personal project), `update-forbidden`, `create-forbidden`, and `license` (the license does not allow team projects).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum ImportBlockingIssueGeneratedOneOf14Kind
-    #pragma warning restore CS1591
     {
-        [EnumMember(Value = "parent-mismatch")]
-        #pragma warning disable CS1591
-        ParentMismatch,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "id-in-other-project")]
-        #pragma warning disable CS1591
-        IdInOtherProject,
-        #pragma warning restore CS1591
         [EnumMember(Value = "fail-policy")]
         #pragma warning disable CS1591
         FailPolicy,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "not-team")]
+        #pragma warning disable CS1591
+        NotTeam,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "update-forbidden")]
+        #pragma warning disable CS1591
+        UpdateForbidden,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "create-forbidden")]
+        #pragma warning disable CS1591
+        CreateForbidden,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "license")]
+        #pragma warning disable CS1591
+        License,
         #pragma warning restore CS1591
     }
 }

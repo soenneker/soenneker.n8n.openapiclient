@@ -27,10 +27,14 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("folderIds") is { } nullNodeFolderIds && nullNodeFolderIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FolderIds = null;
             if (parseNode.GetChildNode("includeArchived") is null) { _explicitNullValueIncludeArchived = default!; _explicitNullProperties?.Remove("includeArchived"); }
             else if (parseNode.GetChildNode("includeArchived") is { } nullNodeIncludeArchived && nullNodeIncludeArchived.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeArchived = null;
+            if (parseNode.GetChildNode("includePreferences") is null) { _explicitNullValueIncludePreferences = default!; _explicitNullProperties?.Remove("includePreferences"); }
+            else if (parseNode.GetChildNode("includePreferences") is { } nullNodeIncludePreferences && nullNodeIncludePreferences.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludePreferences = null;
             if (parseNode.GetChildNode("includeTags") is null) { _explicitNullValueIncludeTags = default!; _explicitNullProperties?.Remove("includeTags"); }
             else if (parseNode.GetChildNode("includeTags") is { } nullNodeIncludeTags && nullNodeIncludeTags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeTags = null;
             if (parseNode.GetChildNode("includeVariableValues") is null) { _explicitNullValueIncludeVariableValues = default!; _explicitNullProperties?.Remove("includeVariableValues"); }
             else if (parseNode.GetChildNode("includeVariableValues") is { } nullNodeIncludeVariableValues && nullNodeIncludeVariableValues.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeVariableValues = null;
+            if (parseNode.GetChildNode("preferenceIds") is null) { _explicitNullValuePreferenceIds = default!; _explicitNullProperties?.Remove("preferenceIds"); }
+            else if (parseNode.GetChildNode("preferenceIds") is { } nullNodePreferenceIds && nullNodePreferenceIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreferenceIds = null;
             if (parseNode.GetChildNode("projectIds") is null) { _explicitNullValueProjectIds = default!; _explicitNullProperties?.Remove("projectIds"); }
             else if (parseNode.GetChildNode("projectIds") is { } nullNodeProjectIds && nullNodeProjectIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectIds = null;
             if (parseNode.GetChildNode("versionPolicy") is null) { _explicitNullValueVersionPolicy = default!; _explicitNullProperties?.Remove("versionPolicy"); }
@@ -68,12 +72,25 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>Whether folder exports include archived workflows and project exports include archived workflows and agents. When `false` (default) they are left out. When `true` they travel with `isArchived: true` and are archived on import. Workflows listed in `workflowIds` and agents listed in `agentIds` always export, also when archived.</summary>
         public bool? IncludeArchived { get => _explicitNullValueIncludeArchived; set { _explicitNullValueIncludeArchived = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeArchived"); else _explicitNullProperties?.Remove("includeArchived"); } }
         private bool? _explicitNullValueIncludeArchived = default!;
+        /// <summary>Include the Preferences of selected team or personal projects. Requires projectIds. Defaults to false. Instance and user-scoped Preferences require explicit preferenceIds. Requires package format 2 support on the destination.</summary>
+        public bool? IncludePreferences { get => _explicitNullValueIncludePreferences; set { _explicitNullValueIncludePreferences = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includePreferences"); else _explicitNullProperties?.Remove("includePreferences"); } }
+        private bool? _explicitNullValueIncludePreferences = default!;
         /// <summary>Whether tags assigned to the exported workflows are bundled into the package. When `false`, no tag files, tag references, or tag requirements travel with the package.</summary>
         public bool? IncludeTags { get => _explicitNullValueIncludeTags; set { _explicitNullValueIncludeTags = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeTags"); else _explicitNullProperties?.Remove("includeTags"); } }
         private bool? _explicitNullValueIncludeTags = default!;
         /// <summary>Whether values of variables referenced by the exported entities are bundled into the package. When `false`, variables still travel as name/type files and are listed in the package requirements, but no values travel with the package.</summary>
         public bool? IncludeVariableValues { get => _explicitNullValueIncludeVariableValues; set { _explicitNullValueIncludeVariableValues = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeVariableValues"); else _explicitNullProperties?.Remove("includeVariableValues"); } }
         private bool? _explicitNullValueIncludeVariableValues = default!;
+        /// <summary>Preference IDs to export. Personal Preferences must belong to the caller. Project Preferences can belong to team or personal projects and require project access. Requires aiPreference:export.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<Guid?>? PreferenceIds { get => _explicitNullValuePreferenceIds; set { _explicitNullValuePreferenceIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferenceIds"); else _explicitNullProperties?.Remove("preferenceIds"); } }
+        private List<Guid?>? _explicitNullValuePreferenceIds = default!;
+#nullable restore
+#else
+        public List<Guid?> PreferenceIds { get => _explicitNullValuePreferenceIds; set { _explicitNullValuePreferenceIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferenceIds"); else _explicitNullProperties?.Remove("preferenceIds"); } }
+        private List<Guid?> _explicitNullValuePreferenceIds = default!;
+#endif
         /// <summary>IDs of the projects to include in the exported package. Includes their agents when the agents module is enabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -122,15 +139,17 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "agentIds", n => { AgentIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "credentialExportPolicy", n => { CredentialExportPolicy = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ExportPackageRequestCredentialExportPolicy>(); } },
                 { "dependencyPolicy", n => { DependencyPolicy = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ExportPackageRequestDependencyPolicy>(); } },
                 { "folderIds", n => { FolderIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "includeArchived", n => { IncludeArchived = n.GetBoolValue(); } },
+                { "includePreferences", n => { IncludePreferences = n.GetBoolValue(); } },
                 { "includeTags", n => { IncludeTags = n.GetBoolValue(); } },
                 { "includeVariableValues", n => { IncludeVariableValues = n.GetBoolValue(); } },
+                { "preferenceIds", n => { PreferenceIds = n.GetCollectionOfPrimitiveValues<Guid?>()?.AsList(); } },
                 { "projectIds", n => { ProjectIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "versionPolicy", n => { VersionPolicy = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ExportPackageRequestVersionPolicy>(); } },
                 { "workflowIds", n => { WorkflowIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -148,8 +167,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ExportPackageRequestDependencyPolicy>("dependencyPolicy", DependencyPolicy);
             writer.WriteCollectionOfPrimitiveValues<string>("folderIds", FolderIds);
             writer.WriteBoolValue("includeArchived", IncludeArchived);
+            writer.WriteBoolValue("includePreferences", IncludePreferences);
             writer.WriteBoolValue("includeTags", IncludeTags);
             writer.WriteBoolValue("includeVariableValues", IncludeVariableValues);
+            writer.WriteCollectionOfPrimitiveValues<Guid?>("preferenceIds", PreferenceIds);
             writer.WriteCollectionOfPrimitiveValues<string>("projectIds", ProjectIds);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ExportPackageRequestVersionPolicy>("versionPolicy", VersionPolicy);
             writer.WriteCollectionOfPrimitiveValues<string>("workflowIds", WorkflowIds);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

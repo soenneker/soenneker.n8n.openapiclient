@@ -8,17 +8,21 @@ namespace Soenneker.N8n.OpenApiClient.Models
     public enum ImportBlockingIssueGeneratedOneOf1Kind
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "existing")]
+        [EnumMember(Value = "conflict")]
         #pragma warning disable CS1591
-        Existing,
+        Conflict,
         #pragma warning restore CS1591
-        [EnumMember(Value = "id")]
+        [EnumMember(Value = "forbidden")]
         #pragma warning disable CS1591
-        Id,
+        Forbidden,
         #pragma warning restore CS1591
-        [EnumMember(Value = "task-id")]
+        [EnumMember(Value = "invalid")]
         #pragma warning disable CS1591
-        TaskId,
+        Invalid,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "unavailable")]
+        #pragma warning disable CS1591
+        Unavailable,
         #pragma warning restore CS1591
     }
 }

@@ -17,6 +17,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("requireApproval") is null) { _explicitNullValueRequireApproval = default!; _explicitNullProperties?.Remove("requireApproval"); }
+            else if (parseNode.GetChildNode("requireApproval") is { } nullNodeRequireApproval && nullNodeRequireApproval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequireApproval = null;
             if (parseNode.GetChildNode("whoCanApply") is null) { _explicitNullValueWhoCanApply = default!; _explicitNullProperties?.Remove("whoCanApply"); }
             else if (parseNode.GetChildNode("whoCanApply") is { } nullNodeWhoCanApply && nullNodeWhoCanApply.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WhoCanApply = null;
             if (parseNode.GetChildNode("whoCanApprove") is null) { _explicitNullValueWhoCanApprove = default!; _explicitNullProperties?.Remove("whoCanApprove"); }
@@ -27,6 +29,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether a promote needs a review. `whenConfigured`: each Promote environment uses its own review setting. `alwaysRequired`: every promote pushes a new branch. With a `gitlab` provider, it also opens a merge request. With a `git` provider, n8n cannot see the review and cannot stop direct pushes.</summary>
+        public global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval? RequireApproval { get => _explicitNullValueRequireApproval; set { _explicitNullValueRequireApproval = value; AdditionalData?.Remove("requireApproval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requireApproval"); else _explicitNullProperties?.Remove("requireApproval"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval? _explicitNullValueRequireApproval = default!;
         /// <summary>Who can apply changes into a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply? WhoCanApply { get => _explicitNullValueWhoCanApply; set { _explicitNullValueWhoCanApply = value; AdditionalData?.Remove("whoCanApply"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("whoCanApply"); else _explicitNullProperties?.Remove("whoCanApply"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply? _explicitNullValueWhoCanApply = default!;
@@ -59,8 +64,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "requireApproval", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequireApproval = default; _explicitNullProperties?.Remove("requireApproval"); AdditionalData["requireApproval"] = unknown; } else { RequireApproval = parsed; AdditionalData.Remove("requireApproval"); } } },
                 { "whoCanApply", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhoCanApply = default; _explicitNullProperties?.Remove("whoCanApply"); AdditionalData["whoCanApply"] = unknown; } else { WhoCanApply = parsed; AdditionalData.Remove("whoCanApply"); } } },
                 { "whoCanApprove", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApprove>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhoCanApprove = default; _explicitNullProperties?.Remove("whoCanApprove"); AdditionalData["whoCanApprove"] = unknown; } else { WhoCanApprove = parsed; AdditionalData.Remove("whoCanApprove"); } } },
                 { "whoCanPromote", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanPromote>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhoCanPromote = default; _explicitNullProperties?.Remove("whoCanPromote"); AdditionalData["whoCanPromote"] = unknown; } else { WhoCanPromote = parsed; AdditionalData.Remove("whoCanPromote"); } } },
@@ -73,6 +79,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval>("requireApproval", RequireApproval);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply>("whoCanApply", WhoCanApply);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApprove>("whoCanApprove", WhoCanApprove);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanPromote>("whoCanPromote", WhoCanPromote);

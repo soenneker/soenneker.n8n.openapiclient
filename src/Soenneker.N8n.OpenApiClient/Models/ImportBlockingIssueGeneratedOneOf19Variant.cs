@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
     /// <summary>
-    /// A tag referenced by the package&apos;s workflows that could not be resolved on the target instance. `kind` distinguishes the cause: `rename-drift` (the same-id target tag carries a different name — under `tagConflictPolicy=fail`, or `rename` when the package name is held by another tag), `name-collision` (the id is free but the name belongs to a different tag under `tagMissingMode=create` with `tagConflictPolicy=fail`; also raised when two package tags collide with each other, or when the target tag a reconcile would re-key is claimed by another package tag), `invalid-name` / `invalid-id` (the package tag&apos;s name or id cannot be written on this instance), or `permission-denied` (the importing user lacks the global `tag:create` / `tag:update` scope the plan needs).
+    /// A data table referenced by the package&apos;s workflows that could not be resolved against the target project — under `dataTableMissingMode=must-preexist` or `dataTableSchemaConflictPolicy`, or because the data table module is disabled on this instance, or the caller lacks the scope the resolution needs.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ImportBlockingIssueGeneratedOneOf19Variant : global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGenerated, IParsable
@@ -19,49 +19,101 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
-            if (parseNode.GetChildNode("existingName") is null) { _explicitNullValueExistingName = default!; _explicitNullProperties?.Remove("existingName"); }
-            else if (parseNode.GetChildNode("existingName") is { } nullNodeExistingName && nullNodeExistingName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExistingName = null;
-            if (parseNode.GetChildNode("existingTagId") is null) { _explicitNullValueExistingTagId = default!; _explicitNullProperties?.Remove("existingTagId"); }
-            else if (parseNode.GetChildNode("existingTagId") is { } nullNodeExistingTagId && nullNodeExistingTagId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExistingTagId = null;
+            if (parseNode.GetChildNode("column") is null) { _explicitNullValueColumn = default!; _explicitNullProperties?.Remove("column"); }
+            else if (parseNode.GetChildNode("column") is { } nullNodeColumn && nullNodeColumn.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Column = null;
+            if (parseNode.GetChildNode("conflictingTableId") is null) { _explicitNullValueConflictingTableId = default!; _explicitNullProperties?.Remove("conflictingTableId"); }
+            else if (parseNode.GetChildNode("conflictingTableId") is { } nullNodeConflictingTableId && nullNodeConflictingTableId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConflictingTableId = null;
+            if (parseNode.GetChildNode("currentName") is null) { _explicitNullValueCurrentName = default!; _explicitNullProperties?.Remove("currentName"); }
+            else if (parseNode.GetChildNode("currentName") is { } nullNodeCurrentName && nullNodeCurrentName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CurrentName = null;
+            if (parseNode.GetChildNode("existingProjectId") is null) { _explicitNullValueExistingProjectId = default!; _explicitNullProperties?.Remove("existingProjectId"); }
+            else if (parseNode.GetChildNode("existingProjectId") is { } nullNodeExistingProjectId && nullNodeExistingProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExistingProjectId = null;
+            if (parseNode.GetChildNode("extraColumns") is null) { _explicitNullValueExtraColumns = default!; _explicitNullProperties?.Remove("extraColumns"); }
+            else if (parseNode.GetChildNode("extraColumns") is { } nullNodeExtraColumns && nullNodeExtraColumns.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExtraColumns = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
+            if (parseNode.GetChildNode("missingColumns") is null) { _explicitNullValueMissingColumns = default!; _explicitNullProperties?.Remove("missingColumns"); }
+            else if (parseNode.GetChildNode("missingColumns") is { } nullNodeMissingColumns && nullNodeMissingColumns.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MissingColumns = null;
             if (parseNode.GetChildNode("missingScope") is null) { _explicitNullValueMissingScope = default!; _explicitNullProperties?.Remove("missingScope"); }
             else if (parseNode.GetChildNode("missingScope") is { } nullNodeMissingScope && nullNodeMissingScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MissingScope = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("overwriteChanges") is null) { _explicitNullValueOverwriteChanges = default!; _explicitNullProperties?.Remove("overwriteChanges"); }
+            else if (parseNode.GetChildNode("overwriteChanges") is { } nullNodeOverwriteChanges && nullNodeOverwriteChanges.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OverwriteChanges = null;
             if (parseNode.GetChildNode("sourceId") is null) { _explicitNullValueSourceId = default!; _explicitNullProperties?.Remove("sourceId"); }
             else if (parseNode.GetChildNode("sourceId") is { } nullNodeSourceId && nullNodeSourceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceId = null;
+            if (parseNode.GetChildNode("typeMismatches") is null) { _explicitNullValueTypeMismatches = default!; _explicitNullProperties?.Remove("typeMismatches"); }
+            else if (parseNode.GetChildNode("typeMismatches") is { } nullNodeTypeMismatches && nullNodeTypeMismatches.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TypeMismatches = null;
             if (parseNode.GetChildNode("usedBy") is null) { _explicitNullValueUsedBy = default!; _explicitNullProperties?.Remove("usedBy"); }
             else if (parseNode.GetChildNode("usedBy") is { } nullNodeUsedBy && nullNodeUsedBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsedBy = null;
         }
 
-        /// <summary>For `rename-drift`: the current name of the same-id target tag.</summary>
+        /// <summary>For `column-id-conflict`: the package column whose id a column of another table already uses. The import endpoints do not return this. They fail with an error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? ExistingName { get => _explicitNullValueExistingName; set { _explicitNullValueExistingName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingName"); else _explicitNullProperties?.Remove("existingName"); } }
-        private string? _explicitNullValueExistingName = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Column? Column { get => _explicitNullValueColumn; set { _explicitNullValueColumn = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("column"); else _explicitNullProperties?.Remove("column"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Column? _explicitNullValueColumn = default!;
 #nullable restore
 #else
-        public string ExistingName { get => _explicitNullValueExistingName; set { _explicitNullValueExistingName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingName"); else _explicitNullProperties?.Remove("existingName"); } }
-        private string _explicitNullValueExistingName = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Column Column { get => _explicitNullValueColumn; set { _explicitNullValueColumn = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("column"); else _explicitNullProperties?.Remove("column"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Column _explicitNullValueColumn = default!;
 #endif
-        /// <summary>Id of the contested target tag — the different tag currently holding the wanted name, or the target tag a blocked reconcile would re-key. Absent when two package tags collide with each other rather than over a target tag.</summary>
+        /// <summary>For `name-conflict`: the other table that holds or claims the name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? ExistingTagId { get => _explicitNullValueExistingTagId; set { _explicitNullValueExistingTagId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingTagId"); else _explicitNullProperties?.Remove("existingTagId"); } }
-        private string? _explicitNullValueExistingTagId = default!;
+        public string? ConflictingTableId { get => _explicitNullValueConflictingTableId; set { _explicitNullValueConflictingTableId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conflictingTableId"); else _explicitNullProperties?.Remove("conflictingTableId"); } }
+        private string? _explicitNullValueConflictingTableId = default!;
 #nullable restore
 #else
-        public string ExistingTagId { get => _explicitNullValueExistingTagId; set { _explicitNullValueExistingTagId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingTagId"); else _explicitNullProperties?.Remove("existingTagId"); } }
-        private string _explicitNullValueExistingTagId = default!;
+        public string ConflictingTableId { get => _explicitNullValueConflictingTableId; set { _explicitNullValueConflictingTableId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conflictingTableId"); else _explicitNullProperties?.Remove("conflictingTableId"); } }
+        private string _explicitNullValueConflictingTableId = default!;
+#endif
+        /// <summary>For a rename `name-conflict`: the matched table&apos;s current name.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CurrentName { get => _explicitNullValueCurrentName; set { _explicitNullValueCurrentName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currentName"); else _explicitNullProperties?.Remove("currentName"); } }
+        private string? _explicitNullValueCurrentName = default!;
+#nullable restore
+#else
+        public string CurrentName { get => _explicitNullValueCurrentName; set { _explicitNullValueCurrentName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currentName"); else _explicitNullProperties?.Remove("currentName"); } }
+        private string _explicitNullValueCurrentName = default!;
+#endif
+        /// <summary>For `id-conflict`: the project owning the conflicting target table.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExistingProjectId { get => _explicitNullValueExistingProjectId; set { _explicitNullValueExistingProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingProjectId"); else _explicitNullProperties?.Remove("existingProjectId"); } }
+        private string? _explicitNullValueExistingProjectId = default!;
+#nullable restore
+#else
+        public string ExistingProjectId { get => _explicitNullValueExistingProjectId; set { _explicitNullValueExistingProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingProjectId"); else _explicitNullProperties?.Remove("existingProjectId"); } }
+        private string _explicitNullValueExistingProjectId = default!;
+#endif
+        /// <summary>For `schema-incompatible` under the `fail` policy: target columns not in the package schema.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? ExtraColumns { get => _explicitNullValueExtraColumns; set { _explicitNullValueExtraColumns = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extraColumns"); else _explicitNullProperties?.Remove("extraColumns"); } }
+        private List<string>? _explicitNullValueExtraColumns = default!;
+#nullable restore
+#else
+        public List<string> ExtraColumns { get => _explicitNullValueExtraColumns; set { _explicitNullValueExtraColumns = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("extraColumns"); else _explicitNullProperties?.Remove("extraColumns"); } }
+        private List<string> _explicitNullValueExtraColumns = default!;
 #endif
         /// <summary>The kind property</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Kind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Kind? _explicitNullValueKind = default!;
-        /// <summary>For `permission-denied`: the global scope the importing user lacks.</summary>
+        /// <summary>For `schema-incompatible`: package columns absent from the target table.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? MissingColumns { get => _explicitNullValueMissingColumns; set { _explicitNullValueMissingColumns = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missingColumns"); else _explicitNullProperties?.Remove("missingColumns"); } }
+        private List<string>? _explicitNullValueMissingColumns = default!;
+#nullable restore
+#else
+        public List<string> MissingColumns { get => _explicitNullValueMissingColumns; set { _explicitNullValueMissingColumns = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missingColumns"); else _explicitNullProperties?.Remove("missingColumns"); } }
+        private List<string> _explicitNullValueMissingColumns = default!;
+#endif
+        /// <summary>For `permission-denied`: the project scope the user lacks.</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19MissingScope? MissingScope { get => _explicitNullValueMissingScope; set { _explicitNullValueMissingScope = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missingScope"); else _explicitNullProperties?.Remove("missingScope"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19MissingScope? _explicitNullValueMissingScope = default!;
-        /// <summary>The (trimmed) package tag name. Absent for `permission-denied`.</summary>
+        /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -71,7 +123,17 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Tag id as it appears in the package. Absent for `permission-denied`.</summary>
+        /// <summary>For `schema-incompatible`: the changes `overwrite` would make to the target table.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19OverwriteChangesItem>? OverwriteChanges { get => _explicitNullValueOverwriteChanges; set { _explicitNullValueOverwriteChanges = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("overwriteChanges"); else _explicitNullProperties?.Remove("overwriteChanges"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19OverwriteChangesItem>? _explicitNullValueOverwriteChanges = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19OverwriteChangesItem> OverwriteChanges { get => _explicitNullValueOverwriteChanges; set { _explicitNullValueOverwriteChanges = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("overwriteChanges"); else _explicitNullProperties?.Remove("overwriteChanges"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19OverwriteChangesItem> _explicitNullValueOverwriteChanges = default!;
+#endif
+        /// <summary>Absent for import-wide failures (`module-disabled`, `permission-denied`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SourceId { get => _explicitNullValueSourceId; set { _explicitNullValueSourceId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourceId"); else _explicitNullProperties?.Remove("sourceId"); } }
@@ -81,7 +143,17 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string SourceId { get => _explicitNullValueSourceId; set { _explicitNullValueSourceId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourceId"); else _explicitNullProperties?.Remove("sourceId"); } }
         private string _explicitNullValueSourceId = default!;
 #endif
-        /// <summary>Package consumers that reference the source tag. This excludes skipped consumers and workflows attached to the contested target tag.</summary>
+        /// <summary>For `schema-incompatible`: package columns whose target type differs.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19TypeMismatchesItem>? TypeMismatches { get => _explicitNullValueTypeMismatches; set { _explicitNullValueTypeMismatches = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("typeMismatches"); else _explicitNullProperties?.Remove("typeMismatches"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19TypeMismatchesItem>? _explicitNullValueTypeMismatches = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19TypeMismatchesItem> TypeMismatches { get => _explicitNullValueTypeMismatches; set { _explicitNullValueTypeMismatches = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("typeMismatches"); else _explicitNullProperties?.Remove("typeMismatches"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19TypeMismatchesItem> _explicitNullValueTypeMismatches = default!;
+#endif
+        /// <summary>The usedBy property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.N8n.OpenApiClient.Models.PackageRequirementConsumerGenerated>? UsedBy { get => _explicitNullValueUsedBy; set { _explicitNullValueUsedBy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usedBy"); else _explicitNullProperties?.Remove("usedBy"); } }
@@ -109,12 +181,18 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "existingName", n => { ExistingName = n.GetStringValue(); } },
-                { "existingTagId", n => { ExistingTagId = n.GetStringValue(); } },
+                { "column", n => { Column = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Column>(global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Column.CreateFromDiscriminatorValue); } },
+                { "conflictingTableId", n => { ConflictingTableId = n.GetStringValue(); } },
+                { "currentName", n => { CurrentName = n.GetStringValue(); } },
+                { "existingProjectId", n => { ExistingProjectId = n.GetStringValue(); } },
+                { "extraColumns", n => { ExtraColumns = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Kind>(); } },
+                { "missingColumns", n => { MissingColumns = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "missingScope", n => { MissingScope = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19MissingScope>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "overwriteChanges", n => { OverwriteChanges = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19OverwriteChangesItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19OverwriteChangesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "sourceId", n => { SourceId = n.GetStringValue(); } },
+                { "typeMismatches", n => { TypeMismatches = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19TypeMismatchesItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19TypeMismatchesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "usedBy", n => { UsedBy = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PackageRequirementConsumerGenerated>(global::Soenneker.N8n.OpenApiClient.Models.PackageRequirementConsumerGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -126,12 +204,18 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteStringValue("existingName", ExistingName);
-            writer.WriteStringValue("existingTagId", ExistingTagId);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Column>("column", Column);
+            writer.WriteStringValue("conflictingTableId", ConflictingTableId);
+            writer.WriteStringValue("currentName", CurrentName);
+            writer.WriteStringValue("existingProjectId", ExistingProjectId);
+            writer.WriteCollectionOfPrimitiveValues<string>("extraColumns", ExtraColumns);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19Kind>("kind", Kind);
+            writer.WriteCollectionOfPrimitiveValues<string>("missingColumns", MissingColumns);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19MissingScope>("missingScope", MissingScope);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19OverwriteChangesItem>("overwriteChanges", OverwriteChanges);
             writer.WriteStringValue("sourceId", SourceId);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf19TypeMismatchesItem>("typeMismatches", TypeMismatches);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PackageRequirementConsumerGenerated>("usedBy", UsedBy);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

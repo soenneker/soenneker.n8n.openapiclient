@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
     /// <summary>
-    /// A package folder that cannot be imported as-is. `kind` distinguishes the cause: `parent-mismatch` (a folder matched by id sits under a different parent than the package places it), `id-in-other-project` (the folder id already exists in a different project — ids are globally unique), or `fail-policy` (the folder already exists and `folderConflictPolicy` is `fail`).
+    /// A project defined by the package that already exists on this instance, under `projectConflictPolicy=fail`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ImportBlockingIssueGeneratedOneOf14Variant : global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGenerated, IParsable
@@ -19,54 +19,18 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
-            if (parseNode.GetChildNode("existingParentFolderId") is null) { _explicitNullValueExistingParentFolderId = default!; _explicitNullProperties?.Remove("existingParentFolderId"); }
-            else if (parseNode.GetChildNode("existingParentFolderId") is { } nullNodeExistingParentFolderId && nullNodeExistingParentFolderId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExistingParentFolderId = null;
-            if (parseNode.GetChildNode("existingProjectId") is null) { _explicitNullValueExistingProjectId = default!; _explicitNullProperties?.Remove("existingProjectId"); }
-            else if (parseNode.GetChildNode("existingProjectId") is { } nullNodeExistingProjectId && nullNodeExistingProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExistingProjectId = null;
-            if (parseNode.GetChildNode("expectedParentFolderId") is null) { _explicitNullValueExpectedParentFolderId = default!; _explicitNullProperties?.Remove("expectedParentFolderId"); }
-            else if (parseNode.GetChildNode("expectedParentFolderId") is { } nullNodeExpectedParentFolderId && nullNodeExpectedParentFolderId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedParentFolderId = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
-            if (parseNode.GetChildNode("sourceFolderId") is null) { _explicitNullValueSourceFolderId = default!; _explicitNullProperties?.Remove("sourceFolderId"); }
-            else if (parseNode.GetChildNode("sourceFolderId") is { } nullNodeSourceFolderId && nullNodeSourceFolderId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceFolderId = null;
+            if (parseNode.GetChildNode("sourceProjectId") is null) { _explicitNullValueSourceProjectId = default!; _explicitNullProperties?.Remove("sourceProjectId"); }
+            else if (parseNode.GetChildNode("sourceProjectId") is { } nullNodeSourceProjectId && nullNodeSourceProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceProjectId = null;
         }
 
-        /// <summary>For `parent-mismatch`: the matched folder&apos;s current parent in the target.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ExistingParentFolderId { get => _explicitNullValueExistingParentFolderId; set { _explicitNullValueExistingParentFolderId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingParentFolderId"); else _explicitNullProperties?.Remove("existingParentFolderId"); } }
-        private string? _explicitNullValueExistingParentFolderId = default!;
-#nullable restore
-#else
-        public string ExistingParentFolderId { get => _explicitNullValueExistingParentFolderId; set { _explicitNullValueExistingParentFolderId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingParentFolderId"); else _explicitNullProperties?.Remove("existingParentFolderId"); } }
-        private string _explicitNullValueExistingParentFolderId = default!;
-#endif
-        /// <summary>For `id-in-other-project`: the project that already owns the id.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ExistingProjectId { get => _explicitNullValueExistingProjectId; set { _explicitNullValueExistingProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingProjectId"); else _explicitNullProperties?.Remove("existingProjectId"); } }
-        private string? _explicitNullValueExistingProjectId = default!;
-#nullable restore
-#else
-        public string ExistingProjectId { get => _explicitNullValueExistingProjectId; set { _explicitNullValueExistingProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingProjectId"); else _explicitNullProperties?.Remove("existingProjectId"); } }
-        private string _explicitNullValueExistingProjectId = default!;
-#endif
-        /// <summary>For `parent-mismatch`: the parent the package would place the folder under.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ExpectedParentFolderId { get => _explicitNullValueExpectedParentFolderId; set { _explicitNullValueExpectedParentFolderId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expectedParentFolderId"); else _explicitNullProperties?.Remove("expectedParentFolderId"); } }
-        private string? _explicitNullValueExpectedParentFolderId = default!;
-#nullable restore
-#else
-        public string ExpectedParentFolderId { get => _explicitNullValueExpectedParentFolderId; set { _explicitNullValueExpectedParentFolderId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expectedParentFolderId"); else _explicitNullProperties?.Remove("expectedParentFolderId"); } }
-        private string _explicitNullValueExpectedParentFolderId = default!;
-#endif
-        /// <summary>The kind property</summary>
+        /// <summary>`fail-policy`: the project exists and `projectConflictPolicy` is `fail`. The import endpoints return only this kind. They report the other kinds as a 403 error: `not-team` (the id belongs to a personal project), `update-forbidden`, `create-forbidden`, and `license` (the license does not allow team projects).</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf14Kind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf14Kind? _explicitNullValueKind = default!;
-        /// <summary>The name property</summary>
+        /// <summary>The project&apos;s name as it appears in the package.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -76,15 +40,15 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The sourceFolderId property</summary>
+        /// <summary>The sourceProjectId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? SourceFolderId { get => _explicitNullValueSourceFolderId; set { _explicitNullValueSourceFolderId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourceFolderId"); else _explicitNullProperties?.Remove("sourceFolderId"); } }
-        private string? _explicitNullValueSourceFolderId = default!;
+        public string? SourceProjectId { get => _explicitNullValueSourceProjectId; set { _explicitNullValueSourceProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourceProjectId"); else _explicitNullProperties?.Remove("sourceProjectId"); } }
+        private string? _explicitNullValueSourceProjectId = default!;
 #nullable restore
 #else
-        public string SourceFolderId { get => _explicitNullValueSourceFolderId; set { _explicitNullValueSourceFolderId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourceFolderId"); else _explicitNullProperties?.Remove("sourceFolderId"); } }
-        private string _explicitNullValueSourceFolderId = default!;
+        public string SourceProjectId { get => _explicitNullValueSourceProjectId; set { _explicitNullValueSourceProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourceProjectId"); else _explicitNullProperties?.Remove("sourceProjectId"); } }
+        private string _explicitNullValueSourceProjectId = default!;
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -104,12 +68,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "existingParentFolderId", n => { ExistingParentFolderId = n.GetStringValue(); } },
-                { "existingProjectId", n => { ExistingProjectId = n.GetStringValue(); } },
-                { "expectedParentFolderId", n => { ExpectedParentFolderId = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf14Kind>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
-                { "sourceFolderId", n => { SourceFolderId = n.GetStringValue(); } },
+                { "sourceProjectId", n => { SourceProjectId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -120,12 +81,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteStringValue("existingParentFolderId", ExistingParentFolderId);
-            writer.WriteStringValue("existingProjectId", ExistingProjectId);
-            writer.WriteStringValue("expectedParentFolderId", ExpectedParentFolderId);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf14Kind>("kind", Kind);
             writer.WriteStringValue("name", Name);
-            writer.WriteStringValue("sourceFolderId", SourceFolderId);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteStringValue("sourceProjectId", SourceProjectId);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

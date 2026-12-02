@@ -3,17 +3,26 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
-    /// <summary>`differs`: under `credentialConflictPolicy=fail`, the package would change the name or values of the destination credential. `divergent`: under `overwrite`, two or more package credentials with different names or values resolve to one destination credential. The import does not select one of them.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public enum ImportBlockingIssueGeneratedOneOf11Kind
+    #pragma warning restore CS1591
     {
-        [EnumMember(Value = "differs")]
+        [EnumMember(Value = "not_found")]
         #pragma warning disable CS1591
-        Differs,
+        NotFound,
         #pragma warning restore CS1591
-        [EnumMember(Value = "divergent")]
+        [EnumMember(Value = "unknown_type")]
         #pragma warning disable CS1591
-        Divergent,
+        UnknownType,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "source_not_found")]
+        #pragma warning disable CS1591
+        SourceNotFound,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "type_mismatch")]
+        #pragma warning disable CS1591
+        TypeMismatch,
         #pragma warning restore CS1591
     }
 }
