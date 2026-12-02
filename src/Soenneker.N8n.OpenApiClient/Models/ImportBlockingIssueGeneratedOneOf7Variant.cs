@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
     /// <summary>
-    /// A `source`-policy workflow whose id is already taken on the instance. Workflow ids are globally unique, so the id cannot be created in the target project. The existing workflow can be in another project, can lack an owner share, or can use a different source id. It can also be archived.
+    /// A package workflow whose source id matches multiple workflows in the target project. The import cannot choose a workflow safely.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ImportBlockingIssueGeneratedOneOf7Variant : global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGenerated, IParsable
@@ -19,50 +19,33 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
-            if (parseNode.GetChildNode("existingProjectId") is null) { _explicitNullValueExistingProjectId = default!; _explicitNullProperties?.Remove("existingProjectId"); }
-            else if (parseNode.GetChildNode("existingProjectId") is { } nullNodeExistingProjectId && nullNodeExistingProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExistingProjectId = null;
-            if (parseNode.GetChildNode("existingWorkflowId") is null) { _explicitNullValueExistingWorkflowId = default!; _explicitNullProperties?.Remove("existingWorkflowId"); }
-            else if (parseNode.GetChildNode("existingWorkflowId") is { } nullNodeExistingWorkflowId && nullNodeExistingWorkflowId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExistingWorkflowId = null;
-            if (parseNode.GetChildNode("isArchived") is null) { _explicitNullValueIsArchived = default!; _explicitNullProperties?.Remove("isArchived"); }
-            else if (parseNode.GetChildNode("isArchived") is { } nullNodeIsArchived && nullNodeIsArchived.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsArchived = null;
-            if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
-            else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("existingWorkflows") is null) { _explicitNullValueExistingWorkflows = default!; _explicitNullProperties?.Remove("existingWorkflows"); }
+            else if (parseNode.GetChildNode("existingWorkflows") is { } nullNodeExistingWorkflows && nullNodeExistingWorkflows.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExistingWorkflows = null;
+            if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
+            else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
             if (parseNode.GetChildNode("sourceWorkflowId") is null) { _explicitNullValueSourceWorkflowId = default!; _explicitNullProperties?.Remove("sourceWorkflowId"); }
             else if (parseNode.GetChildNode("sourceWorkflowId") is { } nullNodeSourceWorkflowId && nullNodeSourceWorkflowId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceWorkflowId = null;
         }
 
-        /// <summary>Project that owns the existing workflow, or null when no owning project could be determined.</summary>
+        /// <summary>The existingWorkflows property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? ExistingProjectId { get => _explicitNullValueExistingProjectId; set { _explicitNullValueExistingProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingProjectId"); else _explicitNullProperties?.Remove("existingProjectId"); } }
-        private string? _explicitNullValueExistingProjectId = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf7ExistingWorkflowsItem>? ExistingWorkflows { get => _explicitNullValueExistingWorkflows; set { _explicitNullValueExistingWorkflows = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingWorkflows"); else _explicitNullProperties?.Remove("existingWorkflows"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf7ExistingWorkflowsItem>? _explicitNullValueExistingWorkflows = default!;
 #nullable restore
 #else
-        public string ExistingProjectId { get => _explicitNullValueExistingProjectId; set { _explicitNullValueExistingProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingProjectId"); else _explicitNullProperties?.Remove("existingProjectId"); } }
-        private string _explicitNullValueExistingProjectId = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf7ExistingWorkflowsItem> ExistingWorkflows { get => _explicitNullValueExistingWorkflows; set { _explicitNullValueExistingWorkflows = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingWorkflows"); else _explicitNullProperties?.Remove("existingWorkflows"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf7ExistingWorkflowsItem> _explicitNullValueExistingWorkflows = default!;
 #endif
-        /// <summary>The existingWorkflowId property</summary>
+        /// <summary>The projectId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? ExistingWorkflowId { get => _explicitNullValueExistingWorkflowId; set { _explicitNullValueExistingWorkflowId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingWorkflowId"); else _explicitNullProperties?.Remove("existingWorkflowId"); } }
-        private string? _explicitNullValueExistingWorkflowId = default!;
+        public string? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
+        private string? _explicitNullValueProjectId = default!;
 #nullable restore
 #else
-        public string ExistingWorkflowId { get => _explicitNullValueExistingWorkflowId; set { _explicitNullValueExistingWorkflowId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("existingWorkflowId"); else _explicitNullProperties?.Remove("existingWorkflowId"); } }
-        private string _explicitNullValueExistingWorkflowId = default!;
-#endif
-        /// <summary>Whether the existing workflow is archived.</summary>
-        public bool? IsArchived { get => _explicitNullValueIsArchived; set { _explicitNullValueIsArchived = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isArchived"); else _explicitNullProperties?.Remove("isArchived"); } }
-        private bool? _explicitNullValueIsArchived = default!;
-        /// <summary>The name property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
-        private string? _explicitNullValueName = default!;
-#nullable restore
-#else
-        public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
-        private string _explicitNullValueName = default!;
+        public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
+        private string _explicitNullValueProjectId = default!;
 #endif
         /// <summary>The sourceWorkflowId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -92,10 +75,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "existingProjectId", n => { ExistingProjectId = n.GetStringValue(); } },
-                { "existingWorkflowId", n => { ExistingWorkflowId = n.GetStringValue(); } },
-                { "isArchived", n => { IsArchived = n.GetBoolValue(); } },
-                { "name", n => { Name = n.GetStringValue(); } },
+                { "existingWorkflows", n => { ExistingWorkflows = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf7ExistingWorkflowsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf7ExistingWorkflowsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "sourceWorkflowId", n => { SourceWorkflowId = n.GetStringValue(); } },
             };
         }
@@ -107,10 +88,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteStringValue("existingProjectId", ExistingProjectId);
-            writer.WriteStringValue("existingWorkflowId", ExistingWorkflowId);
-            writer.WriteBoolValue("isArchived", IsArchived);
-            writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGeneratedOneOf7ExistingWorkflowsItem>("existingWorkflows", ExistingWorkflows);
+            writer.WriteStringValue("projectId", ProjectId);
             writer.WriteStringValue("sourceWorkflowId", SourceWorkflowId);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

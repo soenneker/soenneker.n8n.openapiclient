@@ -45,7 +45,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialRequestData Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialRequestData _explicitNullValueData = default!;
 #endif
-        /// <summary>Plain text, up to 512 characters. Send null or a blank value to clear it. Omit it to keep the stored value. Ignored when credential descriptions are disabled.</summary>
+        /// <summary>Plain text, up to 512 characters. Send null or a blank value to clear it. Omit it to keep the stored value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }

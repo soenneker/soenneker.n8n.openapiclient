@@ -14,6 +14,7 @@ using Soenneker.N8n.OpenApiClient.CredentialTypePolicies;
 using Soenneker.N8n.OpenApiClient.Credentials;
 using Soenneker.N8n.OpenApiClient.DataTables;
 using Soenneker.N8n.OpenApiClient.Discover;
+using Soenneker.N8n.OpenApiClient.ExecutionLimits;
 using Soenneker.N8n.OpenApiClient.Executions;
 using Soenneker.N8n.OpenApiClient.Insights;
 using Soenneker.N8n.OpenApiClient.N8nPackages;
@@ -79,6 +80,11 @@ namespace Soenneker.N8n.OpenApiClient
         public global::Soenneker.N8n.OpenApiClient.Discover.DiscoverRequestBuilder Discover
         {
             get => new global::Soenneker.N8n.OpenApiClient.Discover.DiscoverRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The executionLimits property</summary>
+        public global::Soenneker.N8n.OpenApiClient.ExecutionLimits.ExecutionLimitsRequestBuilder ExecutionLimits
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.ExecutionLimits.ExecutionLimitsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The executions property</summary>
         public global::Soenneker.N8n.OpenApiClient.Executions.ExecutionsRequestBuilder Executions

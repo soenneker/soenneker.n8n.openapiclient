@@ -3,17 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
-    /// <summary>For `permission-denied`: the global scope the importing user lacks.</summary>
+    /// <summary>For `permission-denied`: the project scope the user lacks.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ImportBlockingIssueGeneratedOneOf19MissingScope
     {
-        [EnumMember(Value = "tag:create")]
+        [EnumMember(Value = "dataTable:create")]
         #pragma warning disable CS1591
-        TagColonCreate,
+        DataTableColonCreate,
         #pragma warning restore CS1591
-        [EnumMember(Value = "tag:update")]
+        [EnumMember(Value = "dataTable:update")]
         #pragma warning disable CS1591
-        TagColonUpdate,
+        DataTableColonUpdate,
         #pragma warning restore CS1591
     }
 }

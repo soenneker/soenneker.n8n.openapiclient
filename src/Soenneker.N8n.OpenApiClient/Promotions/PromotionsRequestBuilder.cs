@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.N8n.OpenApiClient.Promotions.Environments;
 using Soenneker.N8n.OpenApiClient.Promotions.Projects;
 using Soenneker.N8n.OpenApiClient.Promotions.Providers;
+using Soenneker.N8n.OpenApiClient.Promotions.Reviews;
 using Soenneker.N8n.OpenApiClient.Promotions.Settings;
 using System.Collections.Generic;
 using System.IO;
@@ -32,6 +33,11 @@ namespace Soenneker.N8n.OpenApiClient.Promotions
         public global::Soenneker.N8n.OpenApiClient.Promotions.Providers.ProvidersRequestBuilder Providers
         {
             get => new global::Soenneker.N8n.OpenApiClient.Promotions.Providers.ProvidersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The reviews property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Promotions.Reviews.ReviewsRequestBuilder Reviews
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Promotions.Reviews.ReviewsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The settings property</summary>
         public global::Soenneker.N8n.OpenApiClient.Promotions.Settings.SettingsRequestBuilder Settings

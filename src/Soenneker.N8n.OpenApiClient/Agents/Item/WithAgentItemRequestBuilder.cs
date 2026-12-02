@@ -4,9 +4,12 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.N8n.OpenApiClient.Agents.Item.Archive;
+using Soenneker.N8n.OpenApiClient.Agents.Item.Executions;
 using Soenneker.N8n.OpenApiClient.Agents.Item.Publish;
+using Soenneker.N8n.OpenApiClient.Agents.Item.Run;
 using Soenneker.N8n.OpenApiClient.Agents.Item.Unarchive;
 using Soenneker.N8n.OpenApiClient.Agents.Item.Unpublish;
+using Soenneker.N8n.OpenApiClient.Agents.Item.Versions;
 using Soenneker.N8n.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -26,10 +29,20 @@ namespace Soenneker.N8n.OpenApiClient.Agents.Item
         {
             get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Archive.ArchiveRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The executions property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Agents.Item.Executions.ExecutionsRequestBuilder Executions
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Executions.ExecutionsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The publish property</summary>
         public global::Soenneker.N8n.OpenApiClient.Agents.Item.Publish.PublishRequestBuilder Publish
         {
             get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Publish.PublishRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The run property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Agents.Item.Run.RunRequestBuilder Run
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Run.RunRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The unarchive property</summary>
         public global::Soenneker.N8n.OpenApiClient.Agents.Item.Unarchive.UnarchiveRequestBuilder Unarchive
@@ -40,6 +53,11 @@ namespace Soenneker.N8n.OpenApiClient.Agents.Item
         public global::Soenneker.N8n.OpenApiClient.Agents.Item.Unpublish.UnpublishRequestBuilder Unpublish
         {
             get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Unpublish.UnpublishRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The versions property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Agents.Item.Versions.VersionsRequestBuilder Versions
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Agents.Item.Versions.VersionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Agents.Item.WithAgentItemRequestBuilder"/> and sets the default values.
