@@ -19,6 +19,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("preferences") is null) { _explicitNullValuePreferences = default!; _explicitNullProperties?.Remove("preferences"); }
             else if (parseNode.GetChildNode("preferences") is { } nullNodePreferences && nullNodePreferences.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Preferences = null;
+            if (parseNode.GetChildNode("skills") is null) { _explicitNullValueSkills = default!; _explicitNullProperties?.Remove("skills"); }
+            else if (parseNode.GetChildNode("skills") is { } nullNodeSkills && nullNodeSkills.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Skills = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -32,6 +34,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
 #else
         public global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsPreferences Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsPreferences _explicitNullValuePreferences = default!;
+#endif
+        /// <summary>The skills property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsSkills? Skills { get => _explicitNullValueSkills; set { _explicitNullValueSkills = value; AdditionalData?.Remove("skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skills"); else _explicitNullProperties?.Remove("skills"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsSkills? _explicitNullValueSkills = default!;
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsSkills Skills { get => _explicitNullValueSkills; set { _explicitNullValueSkills = value; AdditionalData?.Remove("skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skills"); else _explicitNullProperties?.Remove("skills"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsSkills _explicitNullValueSkills = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCounts"/> and sets the default values.
@@ -59,6 +71,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "preferences", n => { Preferences = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsPreferences>(global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsPreferences.CreateFromDiscriminatorValue); } },
+                { "skills", n => { Skills = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsSkills>(global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsSkills.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -69,6 +82,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsPreferences>("preferences", Preferences);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage500ResponseCountsSkills>("skills", Skills);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

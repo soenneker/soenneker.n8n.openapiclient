@@ -10,7 +10,7 @@ info:
     name: Sustainable Use License
     url: https://github.com/n8n-io/n8n/blob/master/LICENSE.md
   version: 1.1.1
-  x-n8n-version: 3.5.1
+  x-n8n-version: 3.5.0
 externalDocs:
   description: n8n API documentation
   url: https://docs.n8n.io/api/
@@ -127,6 +127,10 @@ tags:
     x-displayName: Settings SSO SAML
     x-parent: InstanceSettings
     description: Operations about SAML SSO settings
+  - name: Skill
+    x-displayName: Skills
+    x-parent: BuildAndRun
+    description: Operations about skills
   - name: SourceControl
     x-displayName: Source Control
     x-parent: InstanceOperations
@@ -1182,6 +1186,7 @@ paths:
                 skillHashes: {}
                 outdatedSkillIds: {}
                 skillVersions: {}
+                collectTraces: {}
                 adopted: {}
               required:
                 - config
@@ -6000,6 +6005,78 @@ paths:
           $ref: '#/components/responses/tooManyRequests'
         '503':
           $ref: '#/components/responses/serviceUnavailable'
+  /execution-limits/instance/usage:
+    get:
+      operationId: getInstanceExecutionUsage
+      tags:
+        - ExecutionLimits
+      summary: 'Preview: Retrieve the instance execution usage'
+      description: |-
+        **Preview** — breaking changes may still occur without major version bump.
+
+        Returns the instance execution usage for the current period: the period unit, the start date of the period, the time of the next reset, the instance execution limit, the workflow executions counted, and the executions that remain. Executions that the limit blocked are not counted. When the instance has no limit, `maxExecutions` and `remaining` are `null`.
+
+        Requires the `executionLimit:read` API key scope.
+      x-required-scope: executionLimit:read
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  periodUnit:
+                    type: string
+                    enum:
+                      - day
+                      - week
+                      - month
+                    description: The period over which executions are counted.
+                    example: month
+                  periodStart:
+                    type: string
+                    format: date
+                    description: The first UTC day of the current period.
+                    example: 2026-11-01
+                  resetsAt:
+                    type: string
+                    format: date-time
+                    description: Start of the next period, at 00:00 UTC.
+                    example: 2026-12-01T00:00:00.000Z
+                  maxExecutions:
+                    type: integer
+                    nullable: true
+                    minimum: 1
+                    maximum: 2147483647
+                    description: Maximum executions allowed for the scope per period, or null when the scope has no limit.
+                    example: 100000
+                  workflowExecutions:
+                    type: integer
+                    minimum: 0
+                    description: Workflow executions counted in the current period.
+                    example: 42500
+                  remaining:
+                    type: integer
+                    nullable: true
+                    minimum: 0
+                    description: Executions left before the limit is reached, never below 0, or null when the scope has no limit.
+                    example: 57500
+                required:
+                  - periodUnit
+                  - periodStart
+                  - resetsAt
+                  - maxExecutions
+                  - workflowExecutions
+                  - remaining
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+        '503':
+          $ref: '#/components/responses/serviceUnavailable'
   /executions:
     get:
       operationId: getExecutions
@@ -6020,7 +6097,7 @@ paths:
               - 'true'
               - 'false'
             default: 'false'
-            description: Whether or not to include the execution's detailed data.
+            description: Whether or not to include the execution's detailed data
           required: false
           name: includeData
           in: query
@@ -6039,7 +6116,7 @@ paths:
             enum:
               - 'true'
               - 'false'
-            description: Controls execution data redaction. When `true`, execution output data is always redacted. When `false`, requests unredacted (revealed) data — requires the `execution:reveal` scope. When omitted, follows the workflow redaction policy.
+            description: Whether to redact execution data. When `true`, execution output data is always redacted. When `false`, requests unredacted (revealed) data — requires the `execution:reveal` scope. When omitted, follows the workflow redaction policy.
           required: false
           name: redactExecutionData
           in: query
@@ -6054,13 +6131,13 @@ paths:
               - success
               - unknown
               - waiting
-            description: Status to filter the executions by.
+            description: Status to filter the executions by
           required: false
           name: status
           in: query
         - schema:
             type: string
-            description: Workflow to filter the executions by.
+            description: Workflow to filter the executions by
             example: '1000'
           required: false
           name: workflowId
@@ -6074,7 +6151,7 @@ paths:
         - schema:
             type: string
             format: date-time
-            description: Only return executions that started after this time.
+            description: Only return executions that started after this time
             example: 2024-01-01T00:00:00.000Z
           required: false
           name: startedAfter
@@ -6082,7 +6159,7 @@ paths:
         - schema:
             type: string
             format: date-time
-            description: Only return executions that started before this time.
+            description: Only return executions that started before this time
             example: 2024-12-31T23:59:59.999Z
           required: false
           name: startedBefore
@@ -6253,7 +6330,7 @@ paths:
             type: integer
             minimum: 1
           required: true
-          description: The ID of the execution.
+          description: The ID of the execution
           name: executionId
           in: path
         - schema:
@@ -6262,7 +6339,7 @@ paths:
               - 'true'
               - 'false'
             default: 'false'
-            description: Whether or not to include the execution's detailed data.
+            description: Whether or not to include the execution's detailed data
           required: false
           name: includeData
           in: query
@@ -6281,7 +6358,7 @@ paths:
             enum:
               - 'true'
               - 'false'
-            description: Controls execution data redaction. When `true`, execution output data is always redacted. When `false`, requests unredacted (revealed) data — requires the `execution:reveal` scope. When omitted, follows the workflow redaction policy.
+            description: Whether to redact execution data. When `true`, execution output data is always redacted. When `false`, requests unredacted (revealed) data — requires the `execution:reveal` scope. When omitted, follows the workflow redaction policy.
           required: false
           name: redactExecutionData
           in: query
@@ -6477,7 +6554,7 @@ paths:
             type: integer
             minimum: 1
           required: true
-          description: The ID of the execution.
+          description: The ID of the execution
           name: executionId
           in: path
       responses:
@@ -6643,7 +6720,7 @@ paths:
             type: integer
             minimum: 1
           required: true
-          description: The ID of the execution.
+          description: The ID of the execution
           name: executionId
           in: path
       responses:
@@ -6678,7 +6755,7 @@ paths:
             type: integer
             minimum: 1
           required: true
-          description: The ID of the execution.
+          description: The ID of the execution
           name: executionId
           in: path
       requestBody:
@@ -6812,7 +6889,7 @@ paths:
             type: integer
             minimum: 1
           required: true
-          description: The ID of the execution.
+          description: The ID of the execution
           name: executionId
           in: path
       responses:
@@ -6899,7 +6976,7 @@ paths:
             type: integer
             minimum: 1
           required: true
-          description: The ID of the execution.
+          description: The ID of the execution
           name: executionId
           in: path
       requestBody:
@@ -9374,15 +9451,17 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Imports Agent-only, workflow-only, Preference-only, mixed, and whole-project packages. The Agents module must be active for packages that contain Agents. Send the gzip-compressed tar archive (`.n8np`) as the multipart field `package`. Optional routing uses form fields `projectId` and `folderId` (omit or send empty for defaults). Every optional mode/policy field (credential, Agent, workflow, project, folder, data table, variable, and tag) takes its default when omitted; the one non-fixed default is `folderConflictPolicy`, which follows `projectConflictPolicy` on a project package. The required `conflictPolicy` field controls matches for both Agents and workflows. It replaces `workflowConflictPolicy`; the old field is rejected. `idPolicy` and `publishingPolicy` also apply to both kinds. They replace the workflow-specific and Agent-specific fields, which are rejected. Maximum upload size is `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16).
+        Imports Agent-only, workflow-only, Preference-only, Skill-only, mixed, and whole-project packages. The Agents module must be active for packages that contain Agents. Send the gzip-compressed tar archive (`.n8np`) as the multipart field `package`. Optional routing uses form fields `projectId` and `folderId` (omit or send empty for defaults). Every optional mode/policy field (credential, Agent, workflow, project, folder, data table, variable, and tag) takes its default when omitted; the one non-fixed default is `folderConflictPolicy`, which follows `projectConflictPolicy` on a project package. The required `conflictPolicy` field controls matches for both Agents and workflows. It replaces `workflowConflictPolicy`; the old field is rejected. `idPolicy` and `publishingPolicy` also apply to both kinds. They replace the workflow-specific and Agent-specific fields, which are rejected. Maximum upload size is `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16).
 
         The package must declare its manifest at `manifest.json` and include every file the manifest references.
 
         Credential and dependency references are resolved before writes. Request bindings support credential overrides only. Agent and workflow identities are matched automatically.
 
-        Agent packages require `agent:import` and `agent:read`. Workflow packages require `workflow:import`. Mixed packages require both import grants. A project package requires `project:create` when it creates a project, and `project:update` when `projectConflictPolicy=overwrite` changes the details of an existing project. An import requires `folder:create` only when it creates a folder, and a license that supports folders only when it creates, changes or removes a folder. It requires `dataTable:create` only when it creates a data table. Planned Agent actions also require `agent:create`, `agent:update`, `agent:publish`, or `agent:unpublish`. Skipped Agents do not require write grants. Creating a project or instance skill requires `skill:create`, and saving a new version of one requires `skill:update`. When the import publishes a workflow, including a republish under `preserve-published-state`, the API key needs `workflow:activate`. When it unpublishes one, the key needs `workflow:deactivate`. Skipped workflows and workflows marked as archived in the package need neither publication scope. Archiving or restoring a matched workflow needs `workflow:delete`. Restoring and publishing a workflow requires both `workflow:delete` and `workflow:activate`. Archiving or restoring a matched Agent needs `agent:delete`. Creating a missing credential requires `credential:create`. Destination-project permissions and dependency scopes still apply.
+        Agent packages require `agent:import` and `agent:read`. Workflow packages require `workflow:import`. Mixed packages require both import grants. A project package requires `project:create` when it creates a project, and `project:update` when `projectConflictPolicy=overwrite` changes the details of an existing project. An import requires `folder:create` only when it creates a folder, and a license that supports folders only when it creates, changes or removes a folder. It requires `dataTable:create` only when it creates a data table. Planned Agent actions also require `agent:create`, `agent:update`, `agent:publish`, or `agent:unpublish`. Skipped Agents do not require write grants. Creating a project or instance skill requires `skill:create`, saving a new version requires `skill:update`, and explicit removal requires `skill:delete`. When the import publishes a workflow, including a republish under `preserve-published-state`, the API key needs `workflow:activate`. When it unpublishes one, the key needs `workflow:deactivate`. Skipped workflows and workflows marked as archived in the package need neither publication scope. Archiving or restoring a matched workflow needs `workflow:delete`. Restoring and publishing a workflow requires both `workflow:delete` and `workflow:activate`. Archiving or restoring a matched Agent needs `agent:delete`. Creating a missing credential requires `credential:create`. Destination-project permissions and dependency scopes still apply.
 
         The response contains Agent summaries in `agents`, source IDs in `bindings.agents`, and totals in `counts.agents`. Definition import and publication have separate outcomes. Check `agents[].publishing.state` and `workflows[].publishing.state` for publication results, including `failed`. A publication failure retains the imported definition and returns HTTP 200.
+
+        Selected Skill imports require `skill:import` and need no Agent or workflow grants. Send `skillIds` as a JSON array to select Skills, or omit it to use the package selection. Send `deletedSkillIds` for explicit removals. Unselected Skills remain unchanged. Instance Skills need no destination project. Project Skills use the destination project of the import. Skill conflicts are checked before writes. Source-managed destinations and Skills used by consumers cannot be removed. Identical content creates no version. `new-version` updates followers of latest and keeps published pins unchanged. Results include `skills` and `counts.skills`. Error metadata includes saved Skill outcomes if a later step fails. Protected instances reject ordinary Skill writes. Formats 1 and 2 are supported; unsupported files or unavailable Skills fail.
 
         Selected-Agent exports use this endpoint. Agent content is rejected by `/import-selection`, directory imports, and Promotions before writes.
 
@@ -9390,8 +9469,8 @@ paths:
 
         Example multipart fields: `conflictPolicy=new-version`, `idPolicy=source`, `publishingPolicy=match-source`, and `bindings={"credentials":{"source-credential":"target-credential"}}`.
 
-        Requires one of these API key scopes: `workflow:import`, `agent:import`, `aiPreference:import`.
-      x-required-scope: workflow:import,agent:import,aiPreference:import
+        Requires one of these API key scopes: `workflow:import`, `agent:import`, `aiPreference:import`, `skill:import`.
+      x-required-scope: workflow:import,agent:import,aiPreference:import,skill:import
       parameters:
         - $ref: '#/components/parameters/idempotencyKey'
       requestBody:
@@ -9415,6 +9494,12 @@ paths:
                   type: string
                   description: Gzip-compressed tar package (`.n8np`).
                   format: binary
+                skillIds:
+                  type: string
+                  description: Import only these Skills. Send a JSON array. An empty array selects none. Omit to use the package selection.
+                deletedSkillIds:
+                  type: string
+                  description: Explicit destination Skill removals as a JSON array. Consumers and source-managed Skills prevent removal.
                 projectId:
                   type: string
                   description: Target project id. Omit or send empty to import workflows and Agents into the caller's personal project. Standalone project Preferences require an explicit projectId, which can name a team or personal project.
@@ -9455,7 +9540,7 @@ paths:
                     - new-version
                     - fail
                     - skip
-                  description: Applies to Agents, workflows and the skills of imported Agents. `new-version` replaces matched definitions and saves a changed skill as a new version. `fail` rejects the import when an Agent or workflow matches, or when a matched skill has other content. A matched skill with the same content is kept. `skip` leaves matched definitions and skills unchanged. All policies create entities and skills that have no match. A new version of a project or instance skill applies to all Agents on the instance that follow the skill, also Agents that are not in the package. A skill conflict under `fail` is an `agent-invalid` issue, so it returns 422. Matched workflows also follow the package archive state under `new-version`; this change needs `workflow:delete`. This required field replaces `workflowConflictPolicy`. The old field is rejected.
+                  description: Applies to Agents, workflows, and Skills. `new-version` replaces matched definitions and saves a changed skill as a new version. `fail` rejects the import when an Agent or workflow matches, or when a matched skill has other content. A matched skill with the same content is kept. `skip` leaves matched definitions and skills unchanged. All policies create entities and skills that have no match. A new version of a project or instance skill applies to all Agents on the instance that follow the skill, also Agents that are not in the package. A standalone Skill conflict returns 409 with a `skill-conflict` issue. An Agent Skill dependency conflict returns 422 with an `agent-invalid` issue. Matched workflows also follow the package archive state under `new-version`; this change needs `workflow:delete`. This required field replaces `workflowConflictPolicy`. The old field is rejected.
                 publishingPolicy:
                   type: string
                   enum:
@@ -9586,7 +9671,7 @@ paths:
         '404':
           $ref: '#/components/responses/notFound'
         '409':
-          description: Import blocked by at least one conflict among the issues — an Agent or workflow identity conflict, a folder conflict, a tag conflict (rename drift or name collision), a data table conflict (id owned by another project, or a name that another table in the project has), a variable whose bundled value differs from the resolved target, or a selected destination also named for deletion.
+          description: Import blocked by at least one conflict among the issues — an Agent or workflow identity conflict, a Skill conflict, a folder conflict, a tag conflict (rename drift or name collision), a data table conflict (id owned by another project, or a name that another table in the project has), a variable whose bundled value differs from the resolved target, or a selected destination also named for deletion.
           content:
             application/json:
               schema:
@@ -9648,6 +9733,38 @@ paths:
                             - scope
                             - status
                       type: object
+                  skills:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sourceSkillId:
+                          type: string
+                        localId:
+                          type: string
+                        name:
+                          type: string
+                        projectId:
+                          type: string
+                          nullable: true
+                        status:
+                          type: string
+                          enum:
+                            - created
+                            - updated
+                            - unchanged
+                            - skipped
+                            - deleted
+                        followingAgentCount:
+                          type: integer
+                          minimum: 0
+                      required:
+                        - sourceSkillId
+                        - localId
+                        - name
+                        - projectId
+                        - status
+                        - followingAgentCount
                   counts:
                     type: object
                     properties:
@@ -9667,6 +9784,30 @@ paths:
                           - updated
                           - removed
                           - skipped
+                      skills:
+                        type: object
+                        properties:
+                          created:
+                            type: integer
+                            minimum: 0
+                          updated:
+                            type: integer
+                            minimum: 0
+                          unchanged:
+                            type: integer
+                            minimum: 0
+                          skipped:
+                            type: integer
+                            minimum: 0
+                          deleted:
+                            type: integer
+                            minimum: 0
+                        required:
+                          - created
+                          - updated
+                          - unchanged
+                          - skipped
+                          - deleted
                 required:
                   - message
         '413':
@@ -9674,7 +9815,7 @@ paths:
         '415':
           $ref: '#/components/responses/unsupportedMediaType'
         '422':
-          description: 'Import blocked by non-conflict issues only — for example unresolved credentials or variables, invalid Agent definitions or dependencies, node types this instance does not have, a delete the caller may not perform, or variable stubs whose creation would exceed the instance variable quota. Exception: a skill conflict returns 422, also under `conflictPolicy=fail`. The import plans a skill as part of each Agent that uses it, so it reports every skill problem as an `agent-invalid` issue on that Agent, with the path `skills.<skillId>`.'
+          description: Import blocked by non-conflict issues only — for example unresolved credentials or variables, invalid Agent definitions or dependencies, node types this instance does not have, a delete the caller may not perform, or variable stubs whose creation would exceed the instance variable quota. An Agent Skill dependency conflict returns 422, also under `conflictPolicy=fail`. The import plans a skill as part of each Agent that uses it, so it reports every skill problem as an `agent-invalid` issue on that Agent, with the path `skills.<skillId>`.
           content:
             application/json:
               schema:
@@ -9736,6 +9877,38 @@ paths:
                             - scope
                             - status
                       type: object
+                  skills:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sourceSkillId:
+                          type: string
+                        localId:
+                          type: string
+                        name:
+                          type: string
+                        projectId:
+                          type: string
+                          nullable: true
+                        status:
+                          type: string
+                          enum:
+                            - created
+                            - updated
+                            - unchanged
+                            - skipped
+                            - deleted
+                        followingAgentCount:
+                          type: integer
+                          minimum: 0
+                      required:
+                        - sourceSkillId
+                        - localId
+                        - name
+                        - projectId
+                        - status
+                        - followingAgentCount
                   counts:
                     type: object
                     properties:
@@ -9755,6 +9928,30 @@ paths:
                           - updated
                           - removed
                           - skipped
+                      skills:
+                        type: object
+                        properties:
+                          created:
+                            type: integer
+                            minimum: 0
+                          updated:
+                            type: integer
+                            minimum: 0
+                          unchanged:
+                            type: integer
+                            minimum: 0
+                          skipped:
+                            type: integer
+                            minimum: 0
+                          deleted:
+                            type: integer
+                            minimum: 0
+                        required:
+                          - created
+                          - updated
+                          - unchanged
+                          - skipped
+                          - deleted
                 required:
                   - message
         '429':
@@ -9822,6 +10019,38 @@ paths:
                             - scope
                             - status
                       type: object
+                  skills:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sourceSkillId:
+                          type: string
+                        localId:
+                          type: string
+                        name:
+                          type: string
+                        projectId:
+                          type: string
+                          nullable: true
+                        status:
+                          type: string
+                          enum:
+                            - created
+                            - updated
+                            - unchanged
+                            - skipped
+                            - deleted
+                        followingAgentCount:
+                          type: integer
+                          minimum: 0
+                      required:
+                        - sourceSkillId
+                        - localId
+                        - name
+                        - projectId
+                        - status
+                        - followingAgentCount
                   counts:
                     type: object
                     properties:
@@ -9841,6 +10070,30 @@ paths:
                           - updated
                           - removed
                           - skipped
+                      skills:
+                        type: object
+                        properties:
+                          created:
+                            type: integer
+                            minimum: 0
+                          updated:
+                            type: integer
+                            minimum: 0
+                          unchanged:
+                            type: integer
+                            minimum: 0
+                          skipped:
+                            type: integer
+                            minimum: 0
+                          deleted:
+                            type: integer
+                            minimum: 0
+                        required:
+                          - created
+                          - updated
+                          - unchanged
+                          - skipped
+                          - deleted
                 required:
                   - message
   /n8n-packages/import-selection:
@@ -9848,18 +10101,18 @@ paths:
       operationId: importPackageSelection
       tags:
         - N8nPackage
-      summary: 'Beta: Import a selected subset of workflows from an n8n package'
+      summary: 'Beta: Import selected workflows and Skills from an n8n package'
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Imports a chosen subset of workflows from one source project of a gzip-compressed tar package (`.n8np`), instead of the whole package. Send the archive as the multipart field `package`. The import is **additive** (cherry-pick): it never removes a workflow the selection omits. It creates or updates only the workflows named in `selectedWorkflowIds`, and deletes only the destination workflows named in `deletedWorkflowIds`.
+        Imports chosen workflows and Skills from one source project of a gzip-compressed tar package (`.n8np`), instead of the whole package. Send the archive as the multipart field `package`. The import is **additive** (cherry-pick): it never removes a workflow the selection omits. It creates or updates only the workflows named in `selectedWorkflowIds`, and deletes only the destination workflows named in `deletedWorkflowIds`. Use `selectedSkillIds` to import selected Skills and `deletedSkillIds` for explicit removals. These fields are JSON arrays. Omitted Skill lists leave Skills unchanged. Skill selections require `skill:import`. Skill actions require `skill:create`, `skill:update`, or `skill:delete`. Unchanged Skills need no write scope. No workflow grant is needed for a Skill-only selection. Instance Skills keep instance scope. Project Skills must belong to the selected project.
 
         `selectedProjectId` names the single source project the selection is scoped to (its id as it appears in the package). The selected workflows are written into the instance project whose id matches that source project, which is created if it does not yet exist; there is no separate target-project field. `selectedWorkflowIds` are source ids within that project; ids that belong to another project are dropped. `deletedWorkflowIds` are destination ids in the same project; an absent id is a tolerated no-op, and a delete needs the `workflow:delete` scope. A delete id must not match the destination id of a selected workflow, including when `conflictPolicy=skip`. This overlap returns a 409 before any writes.
 
         The package must be a project package (a workflow package is rejected with a 400). The cherry-pick conflict policies (folder, tag, and project) are fixed and are not accepted here; only `conflictPolicy`, `idPolicy`, and `overwriteDeletionPolicy` are configurable. Maximum upload size is `N8N_ENDPOINTS_PAYLOAD_SIZE_MAX` MB (default 16). The API key also needs `project:create` when the selected project does not exist. The import never changes an existing project, so it never needs `project:update`. It needs `folder:create` and a license that supports folders only when it creates a folder for a selected workflow, or a folder above it. Packages that contain Agents are rejected before writes. Use the ordinary import endpoint for selected-Agent exports. `conflictPolicy` replaces `workflowConflictPolicy`, and `idPolicy` replaces `workflowIdPolicy`. The old fields are rejected. Publication remains fixed to `match-source`. When `match-source` publishes a selected workflow, the API key also needs `workflow:activate`. When it unpublishes one, the key needs `workflow:deactivate`. Archiving or restoring a matched workflow also needs `workflow:delete`. Restoring and publishing a workflow requires both `workflow:delete` and `workflow:activate`. Preference selection requires `aiPreference:import`, plus `aiPreference:create`, `aiPreference:update`, or `aiPreference:delete` for the planned writes. Skipped Preferences need no write grant.
 
-        Requires one of these API key scopes: `workflow:import`, `aiPreference:import`.
-      x-required-scope: workflow:import,aiPreference:import
+        Requires one of these API key scopes: `workflow:import`, `aiPreference:import`, `skill:import`.
+      x-required-scope: workflow:import,aiPreference:import,skill:import
       parameters:
         - $ref: '#/components/parameters/idempotencyKey'
       requestBody:
@@ -9886,6 +10139,12 @@ paths:
                 selectedPreferenceIds:
                   type: string
                   description: JSON array of Preference UUIDs to import. Omit to import no Preferences. Project Preferences must belong to selectedProjectId. Instance and personal Preferences can be selected explicitly.
+                selectedSkillIds:
+                  type: string
+                  description: Source Skill IDs to import as a JSON array. Omit or send an empty array to leave Skills unselected.
+                deletedSkillIds:
+                  type: string
+                  description: Destination Skill IDs to remove as a JSON array. Consumer references and source-managed destinations block removal.
                 selectedProjectId:
                   type: string
                   minLength: 1
@@ -10000,6 +10259,38 @@ paths:
                             - scope
                             - status
                       type: object
+                  skills:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sourceSkillId:
+                          type: string
+                        localId:
+                          type: string
+                        name:
+                          type: string
+                        projectId:
+                          type: string
+                          nullable: true
+                        status:
+                          type: string
+                          enum:
+                            - created
+                            - updated
+                            - unchanged
+                            - skipped
+                            - deleted
+                        followingAgentCount:
+                          type: integer
+                          minimum: 0
+                      required:
+                        - sourceSkillId
+                        - localId
+                        - name
+                        - projectId
+                        - status
+                        - followingAgentCount
                   counts:
                     type: object
                     properties:
@@ -10019,6 +10310,30 @@ paths:
                           - updated
                           - removed
                           - skipped
+                      skills:
+                        type: object
+                        properties:
+                          created:
+                            type: integer
+                            minimum: 0
+                          updated:
+                            type: integer
+                            minimum: 0
+                          unchanged:
+                            type: integer
+                            minimum: 0
+                          skipped:
+                            type: integer
+                            minimum: 0
+                          deleted:
+                            type: integer
+                            minimum: 0
+                        required:
+                          - created
+                          - updated
+                          - unchanged
+                          - skipped
+                          - deleted
                 required:
                   - message
         '413':
@@ -10088,6 +10403,38 @@ paths:
                             - scope
                             - status
                       type: object
+                  skills:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sourceSkillId:
+                          type: string
+                        localId:
+                          type: string
+                        name:
+                          type: string
+                        projectId:
+                          type: string
+                          nullable: true
+                        status:
+                          type: string
+                          enum:
+                            - created
+                            - updated
+                            - unchanged
+                            - skipped
+                            - deleted
+                        followingAgentCount:
+                          type: integer
+                          minimum: 0
+                      required:
+                        - sourceSkillId
+                        - localId
+                        - name
+                        - projectId
+                        - status
+                        - followingAgentCount
                   counts:
                     type: object
                     properties:
@@ -10107,6 +10454,30 @@ paths:
                           - updated
                           - removed
                           - skipped
+                      skills:
+                        type: object
+                        properties:
+                          created:
+                            type: integer
+                            minimum: 0
+                          updated:
+                            type: integer
+                            minimum: 0
+                          unchanged:
+                            type: integer
+                            minimum: 0
+                          skipped:
+                            type: integer
+                            minimum: 0
+                          deleted:
+                            type: integer
+                            minimum: 0
+                        required:
+                          - created
+                          - updated
+                          - unchanged
+                          - skipped
+                          - deleted
                 required:
                   - message
         '429':
@@ -10174,6 +10545,38 @@ paths:
                             - scope
                             - status
                       type: object
+                  skills:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sourceSkillId:
+                          type: string
+                        localId:
+                          type: string
+                        name:
+                          type: string
+                        projectId:
+                          type: string
+                          nullable: true
+                        status:
+                          type: string
+                          enum:
+                            - created
+                            - updated
+                            - unchanged
+                            - skipped
+                            - deleted
+                        followingAgentCount:
+                          type: integer
+                          minimum: 0
+                      required:
+                        - sourceSkillId
+                        - localId
+                        - name
+                        - projectId
+                        - status
+                        - followingAgentCount
                   counts:
                     type: object
                     properties:
@@ -10193,6 +10596,30 @@ paths:
                           - updated
                           - removed
                           - skipped
+                      skills:
+                        type: object
+                        properties:
+                          created:
+                            type: integer
+                            minimum: 0
+                          updated:
+                            type: integer
+                            minimum: 0
+                          unchanged:
+                            type: integer
+                            minimum: 0
+                          skipped:
+                            type: integer
+                            minimum: 0
+                          deleted:
+                            type: integer
+                            minimum: 0
+                        required:
+                          - created
+                          - updated
+                          - unchanged
+                          - skipped
+                          - deleted
                 required:
                   - message
   /n8n-packages/export:
@@ -10200,7 +10627,7 @@ paths:
       operationId: exportPackage
       tags:
         - N8nPackage
-      summary: 'Beta: Export agents, workflows, projects, or Preferences as an n8n package'
+      summary: 'Beta: Export agents, workflows, Skills, folders, projects, or Preferences as an n8n package'
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
@@ -10227,10 +10654,11 @@ paths:
         Agent definitions include referenced skills, custom tools, and schedules.
         Knowledge base files and runtime data are excluded.
 
-        Select Preferences with `preferenceIds`, or include project Preferences with `includePreferences=true`. Personal Preferences require explicit IDs and must belong to the caller. Project Preferences can belong to team or personal projects. Preference export also needs `aiPreference:export`. Packages with Preferences use format 2 and require a destination that supports this format. Older readers reject them. Packages without Preferences keep format 1.
+        Select Preferences with `preferenceIds`, or include project Preferences with `includePreferences=true`. Personal Preferences require explicit IDs and must belong to the caller. Project Preferences can belong to team or personal projects. Preference export also needs `aiPreference:export`. Packages with Preferences use format 2 and require a destination that supports this format. Older readers reject them. Packages without Preferences or explicit Skill selections keep format 1.
+        Use `skillIds` for selected project or instance Skills. Use `includeSkills` with `projectIds` to include all project Skills. These options require `skill:export`. Skills always export their latest saved content, frontmatter, and supported reference files. Source connections and credentials do not travel. Explicit selection uses package format 2. Older destinations reject that format.
 
-        Requires one of these API key scopes: `project:export`, `workflow:export`, `agent:export`, `aiPreference:export`.
-      x-required-scope: project:export,workflow:export,agent:export,aiPreference:export
+        Requires one of these API key scopes: `project:export`, `workflow:export`, `agent:export`, `aiPreference:export`, `skill:export`.
+      x-required-scope: project:export,workflow:export,agent:export,aiPreference:export,skill:export
       parameters:
         - $ref: '#/components/parameters/idempotencyKey'
       requestBody:
@@ -10251,6 +10679,17 @@ paths:
                 includePreferences:
                   type: boolean
                   description: Include the Preferences of selected team or personal projects. Requires projectIds. Defaults to false. Instance and user-scoped Preferences require explicit preferenceIds. Requires package format 2 support on the destination.
+                skillIds:
+                  type: array
+                  items:
+                    type: string
+                    minLength: 1
+                  minItems: 1
+                  maxItems: 300
+                  description: Project or instance Skill IDs to export at their latest saved version. No Agent is required.
+                includeSkills:
+                  type: boolean
+                  description: Include all Skills owned by the selected projects. Requires projectIds and Skill read access.
                 agentIds:
                   type: array
                   items:
@@ -12041,10 +12480,10 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Returns who can promote, approve, and apply in their own projects, and whether every promote needs a review. Instance owners and admins can always promote, approve, and apply.
+        Returns who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Instance owners and admins can always promote, approve, and apply.
 
-        Requires the `securitySettings:manage` API key scope.
-      x-required-scope: securitySettings:manage
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       responses:
         '200':
           description: Operation successful.
@@ -12068,10 +12507,10 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Changes who can promote, approve, and apply in their own projects, and whether every promote needs a review. Send only the settings to change. A setting that you leave out keeps its value. Each who-can setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes. When requireApproval is alwaysRequired, every promote pushes a new branch. With a gitlab provider, it also opens a merge request. With a git provider, n8n cannot see the review and cannot stop direct pushes.
+        Changes who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Send only the settings to change. A setting that you leave out keeps its value. Each who-can setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes. When requireApproval is alwaysRequired, every promote pushes a new branch. With a gitlab provider, it also opens a merge request. With a git provider, n8n cannot see the review and cannot stop direct pushes.
 
-        Requires the `securitySettings:manage` API key scope.
-      x-required-scope: securitySettings:manage
+        Requires the `promotions:manageEnvironments` API key scope.
+      x-required-scope: promotions:manageEnvironments
       requestBody:
         required: true
         content:
@@ -12106,6 +12545,9 @@ paths:
                     - whenConfigured
                     - alwaysRequired
                   description: 'Whether a promote needs a review. `whenConfigured`: each Promote environment uses its own review setting. `alwaysRequired`: every promote pushes a new branch. With a `gitlab` provider, it also opens a merge request. With a `git` provider, n8n cannot see the review and cannot stop direct pushes.'
+                projectEnvironments:
+                  type: boolean
+                  description: Whether project environments are on for this instance.
               additionalProperties: false
       responses:
         '200':
@@ -13793,6 +14235,62 @@ paths:
           $ref: '#/components/responses/tooManyRequests'
         '503':
           $ref: '#/components/responses/serviceUnavailable'
+  /promotions/environments/{promotionEnvironmentId}/promote/check:
+    get:
+      operationId: getPromoteCheck
+      tags:
+        - Promotions
+      summary: 'Beta: Check the dependencies of a Promote of all team projects'
+      description: |-
+        **Beta** — breaking changes may still occur without major version bump.
+
+        Lists what the workflows of the team projects use and the branch does not hold after a Promote of all team projects. It changes nothing. `missingDependencies` lists the credentials, sub-workflows and error workflows of personal projects, which a promotion does not carry. `warnings` lists the references to a credential, workflow or variable that does not exist on this instance. Each entry gives its name, its type and the workflows that use it in `consumers`. It never gives the project or the owner of the dependency. `accessible` tells whether you can read it. The Promote stops on an entry or a warning where `blocking` is true. References in expressions are not checked. `revision` changes when one of the two lists changes. Requires a Promote environment with instance scope.
+
+        Requires the `promotions:promote` API key scope.
+      x-required-scope: promotions:promote
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          description: The ID of the promotion environment.
+          name: promotionEnvironmentId
+          in: path
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  missingDependencies:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/promotionMissingDependency.generated'
+                  warnings:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/promotionDependencyWarning.generated'
+                  revision:
+                    type: string
+                    description: A hash of the two lists. It changes when one of them changes.
+                required:
+                  - missingDependencies
+                  - warnings
+                  - revision
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+        '503':
+          $ref: '#/components/responses/serviceUnavailable'
   /promotions/environments/{promotionEnvironmentId}/apply:
     post:
       operationId: applyPackage
@@ -13802,7 +14300,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Checks the full package at the configured branch tip. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview; status `source-changed` means the branch moved since that review and nothing was imported. Optionally send expectedPreviewRevision with the `revision` of the reviewed preview; status `preview-changed` means this instance changed since that review and nothing was imported. Returns status `blocked` before import writes if bindings need setup, if the import conflicts with this instance, or if the apply would delete team projects that the package does not hold. Retain environmentId and git for Continue. Status `applied` includes counts and warnings. Inspect status before reading counts. Existing target variable values, including empty strings, are preserved. Workflows and folders move within their project to match the branch, and folders take the name on the branch. Apply cannot move a workflow or folder between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Requires an Apply environment with instance scope. The importer checks user write permissions; granular API-key write scopes are not passed to it. Another operation on the same environment returns 423.
+        Checks the full package at the configured branch tip. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview; status `source-changed` means the branch moved since that review and nothing was imported. Optionally send expectedPreviewRevision with the `revision` of the reviewed preview; status `preview-changed` means this instance changed since that review and nothing was imported. Returns status `blocked` before import writes if bindings need setup, if the import conflicts with this instance, if an entry of `check.missingDependencies` has `blocking: true`, or if the apply would delete team projects that the package does not hold. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). Retain environmentId and git for Continue. Status `applied` includes counts and warnings. Inspect status before reading counts. Existing target variable values, including empty strings, are preserved. Workflows and folders move within their project to match the branch, and folders take the name on the branch. Apply cannot move a workflow or folder between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Requires an Apply environment with instance scope. The importer checks user write permissions; granular API-key write scopes are not passed to it. Another operation on the same environment returns 423.
 
         Requires the `promotions:apply` API key scope.
       x-required-scope: promotions:apply
@@ -13964,7 +14462,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Shows what applying the branch tip of an instance Apply environment changes on this instance, for every project of the package. `resources` and `dependencies` have the same shape as the project change preview. Resources are not selectable: Apply applies the whole package. A team project that the package does not hold is listed as `deleted`, with the folders, workflows, credentials, data tables and variables that it owns. Workflows and folders that a kept project no longer holds are listed as `deleted` too. `check` lists what blocks the Apply. A `project-deletion` conflict needs `confirmDestructiveChanges` on Continue. Send `revision` as expectedPreviewRevision and `commitSha` in expectedSource to apply only what this preview shows. Requires an Apply environment with instance scope.
+        Shows what applying the branch tip of an instance Apply environment changes on this instance, for every project of the package. `resources` and `dependencies` have the same shape as the project change preview. Resources are not selectable: Apply applies the whole package. A team project that the package does not hold is listed as `deleted`, with the folders, workflows, credentials, data tables and variables that it owns. Workflows and folders that a kept project no longer holds are listed as `deleted` too. `check` lists what blocks the Apply. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). A `project-deletion` conflict needs `confirmDestructiveChanges` on Continue. Send `revision` as expectedPreviewRevision and `commitSha` in expectedSource to apply only what this preview shows. Requires an Apply environment with instance scope.
 
         Requires the `promotions:apply` API key scope.
       x-required-scope: promotions:apply
@@ -14225,7 +14723,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Compares a team project on this instance with the branch of its promotion environment for that direction. For `promote` the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. For `apply` the preview is what applying the branch changes on this instance, the key needs the promotions:apply scope, and the user must be an instance owner or admin. `resources` lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its `key`, `type`, `id`, `change` and the `parentKey` of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where `selectable` is true by `workflowIds` and `folderIds`; the project itself is always included. `dependencies` links each workflow to the resources it uses; selecting the workflow sends a dependency when `included` is true. A deleted promote workflow with `movedToProject`, or an added one with `movedFromProject`, moved between projects; promoting it is refused until it moves back. `blocker` is set when an open review holds the changes of a Promote. For `apply`, `check` lists what blocks the Apply. `revision` identifies this preview: send it as expectedPreviewRevision with Promote or Apply. `commitSha` is the commit the preview was read from.
+        Compares a team project on this instance with the branch of its promotion environment for that direction. For `promote` the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. For `apply` the preview is what applying the branch changes on this instance, the key needs the promotions:apply scope, and the user must be an instance owner or admin. `resources` lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its `key`, `type`, `id`, `change` and the `parentKey` of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where `selectable` is true by `workflowIds` and `folderIds`; the project itself is always included. `dependencies` links each workflow to the resources it uses; selecting the workflow sends a dependency when `included` is true. A deleted promote workflow with `movedToProject`, or an added one with `movedFromProject`, moved between projects; promoting it is refused until it moves back. `blocker` is set when an open review holds the changes of a Promote. For `promote`, `missingDependencies` lists the credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that the branch does not hold after the Promote. `warnings` lists the references to a credential, workflow or variable that does not exist on this instance. The two lists cover the whole project, so use `consumers` to find the entries of a selection. An entry never gives the owner of the dependency. It gives the project in `project` only when you can access that project. An entry does not stop the Promote. For `apply`, `check` lists what blocks the Apply. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that a workflow of the project on the branch uses and that is not usable on this instance after the Apply. The list covers every workflow of the project on the branch, so use `consumers` to find the entries of a selection. An entry with `condition` depends on the selection: it holds only when the selection includes (`target-selected`) or does not include (`target-not-selected`) the workflow with the `id` of the entry. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). `revision` identifies this preview: send it as expectedPreviewRevision with Promote or Apply. `commitSha` is the commit the preview was read from.
 
         Requires one of these API key scopes: `promotions:promote`, `promotions:apply`.
       x-required-scope: promotions:promote,promotions:apply
@@ -14401,6 +14899,16 @@ paths:
                         required:
                           - movedWorkflows
                           - movedFolders
+                  missingDependencies:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/promotionMissingDependency.generated'
+                    description: Promote only. The credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that are not on the branch after the Promote. Use `consumers` to find the entries of a selection.
+                  warnings:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/promotionDependencyWarning.generated'
+                    description: Promote only. References from the workflows of this project to a credential, workflow or variable that does not exist on this instance.
                   revision:
                     type: string
                     description: A hash of what this preview shows. Send it as `expectedPreviewRevision` with Promote or Apply to run only when the preview did not change.
@@ -14694,7 +15202,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Applies selected changes from the project's Apply branch. The project's name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status `source-changed` means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status `preview-changed` means this instance changed since that review and nothing was imported. Status `blocked` returns the blockers before import writes: bindings that need setup and conflicts with this instance. Apply cannot move a selected workflow or a folder of this project between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status `applied` includes counts and warnings. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Another operation on the same environment returns 423.
+        Applies selected changes from the project's Apply branch. The project's name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status `source-changed` means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status `preview-changed` means this instance changed since that review and nothing was imported. Status `blocked` returns the blockers before import writes: bindings that need setup, conflicts with this instance, and entries of `check.missingDependencies` that have `blocking: true`. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). Apply cannot move a selected workflow or a folder of this project between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status `applied` includes counts and warnings. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Another operation on the same environment returns 423.
 
         Requires the `promotions:apply` API key scope.
       x-required-scope: promotions:apply
@@ -16075,6 +16583,379 @@ paths:
           $ref: '#/components/responses/conflict'
         '415':
           $ref: '#/components/responses/unsupportedMediaType'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+  /skills:
+    get:
+      operationId: listSkills
+      tags:
+        - Skill
+      summary: List skills
+      description: |-
+        List the skills you can read: instance skills and the skills of your projects. The response is one cursor page: read the next page with the cursor query parameter. Narrow the list to one project with projectId. The source field tells how a skill was created. A synced skill has the source github.
+
+        Requires the `skill:list` API key scope.
+      x-required-scope: skill:list
+      parameters:
+        - $ref: '#/components/parameters/cursor'
+        - $ref: '#/components/parameters/limit'
+        - schema:
+            type: string
+            minLength: 1
+          required: false
+          name: projectId
+          in: query
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        description:
+                          type: string
+                        scope:
+                          type: string
+                          enum:
+                            - project
+                            - instance
+                        projectId:
+                          type: string
+                          nullable: true
+                        source:
+                          type: string
+                          enum:
+                            - ui
+                            - agent
+                            - mcp
+                            - assistant
+                            - import
+                            - github
+                            - api
+                        latestVersion:
+                          type: number
+                        availableToAssistant:
+                          type: boolean
+                        availableToMCP:
+                          type: boolean
+                        createdAt:
+                          type: string
+                        updatedAt:
+                          type: string
+                      required:
+                        - id
+                        - name
+                        - description
+                        - scope
+                        - projectId
+                        - source
+                        - latestVersion
+                        - availableToAssistant
+                        - availableToMCP
+                        - createdAt
+                        - updatedAt
+                  nextCursor:
+                    type: string
+                    nullable: true
+                required:
+                  - data
+                  - nextCursor
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+    post:
+      operationId: createSkill
+      tags:
+        - Skill
+      summary: Create a skill
+      description: |-
+        Create an instance skill, or a skill in a project you have access to. A project skill needs projectId. A name that another skill in the same scope uses fails with 409.
+
+        Requires the `skill:create` API key scope.
+      x-required-scope: skill:create
+      parameters:
+        - $ref: '#/components/parameters/idempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                description:
+                  type: string
+                  minLength: 1
+                  maxLength: 1024
+                instructions:
+                  type: string
+                  maxLength: 65536
+                references:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      path:
+                        type: string
+                        minLength: 1
+                        maxLength: 512
+                      content:
+                        type: string
+                      isBinary:
+                        type: boolean
+                        enum:
+                          - true
+                    required:
+                      - path
+                      - content
+                    additionalProperties: false
+                  maxItems: 500
+                scope:
+                  type: string
+                  enum:
+                    - project
+                    - instance
+                projectId:
+                  type: string
+                  nullable: true
+                  minLength: 1
+                  maxLength: 36
+                availableToAssistant:
+                  type: boolean
+                availableToMCP:
+                  type: boolean
+              required:
+                - name
+                - description
+                - instructions
+                - scope
+              additionalProperties: false
+      responses:
+        '201':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/skillPublicDto.generated'
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '409':
+          $ref: '#/components/responses/conflict'
+        '415':
+          $ref: '#/components/responses/unsupportedMediaType'
+        '422':
+          $ref: '#/components/responses/unprocessableEntity'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+  /skills/{skillId}:
+    get:
+      operationId: getSkill
+      tags:
+        - Skill
+      summary: Retrieve a skill
+      description: |-
+        Retrieve one skill by ID with the content of its latest version. The source field tells how the skill was created. A synced skill has the source github.
+
+        Requires the `skill:read` API key scope.
+      x-required-scope: skill:read
+      parameters:
+        - schema:
+            type: string
+          required: true
+          description: The ID of the skill.
+          name: skillId
+          in: path
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/skillPublicDto.generated'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+    put:
+      operationId: updateSkill
+      tags:
+        - Skill
+      summary: Update a skill
+      description: |-
+        Replace the skill and save it as the next version. Send the whole skill: the body of the retrieve endpoint is a valid body. Send back the skillHash you read: if the content, the place or the availability of the skill changed since then, the save fails with 409. The server ignores id, source, latestVersion, createdAt and updatedAt. The content of a synced skill is read-only: a change to it fails with 400. Change scope and projectId to move the skill: a move needs the skill:create and skill:delete scopes too.
+
+        Requires the `skill:update` API key scope.
+      x-required-scope: skill:update
+      parameters:
+        - schema:
+            type: string
+          required: true
+          description: The ID of the skill.
+          name: skillId
+          in: path
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 128
+                description:
+                  type: string
+                  minLength: 1
+                  maxLength: 1024
+                instructions:
+                  type: string
+                  maxLength: 65536
+                references:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      path:
+                        type: string
+                        minLength: 1
+                        maxLength: 512
+                      content:
+                        type: string
+                      isBinary:
+                        type: boolean
+                        enum:
+                          - true
+                    required:
+                      - path
+                      - content
+                    additionalProperties: false
+                  maxItems: 500
+                scope:
+                  type: string
+                  enum:
+                    - project
+                    - instance
+                projectId:
+                  type: string
+                  nullable: true
+                  minLength: 1
+                  maxLength: 36
+                availableToAssistant:
+                  type: boolean
+                availableToMCP:
+                  type: boolean
+                skillHash:
+                  type: string
+                  minLength: 1
+                id:
+                  type: string
+                source:
+                  type: string
+                  enum:
+                    - ui
+                    - agent
+                    - mcp
+                    - assistant
+                    - import
+                    - github
+                    - api
+                latestVersion:
+                  type: number
+                createdAt:
+                  type: string
+                updatedAt:
+                  type: string
+              required:
+                - name
+                - description
+                - instructions
+                - references
+                - scope
+                - projectId
+                - availableToAssistant
+                - availableToMCP
+                - skillHash
+              additionalProperties: false
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/skillPublicDto.generated'
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '409':
+          $ref: '#/components/responses/conflict'
+        '415':
+          $ref: '#/components/responses/unsupportedMediaType'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+    delete:
+      operationId: deleteSkill
+      tags:
+        - Skill
+      summary: Delete a skill
+      description: |-
+        Delete a skill with all its versions. A skill that an agent uses cannot be deleted.
+
+        Requires the `skill:delete` API key scope.
+      x-required-scope: skill:delete
+      parameters:
+        - schema:
+            type: string
+          required: true
+          description: The ID of the skill.
+          name: skillId
+          in: path
+      responses:
+        '204':
+          description: Operation successful.
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '409':
+          $ref: '#/components/responses/conflict'
         '429':
           $ref: '#/components/responses/tooManyRequests'
   /settings/sso/oidc:
@@ -25010,6 +25891,38 @@ components:
           required:
             - sourceN8nVersion
             - sourceId
+        skills:
+          type: array
+          items:
+            type: object
+            properties:
+              sourceSkillId:
+                type: string
+              localId:
+                type: string
+              name:
+                type: string
+              projectId:
+                type: string
+                nullable: true
+              status:
+                type: string
+                enum:
+                  - created
+                  - updated
+                  - unchanged
+                  - skipped
+                  - deleted
+              followingAgentCount:
+                type: integer
+                minimum: 0
+            required:
+              - sourceSkillId
+              - localId
+              - name
+              - projectId
+              - status
+              - followingAgentCount
         agents:
           type: array
           items:
@@ -25190,6 +26103,30 @@ components:
                 - updated
                 - removed
                 - skipped
+            skills:
+              type: object
+              properties:
+                created:
+                  type: integer
+                  minimum: 0
+                updated:
+                  type: integer
+                  minimum: 0
+                unchanged:
+                  type: integer
+                  minimum: 0
+                skipped:
+                  type: integer
+                  minimum: 0
+                deleted:
+                  type: integer
+                  minimum: 0
+              required:
+                - created
+                - updated
+                - unchanged
+                - skipped
+                - deleted
             agents:
               type: object
               properties:
@@ -25565,6 +26502,20 @@ components:
         - id
     importBlockingIssue.generated:
       oneOf:
+        - type: object
+          properties:
+            type:
+              type: string
+              enum:
+                - skill-conflict
+            skillId:
+              type: string
+            message:
+              type: string
+          required:
+            - type
+            - skillId
+            - message
         - type: object
           properties:
             type:
@@ -27004,11 +27955,15 @@ components:
             - whenConfigured
             - alwaysRequired
           description: 'Whether a promote needs a review. `whenConfigured`: each Promote environment uses its own review setting. `alwaysRequired`: every promote pushes a new branch. With a `gitlab` provider, it also opens a merge request. With a `git` provider, n8n cannot see the review and cannot stop direct pushes.'
+        projectEnvironments:
+          type: boolean
+          description: Whether project environments are on for this instance.
       required:
         - whoCanPromote
         - whoCanApprove
         - whoCanApply
         - requireApproval
+        - projectEnvironments
     promotionProviderPublicDto.generated:
       type: object
       properties:
@@ -27327,6 +28282,172 @@ components:
         - direction
         - branchName
         - hasCheckout
+    promotionMissingDependency.generated:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+            - credential
+            - variable
+            - workflow
+          description: A sub-workflow and an error workflow are both `workflow`.
+        id:
+          type: string
+          minLength: 1
+          description: The id that the workflows reference. A variable has no id.
+        name:
+          type: string
+        credentialType:
+          type: string
+          minLength: 1
+        group:
+          type: string
+          enum:
+            - needs-action
+            - outside-access
+            - other-project
+            - personal
+          description: '`needs-action` (Apply): you can resolve it on this instance. `outside-access`: it is in a project that you cannot access, or (Apply, reason `not-on-branch`) the branch does not hold it under a project. `other-project` (Promote): it is in another project that you can access, and this Promote does not include it. `personal` (Promote): it is in a personal project, which a promotion does not carry.'
+        reason:
+          type: string
+          enum:
+            - not-on-branch
+            - personal-project
+            - not-on-instance
+            - not-shared
+            - type-mismatch
+            - unknown-type
+            - incompatible-usage-scope
+            - archived
+            - caller-policy
+        accessible:
+          type: boolean
+          description: Whether you can access the project that holds the dependency.
+        project:
+          type: object
+          properties:
+            id:
+              type: string
+              minLength: 1
+            name:
+              type: string
+          required:
+            - id
+            - name
+          description: The team project that holds the dependency. Only an entry of the group `other-project` has it, because you can access that project.
+        blocking:
+          type: boolean
+          description: Whether the operation stops on this dependency. When false, the operation continues without it.
+        condition:
+          type: string
+          enum:
+            - target-selected
+            - target-not-selected
+          description: Only in the Apply preview of a project, for a workflow entry. The entry holds only when the selection includes (`target-selected`) or does not include (`target-not-selected`) the workflow with this `id`. Without it, the entry holds for every selection.
+        consumers:
+          type: array
+          items:
+            type: object
+            properties:
+              project:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    minLength: 1
+                  name:
+                    type: string
+                required:
+                  - id
+                  - name
+              workflows:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      minLength: 1
+                    name:
+                      type: string
+                  required:
+                    - id
+                    - name
+                minItems: 1
+            required:
+              - project
+              - workflows
+          minItems: 1
+      required:
+        - kind
+        - name
+        - group
+        - reason
+        - accessible
+        - blocking
+        - consumers
+    promotionDependencyWarning.generated:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum:
+            - credential
+            - variable
+            - workflow
+        code:
+          type: string
+          enum:
+            - missing-on-source
+        id:
+          type: string
+          minLength: 1
+        name:
+          type: string
+        blocking:
+          type: boolean
+          description: Whether the operation stops on this reference.
+        consumers:
+          type: array
+          items:
+            type: object
+            properties:
+              project:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    minLength: 1
+                  name:
+                    type: string
+                required:
+                  - id
+                  - name
+              workflows:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      minLength: 1
+                    name:
+                      type: string
+                  required:
+                    - id
+                    - name
+                minItems: 1
+            required:
+              - project
+              - workflows
+          minItems: 1
+      required:
+        - kind
+        - code
+        - name
+        - blocking
+        - consumers
     promotionCredentialExpressionValue.generated:
       anyOf:
         - type: string
@@ -27813,76 +28934,6 @@ components:
                     type: string
                     enum:
                       - unknown-type
-                required:
-                  - kind
-                  - sourceId
-                  - name
-                  - expectedTypes
-                  - referenceFiles
-                  - consumers
-                  - code
-              - type: object
-                properties:
-                  kind:
-                    type: string
-                    enum:
-                      - credential
-                  sourceId:
-                    type: string
-                    nullable: true
-                    minLength: 1
-                  name:
-                    type: string
-                  expectedTypes:
-                    type: array
-                    items:
-                      type: string
-                    minItems: 1
-                  filePath:
-                    type: string
-                  referenceFiles:
-                    type: array
-                    items:
-                      type: string
-                    minItems: 1
-                  consumers:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        project:
-                          type: object
-                          properties:
-                            id:
-                              type: string
-                              minLength: 1
-                            name:
-                              type: string
-                          required:
-                            - id
-                            - name
-                        workflows:
-                          type: array
-                          items:
-                            type: object
-                            properties:
-                              id:
-                                type: string
-                                minLength: 1
-                              name:
-                                type: string
-                            required:
-                              - id
-                              - name
-                          minItems: 1
-                      required:
-                        - project
-                        - workflows
-                    minItems: 1
-                  code:
-                    type: string
-                    enum:
-                      - unknown-owner
                 required:
                   - kind
                   - sourceId
@@ -28677,12 +29728,18 @@ components:
               - name
               - scope
               - consumers
+        missingDependencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/promotionMissingDependency.generated'
+          description: Every credential, variable, sub-workflow and error workflow that the applied workflows use, and that is not usable on this instance after the Apply. An entry of the group `needs-action` can also be in `missingBindings`, `accessRequirements` or `conflicts`, which hold the details to resolve it. An entry of the group `outside-access` is only in this list.
       required:
         - missingProjects
         - missingBindings
         - accessRequirements
         - conflicts
         - warnings
+        - missingDependencies
     applyPackageResultDto.generated:
       oneOf:
         - type: object
@@ -30289,6 +31346,78 @@ components:
         - sharedPersonalCredentialsCount
         - redactionEnforcement
       additionalProperties: false
+    skillPublicDto.generated:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        scope:
+          type: string
+          enum:
+            - project
+            - instance
+        projectId:
+          type: string
+          nullable: true
+        source:
+          type: string
+          enum:
+            - ui
+            - agent
+            - mcp
+            - assistant
+            - import
+            - github
+            - api
+        latestVersion:
+          type: number
+        availableToAssistant:
+          type: boolean
+        availableToMCP:
+          type: boolean
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+        instructions:
+          type: string
+        references:
+          type: array
+          items:
+            type: object
+            properties:
+              path:
+                type: string
+              content:
+                type: string
+              isBinary:
+                type: boolean
+                enum:
+                  - true
+            required:
+              - path
+              - content
+        skillHash:
+          type: string
+      required:
+        - id
+        - name
+        - description
+        - scope
+        - projectId
+        - source
+        - latestVersion
+        - availableToAssistant
+        - availableToMCP
+        - createdAt
+        - updatedAt
+        - instructions
+        - references
+        - skillHash
     oidcConfigurationPublicDto.generated:
       type: object
       properties:

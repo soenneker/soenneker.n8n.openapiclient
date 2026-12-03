@@ -8,33 +8,25 @@ namespace Soenneker.N8n.OpenApiClient.Models
     public enum PromotionApplyCheckGeneratedConflictsItemOneOf12Reason
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "missing")]
+        [EnumMember(Value = "rename-drift")]
         #pragma warning disable CS1591
-        Missing,
+        RenameDrift,
         #pragma warning restore CS1591
-        [EnumMember(Value = "id-conflict")]
+        [EnumMember(Value = "name-collision")]
         #pragma warning disable CS1591
-        IdConflict,
+        NameCollision,
         #pragma warning restore CS1591
-        [EnumMember(Value = "name-conflict")]
+        [EnumMember(Value = "invalid-name")]
         #pragma warning disable CS1591
-        NameConflict,
+        InvalidName,
         #pragma warning restore CS1591
-        [EnumMember(Value = "schema-incompatible")]
+        [EnumMember(Value = "invalid-id")]
         #pragma warning disable CS1591
-        SchemaIncompatible,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "module-disabled")]
-        #pragma warning disable CS1591
-        ModuleDisabled,
+        InvalidId,
         #pragma warning restore CS1591
         [EnumMember(Value = "permission-denied")]
         #pragma warning disable CS1591
         PermissionDenied,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "column-id-conflict")]
-        #pragma warning disable CS1591
-        ColumnIdConflict,
         #pragma warning restore CS1591
     }
 }

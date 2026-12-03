@@ -8,25 +8,33 @@ namespace Soenneker.N8n.OpenApiClient.Models
     public enum ImportBlockingIssueGeneratedOneOf20Kind
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "rename-drift")]
+        [EnumMember(Value = "missing")]
         #pragma warning disable CS1591
-        RenameDrift,
+        Missing,
         #pragma warning restore CS1591
-        [EnumMember(Value = "name-collision")]
+        [EnumMember(Value = "id-conflict")]
         #pragma warning disable CS1591
-        NameCollision,
+        IdConflict,
         #pragma warning restore CS1591
-        [EnumMember(Value = "invalid-name")]
+        [EnumMember(Value = "name-conflict")]
         #pragma warning disable CS1591
-        InvalidName,
+        NameConflict,
         #pragma warning restore CS1591
-        [EnumMember(Value = "invalid-id")]
+        [EnumMember(Value = "schema-incompatible")]
         #pragma warning disable CS1591
-        InvalidId,
+        SchemaIncompatible,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "module-disabled")]
+        #pragma warning disable CS1591
+        ModuleDisabled,
         #pragma warning restore CS1591
         [EnumMember(Value = "permission-denied")]
         #pragma warning disable CS1591
         PermissionDenied,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "column-id-conflict")]
+        #pragma warning disable CS1591
+        ColumnIdConflict,
         #pragma warning restore CS1591
     }
 }

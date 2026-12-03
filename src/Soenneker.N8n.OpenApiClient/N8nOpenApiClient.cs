@@ -24,6 +24,7 @@ using Soenneker.N8n.OpenApiClient.Promotions;
 using Soenneker.N8n.OpenApiClient.RoleMappingRules;
 using Soenneker.N8n.OpenApiClient.Roles;
 using Soenneker.N8n.OpenApiClient.Settings;
+using Soenneker.N8n.OpenApiClient.Skills;
 using Soenneker.N8n.OpenApiClient.SourceControl;
 using Soenneker.N8n.OpenApiClient.Tags;
 using Soenneker.N8n.OpenApiClient.Users;
@@ -130,6 +131,11 @@ namespace Soenneker.N8n.OpenApiClient
         public global::Soenneker.N8n.OpenApiClient.Settings.SettingsRequestBuilder Settings
         {
             get => new global::Soenneker.N8n.OpenApiClient.Settings.SettingsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The skills property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Skills.SkillsRequestBuilder Skills
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Skills.SkillsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The sourceControl property</summary>
         public global::Soenneker.N8n.OpenApiClient.SourceControl.SourceControlRequestBuilder SourceControl

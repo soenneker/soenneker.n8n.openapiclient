@@ -39,6 +39,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("removedFolders") is { } nullNodeRemovedFolders && nullNodeRemovedFolders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemovedFolders = null;
             if (parseNode.GetChildNode("removedWorkflows") is null) { _explicitNullValueRemovedWorkflows = default!; _explicitNullProperties?.Remove("removedWorkflows"); }
             else if (parseNode.GetChildNode("removedWorkflows") is { } nullNodeRemovedWorkflows && nullNodeRemovedWorkflows.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemovedWorkflows = null;
+            if (parseNode.GetChildNode("skills") is null) { _explicitNullValueSkills = default!; _explicitNullProperties?.Remove("skills"); }
+            else if (parseNode.GetChildNode("skills") is { } nullNodeSkills && nullNodeSkills.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Skills = null;
             if (parseNode.GetChildNode("tags") is null) { _explicitNullValueTags = default!; _explicitNullProperties?.Remove("tags"); }
             else if (parseNode.GetChildNode("tags") is { } nullNodeTags && nullNodeTags.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Tags = null;
             if (parseNode.GetChildNode("variables") is null) { _explicitNullValueVariables = default!; _explicitNullProperties?.Remove("variables"); }
@@ -159,6 +161,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedWorkflowsItem> RemovedWorkflows { get => _explicitNullValueRemovedWorkflows; set { _explicitNullValueRemovedWorkflows = value; AdditionalData?.Remove("removedWorkflows"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("removedWorkflows"); else _explicitNullProperties?.Remove("removedWorkflows"); } }
         private List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedWorkflowsItem> _explicitNullValueRemovedWorkflows = default!;
 #endif
+        /// <summary>The skills property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedSkillsItem>? Skills { get => _explicitNullValueSkills; set { _explicitNullValueSkills = value; AdditionalData?.Remove("skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skills"); else _explicitNullProperties?.Remove("skills"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedSkillsItem>? _explicitNullValueSkills = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedSkillsItem> Skills { get => _explicitNullValueSkills; set { _explicitNullValueSkills = value; AdditionalData?.Remove("skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skills"); else _explicitNullProperties?.Remove("skills"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedSkillsItem> _explicitNullValueSkills = default!;
+#endif
         /// <summary>Resolution of the tags referenced by the imported workflows, matched by source id. Tag names only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -212,7 +224,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "agents", n => { Agents = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "bindings", n => { Bindings = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedBindings>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedBindings.CreateFromDiscriminatorValue); } },
@@ -225,6 +237,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "projects", n => { Projects = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedProjectsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedProjectsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "removedFolders", n => { RemovedFolders = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedFoldersItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedFoldersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "removedWorkflows", n => { RemovedWorkflows = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedWorkflowsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedWorkflowsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "skills", n => { Skills = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedSkillsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedSkillsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tags", n => { Tags = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedTags>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedTags.CreateFromDiscriminatorValue); } },
                 { "variables", n => { Variables = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedVariables>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedVariables.CreateFromDiscriminatorValue); } },
                 { "workflows", n => { Workflows = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedWorkflowsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedWorkflowsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -248,6 +261,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedProjectsItem>("projects", Projects);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedFoldersItem>("removedFolders", RemovedFolders);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedWorkflowsItem>("removedWorkflows", RemovedWorkflows);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedSkillsItem>("skills", Skills);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedTags>("tags", Tags);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedVariables>("variables", Variables);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedWorkflowsItem>("workflows", Workflows);

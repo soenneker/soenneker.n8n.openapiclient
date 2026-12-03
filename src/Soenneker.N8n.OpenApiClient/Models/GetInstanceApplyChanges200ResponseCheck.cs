@@ -23,6 +23,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("conflicts") is { } nullNodeConflicts && nullNodeConflicts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Conflicts = null;
             if (parseNode.GetChildNode("missingBindings") is null) { _explicitNullValueMissingBindings = default!; _explicitNullProperties?.Remove("missingBindings"); }
             else if (parseNode.GetChildNode("missingBindings") is { } nullNodeMissingBindings && nullNodeMissingBindings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MissingBindings = null;
+            if (parseNode.GetChildNode("missingDependencies") is null) { _explicitNullValueMissingDependencies = default!; _explicitNullProperties?.Remove("missingDependencies"); }
+            else if (parseNode.GetChildNode("missingDependencies") is { } nullNodeMissingDependencies && nullNodeMissingDependencies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MissingDependencies = null;
             if (parseNode.GetChildNode("missingProjects") is null) { _explicitNullValueMissingProjects = default!; _explicitNullProperties?.Remove("missingProjects"); }
             else if (parseNode.GetChildNode("missingProjects") is { } nullNodeMissingProjects && nullNodeMissingProjects.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MissingProjects = null;
             if (parseNode.GetChildNode("movedFolders") is null) { _explicitNullValueMovedFolders = default!; _explicitNullProperties?.Remove("movedFolders"); }
@@ -64,6 +66,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
 #else
         public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem> MissingBindings { get => _explicitNullValueMissingBindings; set { _explicitNullValueMissingBindings = value; AdditionalData?.Remove("missingBindings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missingBindings"); else _explicitNullProperties?.Remove("missingBindings"); } }
         private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem> _explicitNullValueMissingBindings = default!;
+#endif
+        /// <summary>Every credential, variable, sub-workflow and error workflow that the applied workflows use, and that is not usable on this instance after the Apply. An entry of the group `needs-action` can also be in `missingBindings`, `accessRequirements` or `conflicts`, which hold the details to resolve it. An entry of the group `outside-access` is only in this list.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>? MissingDependencies { get => _explicitNullValueMissingDependencies; set { _explicitNullValueMissingDependencies = value; AdditionalData?.Remove("missingDependencies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missingDependencies"); else _explicitNullProperties?.Remove("missingDependencies"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>? _explicitNullValueMissingDependencies = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated> MissingDependencies { get => _explicitNullValueMissingDependencies; set { _explicitNullValueMissingDependencies = value; AdditionalData?.Remove("missingDependencies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missingDependencies"); else _explicitNullProperties?.Remove("missingDependencies"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated> _explicitNullValueMissingDependencies = default!;
 #endif
         /// <summary>Projects in the package that do not exist on this instance. The check keeps their metadata without checking project creation rules. The project creation API can reject invalid values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -128,11 +140,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "accessRequirements", n => { AccessRequirements = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedAccessRequirementsItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedAccessRequirementsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conflicts", n => { Conflicts = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "missingBindings", n => { MissingBindings = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "missingDependencies", n => { MissingDependencies = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>(global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "missingProjects", n => { MissingProjects = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingProjectsItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingProjectsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "movedFolders", n => { MovedFolders = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GetInstanceApplyChanges200ResponseCheckMovedFoldersItem>(global::Soenneker.N8n.OpenApiClient.Models.GetInstanceApplyChanges200ResponseCheckMovedFoldersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "movedWorkflows", n => { MovedWorkflows = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GetInstanceApplyChanges200ResponseCheckMovedWorkflowsItem>(global::Soenneker.N8n.OpenApiClient.Models.GetInstanceApplyChanges200ResponseCheckMovedWorkflowsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -149,6 +162,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedAccessRequirementsItem>("accessRequirements", AccessRequirements);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItem>("conflicts", Conflicts);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem>("missingBindings", MissingBindings);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>("missingDependencies", MissingDependencies);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingProjectsItem>("missingProjects", MissingProjects);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GetInstanceApplyChanges200ResponseCheckMovedFoldersItem>("movedFolders", MovedFolders);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GetInstanceApplyChanges200ResponseCheckMovedWorkflowsItem>("movedWorkflows", MovedWorkflows);

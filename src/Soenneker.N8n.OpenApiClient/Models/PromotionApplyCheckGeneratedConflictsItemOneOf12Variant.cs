@@ -51,8 +51,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
         private string _explicitNullValueId = default!;
 #endif
         /// <summary>The kind property</summary>
-        public global::Soenneker.N8n.OpenApiClient.Models.DataTableKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.DataTableKind? _explicitNullValueKind = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.TagKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.TagKind? _explicitNullValueKind = default!;
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -86,7 +86,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             {
                 { "consumers", n => { Consumers = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf12ConsumersItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf12ConsumersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.DataTableKind>(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.TagKind>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "reason", n => { Reason = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf12Reason>(); } },
             };
@@ -101,7 +101,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             base.Serialize(writer);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf12ConsumersItem>("consumers", Consumers);
             writer.WriteStringValue("id", Id);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.DataTableKind>("kind", Kind);
+            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.TagKind>("kind", Kind);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf12Reason>("reason", Reason);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

@@ -18,17 +18,53 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
             base.CaptureExplicitNulls(parseNode);
+            if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
+            else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("instanceProject") is null) { _explicitNullValueInstanceProject = default!; _explicitNullProperties?.Remove("instanceProject"); }
+            else if (parseNode.GetChildNode("instanceProject") is { } nullNodeInstanceProject && nullNodeInstanceProject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InstanceProject = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
+            if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
+            else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("project") is null) { _explicitNullValueProject = default!; _explicitNullProperties?.Remove("project"); }
             else if (parseNode.GetChildNode("project") is { } nullNodeProject && nullNodeProject.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Project = null;
-            if (parseNode.GetChildNode("reason") is null) { _explicitNullValueReason = default!; _explicitNullProperties?.Remove("reason"); }
-            else if (parseNode.GetChildNode("reason") is { } nullNodeReason && nullNodeReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reason = null;
+            if (parseNode.GetChildNode("projectExists") is null) { _explicitNullValueProjectExists = default!; _explicitNullProperties?.Remove("projectExists"); }
+            else if (parseNode.GetChildNode("projectExists") is { } nullNodeProjectExists && nullNodeProjectExists.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectExists = null;
         }
 
+        /// <summary>The id property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private string? _explicitNullValueId = default!;
+#nullable restore
+#else
+        public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
+        private string _explicitNullValueId = default!;
+#endif
+        /// <summary>The instanceProject property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14InstanceProject? InstanceProject { get => _explicitNullValueInstanceProject; set { _explicitNullValueInstanceProject = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instanceProject"); else _explicitNullProperties?.Remove("instanceProject"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14InstanceProject? _explicitNullValueInstanceProject = default!;
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14InstanceProject InstanceProject { get => _explicitNullValueInstanceProject; set { _explicitNullValueInstanceProject = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("instanceProject"); else _explicitNullProperties?.Remove("instanceProject"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14InstanceProject _explicitNullValueInstanceProject = default!;
+#endif
         /// <summary>The kind property</summary>
-        public global::Soenneker.N8n.OpenApiClient.Models.ProjectKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.ProjectKind? _explicitNullValueKind = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Kind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Kind? _explicitNullValueKind = default!;
+        /// <summary>The name property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private string? _explicitNullValueName = default!;
+#nullable restore
+#else
+        public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private string _explicitNullValueName = default!;
+#endif
         /// <summary>The project property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -39,16 +75,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Project Project { get => _explicitNullValueProject; set { _explicitNullValueProject = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("project"); else _explicitNullProperties?.Remove("project"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Project _explicitNullValueProject = default!;
 #endif
-        /// <summary>The reason property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
-        private string? _explicitNullValueReason = default!;
-#nullable restore
-#else
-        public string Reason { get => _explicitNullValueReason; set { _explicitNullValueReason = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reason"); else _explicitNullProperties?.Remove("reason"); } }
-        private string _explicitNullValueReason = default!;
-#endif
+        /// <summary>The projectExists property</summary>
+        public bool? ProjectExists { get => _explicitNullValueProjectExists; set { _explicitNullValueProjectExists = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectExists"); else _explicitNullProperties?.Remove("projectExists"); } }
+        private bool? _explicitNullValueProjectExists = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -67,9 +96,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectKind>(); } },
+                { "id", n => { Id = n.GetStringValue(); } },
+                { "instanceProject", n => { InstanceProject = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14InstanceProject>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14InstanceProject.CreateFromDiscriminatorValue); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Kind>(); } },
+                { "name", n => { Name = n.GetStringValue(); } },
                 { "project", n => { Project = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Project>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Project.CreateFromDiscriminatorValue); } },
-                { "reason", n => { Reason = n.GetStringValue(); } },
+                { "projectExists", n => { ProjectExists = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -80,9 +112,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectKind>("kind", Kind);
+            writer.WriteStringValue("id", Id);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14InstanceProject>("instanceProject", InstanceProject);
+            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Kind>("kind", Kind);
+            writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf14Project>("project", Project);
-            writer.WriteStringValue("reason", Reason);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteBoolValue("projectExists", ProjectExists);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

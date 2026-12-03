@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
-    /// <summary>Whether or not to include the execution&apos;s detailed data.</summary>
+    /// <summary>Whether or not to include the execution&apos;s detailed data</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetExecutionIncludeDataParameter
     {

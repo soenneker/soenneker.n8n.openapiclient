@@ -27,12 +27,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("dependencies") is { } nullNodeDependencies && nullNodeDependencies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Dependencies = null;
             if (parseNode.GetChildNode("environment") is null) { _explicitNullValueEnvironment = default!; _explicitNullProperties?.Remove("environment"); }
             else if (parseNode.GetChildNode("environment") is { } nullNodeEnvironment && nullNodeEnvironment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Environment = null;
+            if (parseNode.GetChildNode("missingDependencies") is null) { _explicitNullValueMissingDependencies = default!; _explicitNullProperties?.Remove("missingDependencies"); }
+            else if (parseNode.GetChildNode("missingDependencies") is { } nullNodeMissingDependencies && nullNodeMissingDependencies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MissingDependencies = null;
             if (parseNode.GetChildNode("resources") is null) { _explicitNullValueResources = default!; _explicitNullProperties?.Remove("resources"); }
             else if (parseNode.GetChildNode("resources") is { } nullNodeResources && nullNodeResources.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Resources = null;
             if (parseNode.GetChildNode("revision") is null) { _explicitNullValueRevision = default!; _explicitNullProperties?.Remove("revision"); }
             else if (parseNode.GetChildNode("revision") is { } nullNodeRevision && nullNodeRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Revision = null;
             if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
             else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
+            if (parseNode.GetChildNode("warnings") is null) { _explicitNullValueWarnings = default!; _explicitNullProperties?.Remove("warnings"); }
+            else if (parseNode.GetChildNode("warnings") is { } nullNodeWarnings && nullNodeWarnings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Warnings = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -87,6 +91,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseEnvironment Environment { get => _explicitNullValueEnvironment; set { _explicitNullValueEnvironment = value; AdditionalData?.Remove("environment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("environment"); else _explicitNullProperties?.Remove("environment"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseEnvironment _explicitNullValueEnvironment = default!;
 #endif
+        /// <summary>Promote only. The credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that are not on the branch after the Promote. Use `consumers` to find the entries of a selection.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>? MissingDependencies { get => _explicitNullValueMissingDependencies; set { _explicitNullValueMissingDependencies = value; AdditionalData?.Remove("missingDependencies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missingDependencies"); else _explicitNullProperties?.Remove("missingDependencies"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>? _explicitNullValueMissingDependencies = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated> MissingDependencies { get => _explicitNullValueMissingDependencies; set { _explicitNullValueMissingDependencies = value; AdditionalData?.Remove("missingDependencies"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("missingDependencies"); else _explicitNullProperties?.Remove("missingDependencies"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated> _explicitNullValueMissingDependencies = default!;
+#endif
         /// <summary>The resources property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -117,6 +131,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseSource Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseSource _explicitNullValueSource = default!;
 #endif
+        /// <summary>Promote only. References from the workflows of this project to a credential, workflow or variable that does not exist on this instance.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionDependencyWarningGenerated>? Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionDependencyWarningGenerated>? _explicitNullValueWarnings = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionDependencyWarningGenerated> Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionDependencyWarningGenerated> _explicitNullValueWarnings = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200Response"/> and sets the default values.
         /// </summary>
@@ -140,16 +164,18 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "blocker", n => { Blocker = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseBlocker>(global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseBlocker.CreateFromDiscriminatorValue); } },
                 { "check", n => { Check = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseCheck>(global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseCheck.CreateFromDiscriminatorValue); } },
                 { "commitSha", n => { CommitSha = n.GetStringValue(); } },
                 { "dependencies", n => { Dependencies = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseDependenciesItem>(global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseDependenciesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "environment", n => { Environment = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseEnvironment>(global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseEnvironment.CreateFromDiscriminatorValue); } },
+                { "missingDependencies", n => { MissingDependencies = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>(global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "resources", n => { Resources = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceGenerated>(global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "revision", n => { Revision = n.GetStringValue(); } },
                 { "source", n => { Source = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseSource>(global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseSource.CreateFromDiscriminatorValue); } },
+                { "warnings", n => { Warnings = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionDependencyWarningGenerated>(global::Soenneker.N8n.OpenApiClient.Models.PromotionDependencyWarningGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -164,9 +190,11 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteStringValue("commitSha", CommitSha);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseDependenciesItem>("dependencies", Dependencies);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseEnvironment>("environment", Environment);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>("missingDependencies", MissingDependencies);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceGenerated>("resources", Resources);
             writer.WriteStringValue("revision", Revision);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseSource>("source", Source);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionDependencyWarningGenerated>("warnings", Warnings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

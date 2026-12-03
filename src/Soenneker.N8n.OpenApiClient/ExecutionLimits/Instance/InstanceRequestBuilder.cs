@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance.Usage;
 using Soenneker.N8n.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class InstanceRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The usage property</summary>
+        public global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance.Usage.UsageRequestBuilder Usage
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance.Usage.UsageRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance.InstanceRequestBuilder"/> and sets the default values.
         /// </summary>

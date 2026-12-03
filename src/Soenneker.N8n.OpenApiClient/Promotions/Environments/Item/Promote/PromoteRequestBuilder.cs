@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.N8n.OpenApiClient.Models;
+using Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Promote.Check;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -17,6 +18,11 @@ namespace Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Promote
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PromoteRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The check property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Promote.Check.CheckRequestBuilder Check
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Promote.Check.CheckRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Promote.PromoteRequestBuilder"/> and sets the default values.
         /// </summary>

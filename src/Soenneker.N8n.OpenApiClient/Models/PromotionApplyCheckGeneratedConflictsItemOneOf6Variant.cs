@@ -20,20 +20,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
             base.CaptureExplicitNulls(parseNode);
             if (parseNode.GetChildNode("consumers") is null) { _explicitNullValueConsumers = default!; _explicitNullProperties?.Remove("consumers"); }
             else if (parseNode.GetChildNode("consumers") is { } nullNodeConsumers && nullNodeConsumers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Consumers = null;
-            if (parseNode.GetChildNode("expectedTypes") is null) { _explicitNullValueExpectedTypes = default!; _explicitNullProperties?.Remove("expectedTypes"); }
-            else if (parseNode.GetChildNode("expectedTypes") is { } nullNodeExpectedTypes && nullNodeExpectedTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedTypes = null;
-            if (parseNode.GetChildNode("filePath") is null) { _explicitNullValueFilePath = default!; _explicitNullProperties?.Remove("filePath"); }
-            else if (parseNode.GetChildNode("filePath") is { } nullNodeFilePath && nullNodeFilePath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FilePath = null;
             if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("referenceFiles") is null) { _explicitNullValueReferenceFiles = default!; _explicitNullProperties?.Remove("referenceFiles"); }
             else if (parseNode.GetChildNode("referenceFiles") is { } nullNodeReferenceFiles && nullNodeReferenceFiles.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReferenceFiles = null;
-            if (parseNode.GetChildNode("sourceId") is null) { _explicitNullValueSourceId = default!; _explicitNullProperties?.Remove("sourceId"); }
-            else if (parseNode.GetChildNode("sourceId") is { } nullNodeSourceId && nullNodeSourceId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceId = null;
-            if (parseNode.GetChildNode("usageScope") is null) { _explicitNullValueUsageScope = default!; _explicitNullProperties?.Remove("usageScope"); }
-            else if (parseNode.GetChildNode("usageScope") is { } nullNodeUsageScope && nullNodeUsageScope.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UsageScope = null;
         }
 
         /// <summary>The consumers property</summary>
@@ -46,29 +38,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf6ConsumersItem> Consumers { get => _explicitNullValueConsumers; set { _explicitNullValueConsumers = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("consumers"); else _explicitNullProperties?.Remove("consumers"); } }
         private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf6ConsumersItem> _explicitNullValueConsumers = default!;
 #endif
-        /// <summary>The expectedTypes property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? ExpectedTypes { get => _explicitNullValueExpectedTypes; set { _explicitNullValueExpectedTypes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expectedTypes"); else _explicitNullProperties?.Remove("expectedTypes"); } }
-        private List<string>? _explicitNullValueExpectedTypes = default!;
-#nullable restore
-#else
-        public List<string> ExpectedTypes { get => _explicitNullValueExpectedTypes; set { _explicitNullValueExpectedTypes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expectedTypes"); else _explicitNullProperties?.Remove("expectedTypes"); } }
-        private List<string> _explicitNullValueExpectedTypes = default!;
-#endif
-        /// <summary>The filePath property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? FilePath { get => _explicitNullValueFilePath; set { _explicitNullValueFilePath = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filePath"); else _explicitNullProperties?.Remove("filePath"); } }
-        private string? _explicitNullValueFilePath = default!;
-#nullable restore
-#else
-        public string FilePath { get => _explicitNullValueFilePath; set { _explicitNullValueFilePath = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filePath"); else _explicitNullProperties?.Remove("filePath"); } }
-        private string _explicitNullValueFilePath = default!;
-#endif
         /// <summary>The kind property</summary>
-        public global::Soenneker.N8n.OpenApiClient.Models.CredentialKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.CredentialKind? _explicitNullValueKind = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.VariableKind? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.VariableKind? _explicitNullValueKind = default!;
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,26 +61,6 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public List<string> ReferenceFiles { get => _explicitNullValueReferenceFiles; set { _explicitNullValueReferenceFiles = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceFiles"); else _explicitNullProperties?.Remove("referenceFiles"); } }
         private List<string> _explicitNullValueReferenceFiles = default!;
 #endif
-        /// <summary>The sourceId property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? SourceId { get => _explicitNullValueSourceId; set { _explicitNullValueSourceId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourceId"); else _explicitNullProperties?.Remove("sourceId"); } }
-        private string? _explicitNullValueSourceId = default!;
-#nullable restore
-#else
-        public string SourceId { get => _explicitNullValueSourceId; set { _explicitNullValueSourceId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sourceId"); else _explicitNullProperties?.Remove("sourceId"); } }
-        private string _explicitNullValueSourceId = default!;
-#endif
-        /// <summary>The usageScope property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UsageScope { get => _explicitNullValueUsageScope; set { _explicitNullValueUsageScope = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usageScope"); else _explicitNullProperties?.Remove("usageScope"); } }
-        private string? _explicitNullValueUsageScope = default!;
-#nullable restore
-#else
-        public string UsageScope { get => _explicitNullValueUsageScope; set { _explicitNullValueUsageScope = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usageScope"); else _explicitNullProperties?.Remove("usageScope"); } }
-        private string _explicitNullValueUsageScope = default!;
-#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -128,13 +80,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "consumers", n => { Consumers = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf6ConsumersItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf6ConsumersItem.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "expectedTypes", n => { ExpectedTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "filePath", n => { FilePath = n.GetStringValue(); } },
-                { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.CredentialKind>(); } },
+                { "kind", n => { Kind = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.VariableKind>(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "referenceFiles", n => { ReferenceFiles = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "sourceId", n => { SourceId = n.GetStringValue(); } },
-                { "usageScope", n => { UsageScope = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -146,13 +94,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedConflictsItemOneOf6ConsumersItem>("consumers", Consumers);
-            writer.WriteCollectionOfPrimitiveValues<string>("expectedTypes", ExpectedTypes);
-            writer.WriteStringValue("filePath", FilePath);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.CredentialKind>("kind", Kind);
+            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.VariableKind>("kind", Kind);
             writer.WriteStringValue("name", Name);
-            writer.WriteCollectionOfPrimitiveValues<string>("referenceFiles", ReferenceFiles);
-            writer.WriteStringValue("sourceId", SourceId);
-            writer.WriteStringValue("usageScope", UsageScope);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteCollectionOfPrimitiveValues<string>("referenceFiles", ReferenceFiles);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

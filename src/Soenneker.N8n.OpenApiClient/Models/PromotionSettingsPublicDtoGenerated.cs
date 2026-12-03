@@ -17,6 +17,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("projectEnvironments") is null) { _explicitNullValueProjectEnvironments = default!; _explicitNullProperties?.Remove("projectEnvironments"); }
+            else if (parseNode.GetChildNode("projectEnvironments") is { } nullNodeProjectEnvironments && nullNodeProjectEnvironments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectEnvironments = null;
             if (parseNode.GetChildNode("requireApproval") is null) { _explicitNullValueRequireApproval = default!; _explicitNullProperties?.Remove("requireApproval"); }
             else if (parseNode.GetChildNode("requireApproval") is { } nullNodeRequireApproval && nullNodeRequireApproval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequireApproval = null;
             if (parseNode.GetChildNode("whoCanApply") is null) { _explicitNullValueWhoCanApply = default!; _explicitNullProperties?.Remove("whoCanApply"); }
@@ -29,6 +31,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Whether project environments are on for this instance.</summary>
+        public bool? ProjectEnvironments { get => _explicitNullValueProjectEnvironments; set { _explicitNullValueProjectEnvironments = value; AdditionalData?.Remove("projectEnvironments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectEnvironments"); else _explicitNullProperties?.Remove("projectEnvironments"); } }
+        private bool? _explicitNullValueProjectEnvironments = default!;
         /// <summary>Whether a promote needs a review. `whenConfigured`: each Promote environment uses its own review setting. `alwaysRequired`: every promote pushes a new branch. With a `gitlab` provider, it also opens a merge request. With a `git` provider, n8n cannot see the review and cannot stop direct pushes.</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval? RequireApproval { get => _explicitNullValueRequireApproval; set { _explicitNullValueRequireApproval = value; AdditionalData?.Remove("requireApproval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requireApproval"); else _explicitNullProperties?.Remove("requireApproval"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval? _explicitNullValueRequireApproval = default!;
@@ -64,8 +69,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "projectEnvironments", n => { ProjectEnvironments = n.GetBoolValue(); } },
                 { "requireApproval", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequireApproval = default; _explicitNullProperties?.Remove("requireApproval"); AdditionalData["requireApproval"] = unknown; } else { RequireApproval = parsed; AdditionalData.Remove("requireApproval"); } } },
                 { "whoCanApply", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhoCanApply = default; _explicitNullProperties?.Remove("whoCanApply"); AdditionalData["whoCanApply"] = unknown; } else { WhoCanApply = parsed; AdditionalData.Remove("whoCanApply"); } } },
                 { "whoCanApprove", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApprove>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhoCanApprove = default; _explicitNullProperties?.Remove("whoCanApprove"); AdditionalData["whoCanApprove"] = unknown; } else { WhoCanApprove = parsed; AdditionalData.Remove("whoCanApprove"); } } },
@@ -79,6 +85,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("projectEnvironments", ProjectEnvironments);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval>("requireApproval", RequireApproval);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply>("whoCanApply", WhoCanApply);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApprove>("whoCanApprove", WhoCanApprove);

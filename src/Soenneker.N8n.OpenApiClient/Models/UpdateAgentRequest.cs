@@ -27,6 +27,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("availableInMCP") is { } nullNodeAvailableInMCP && nullNodeAvailableInMCP.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvailableInMCP = null;
             if (parseNode.GetChildNode("baseConfigHash") is null) { _explicitNullValueBaseConfigHash = default!; _explicitNullProperties?.Remove("baseConfigHash"); }
             else if (parseNode.GetChildNode("baseConfigHash") is { } nullNodeBaseConfigHash && nullNodeBaseConfigHash.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BaseConfigHash = null;
+            if (parseNode.GetChildNode("collectTraces") is null) { _explicitNullValueCollectTraces = default!; _explicitNullProperties?.Remove("collectTraces"); }
+            else if (parseNode.GetChildNode("collectTraces") is { } nullNodeCollectTraces && nullNodeCollectTraces.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CollectTraces = null;
             if (parseNode.GetChildNode("config") is null) { _explicitNullValueConfig = default!; _explicitNullProperties?.Remove("config"); }
             else if (parseNode.GetChildNode("config") is { } nullNodeConfig && nullNodeConfig.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Config = null;
             if (parseNode.GetChildNode("configHash") is null) { _explicitNullValueConfigHash = default!; _explicitNullProperties?.Remove("configHash"); }
@@ -118,6 +120,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
 #else
         public string BaseConfigHash { get => _explicitNullValueBaseConfigHash; set { _explicitNullValueBaseConfigHash = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("baseConfigHash"); else _explicitNullProperties?.Remove("baseConfigHash"); } }
         private string _explicitNullValueBaseConfigHash = default!;
+#endif
+        /// <summary>The collectTraces property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? CollectTraces { get => _explicitNullValueCollectTraces; set { _explicitNullValueCollectTraces = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("collectTraces"); else _explicitNullProperties?.Remove("collectTraces"); } }
+        private UntypedNode? _explicitNullValueCollectTraces = default!;
+#nullable restore
+#else
+        public UntypedNode CollectTraces { get => _explicitNullValueCollectTraces; set { _explicitNullValueCollectTraces = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("collectTraces"); else _explicitNullProperties?.Remove("collectTraces"); } }
+        private UntypedNode _explicitNullValueCollectTraces = default!;
 #endif
         /// <summary>The config property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -335,13 +347,14 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(25)
+            return new Dictionary<string, Action<IParseNode>>(26)
             {
                 { "activeVersion", n => { ActiveVersion = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "activeVersionId", n => { ActiveVersionId = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "adopted", n => { Adopted = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "availableInMCP", n => { AvailableInMCP = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "baseConfigHash", n => { BaseConfigHash = n.GetStringValue(); } },
+                { "collectTraces", n => { CollectTraces = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "config", n => { Config = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.UpdateAgentRequestConfig>(global::Soenneker.N8n.OpenApiClient.Models.UpdateAgentRequestConfig.CreateFromDiscriminatorValue); } },
                 { "configHash", n => { ConfigHash = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
@@ -376,6 +389,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteObjectValue<UntypedNode>("adopted", Adopted);
             writer.WriteObjectValue<UntypedNode>("availableInMCP", AvailableInMCP);
             writer.WriteStringValue("baseConfigHash", BaseConfigHash);
+            writer.WriteObjectValue<UntypedNode>("collectTraces", CollectTraces);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.UpdateAgentRequestConfig>("config", Config);
             writer.WriteStringValue("configHash", ConfigHash);
             writer.WriteObjectValue<UntypedNode>("createdAt", CreatedAt);
