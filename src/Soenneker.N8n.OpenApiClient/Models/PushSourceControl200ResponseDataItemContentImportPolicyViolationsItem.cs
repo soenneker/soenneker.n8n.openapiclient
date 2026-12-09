@@ -29,6 +29,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("message") is { } nullNodeMessage && nullNodeMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Message = null;
             if (parseNode.GetChildNode("optInAvailable") is null) { _explicitNullValueOptInAvailable = default!; _explicitNullProperties?.Remove("optInAvailable"); }
             else if (parseNode.GetChildNode("optInAvailable") is { } nullNodeOptInAvailable && nullNodeOptInAvailable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OptInAvailable = null;
+            if (parseNode.GetChildNode("policyId") is null) { _explicitNullValuePolicyId = default!; _explicitNullProperties?.Remove("policyId"); }
+            else if (parseNode.GetChildNode("policyId") is { } nullNodePolicyId && nullNodePolicyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PolicyId = null;
+            if (parseNode.GetChildNode("policyName") is null) { _explicitNullValuePolicyName = default!; _explicitNullProperties?.Remove("policyName"); }
+            else if (parseNode.GetChildNode("policyName") is { } nullNodePolicyName && nullNodePolicyName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PolicyName = null;
             if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
             else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
             if (parseNode.GetChildNode("resetsAt") is null) { _explicitNullValueResetsAt = default!; _explicitNullProperties?.Remove("resetsAt"); }
@@ -91,6 +95,26 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>The optInAvailable property</summary>
         public bool? OptInAvailable { get => _explicitNullValueOptInAvailable; set { _explicitNullValueOptInAvailable = value; AdditionalData?.Remove("optInAvailable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("optInAvailable"); else _explicitNullProperties?.Remove("optInAvailable"); } }
         private bool? _explicitNullValueOptInAvailable = default!;
+        /// <summary>The policyId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; AdditionalData?.Remove("policyId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyId"); else _explicitNullProperties?.Remove("policyId"); } }
+        private string? _explicitNullValuePolicyId = default!;
+#nullable restore
+#else
+        public string PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; AdditionalData?.Remove("policyId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyId"); else _explicitNullProperties?.Remove("policyId"); } }
+        private string _explicitNullValuePolicyId = default!;
+#endif
+        /// <summary>The policyName property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? PolicyName { get => _explicitNullValuePolicyName; set { _explicitNullValuePolicyName = value; AdditionalData?.Remove("policyName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyName"); else _explicitNullProperties?.Remove("policyName"); } }
+        private string? _explicitNullValuePolicyName = default!;
+#nullable restore
+#else
+        public string PolicyName { get => _explicitNullValuePolicyName; set { _explicitNullValuePolicyName = value; AdditionalData?.Remove("policyName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyName"); else _explicitNullProperties?.Remove("policyName"); } }
+        private string _explicitNullValuePolicyName = default!;
+#endif
         /// <summary>The projectId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -167,7 +191,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "checkId", n => { CheckId = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetStringValue(); } },
@@ -175,6 +199,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "matchedRuleId", n => { MatchedRuleId = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "optInAvailable", n => { OptInAvailable = n.GetBoolValue(); } },
+                { "policyId", n => { PolicyId = n.GetStringValue(); } },
+                { "policyName", n => { PolicyName = n.GetStringValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "resetsAt", n => { ResetsAt = n.GetStringValue(); } },
                 { "scope", n => { Scope = n.GetStringValue(); } },
@@ -196,6 +222,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteStringValue("matchedRuleId", MatchedRuleId);
             writer.WriteStringValue("message", Message);
             writer.WriteBoolValue("optInAvailable", OptInAvailable);
+            writer.WriteStringValue("policyId", PolicyId);
+            writer.WriteStringValue("policyName", PolicyName);
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteStringValue("resetsAt", ResetsAt);
             writer.WriteStringValue("scope", Scope);

@@ -40,7 +40,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance
         {
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the instance execution limit, the period unit, and the default limit for new team projects. A fresh instance returns `periodUnit: month`, `maxExecutions: null`, and `defaultProjectMaxExecutions: null`. Each new team project gets `defaultProjectMaxExecutions` as its own limit when it is created. Existing projects keep their limits.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the instance execution limit, the period unit, and the default limit for new team projects. A fresh instance returns `periodUnit: month`, `maxExecutions: null`, and `defaultProjectMaxExecutions: null`.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.InstanceExecutionLimitDtoGenerated"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.InstanceExecutionLimitDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.InstanceExecutionLimitDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Replaces the instance execution limit settings. All three fields are required, and a `GET` response is a valid `PUT` body. `defaultProjectMaxExecutions` cannot be above `maxExecutions`. Each new team project gets `defaultProjectMaxExecutions` as its own limit when it is created. Existing projects keep their limits.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Replaces the instance execution limit settings. All three fields are required, and a `GET` response is a valid `PUT` body. `defaultProjectMaxExecutions` cannot be above `maxExecutions`.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.InstanceExecutionLimitDtoGenerated"/></returns>
         /// <param name="body">The request body</param>
@@ -92,7 +92,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.InstanceExecutionLimitDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.InstanceExecutionLimitDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the instance execution limit, the period unit, and the default limit for new team projects. A fresh instance returns `periodUnit: month`, `maxExecutions: null`, and `defaultProjectMaxExecutions: null`. Each new team project gets `defaultProjectMaxExecutions` as its own limit when it is created. Existing projects keep their limits.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the instance execution limit, the period unit, and the default limit for new team projects. A fresh instance returns `periodUnit: month`, `maxExecutions: null`, and `defaultProjectMaxExecutions: null`.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -111,7 +111,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance
             return requestInfo;
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Replaces the instance execution limit settings. All three fields are required, and a `GET` response is a valid `PUT` body. `defaultProjectMaxExecutions` cannot be above `maxExecutions`. Each new team project gets `defaultProjectMaxExecutions` as its own limit when it is created. Existing projects keep their limits.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Replaces the instance execution limit settings. All three fields are required, and a `GET` response is a valid `PUT` body. `defaultProjectMaxExecutions` cannot be above `maxExecutions`.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

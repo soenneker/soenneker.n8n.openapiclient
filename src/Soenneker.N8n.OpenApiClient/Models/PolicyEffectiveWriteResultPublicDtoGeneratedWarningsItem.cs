@@ -51,6 +51,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("kind")?.GetStringValue();
             return mappingValue switch
             {
+                "blockedByInstance" => new global::Soenneker.N8n.OpenApiClient.Models.PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant(),
                 "notLoaded" => new global::Soenneker.N8n.OpenApiClient.Models.PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant(),
                 "shadowed" => new global::Soenneker.N8n.OpenApiClient.Models.PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf1Variant(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItem(),

@@ -27,7 +27,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Default execution limit for new team projects, or null for no default. Cannot be above maxExecutions. Each new team project gets this limit when it is created. Existing projects keep their limits.</summary>
+        /// <summary>Default execution limit for new team projects, or null for no default. Cannot be above maxExecutions.</summary>
         public int? DefaultProjectMaxExecutions { get => _explicitNullValueDefaultProjectMaxExecutions; set { _explicitNullValueDefaultProjectMaxExecutions = value; AdditionalData?.Remove("defaultProjectMaxExecutions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultProjectMaxExecutions"); else _explicitNullProperties?.Remove("defaultProjectMaxExecutions"); } }
         private int? _explicitNullValueDefaultProjectMaxExecutions = default!;
         /// <summary>Maximum executions allowed across the instance per period, or null for no limit.</summary>

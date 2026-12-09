@@ -3,13 +3,17 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
-    /// <summary>Whether expression values from credential data are bundled into the package. `expression-values-only` includes credential fields whose value is an n8n expression (for example `={{ $secrets.apiKey }}`). A literal value travels only when it decides whether another credential field shows (a toggle or an auth type, for example) and an exported expression sits in that field. No other literal value travels. `no-values` keeps credential data out of the package entirely, so each credential file carries only its id, name and type.</summary>
+    /// <summary>Which credential data travels in the package. `expression-values-only` (the default) includes credential fields whose value is an n8n expression (for example `={{ $secrets.apiKey }}`). A literal value travels only when it decides whether another credential field shows and an exported expression sits in that field. Packages that use it stay readable by older n8n versions. `expressions-and-settings` also includes settings: the values of toggle, dropdown, multi-select and number fields that the credential type declares, that are not password fields, and that hold a valid value for the field. The allowed domains list travels together with its mode. Secrets and other text stay out of the package, and the file lists the names of those fields in `omittedFields`, never their values. Older n8n versions cannot read files with `omittedFields`. `no-values` keeps credential data out of the package entirely, so each credential file carries only its id, name, type and description.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ExportPackageRequestCredentialExportPolicy
     {
         [EnumMember(Value = "expression-values-only")]
         #pragma warning disable CS1591
         ExpressionValuesOnly,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "expressions-and-settings")]
+        #pragma warning disable CS1591
+        ExpressionsAndSettings,
         #pragma warning restore CS1591
         [EnumMember(Value = "no-values")]
         #pragma warning disable CS1591

@@ -17,6 +17,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("credentialIds") is null) { _explicitNullValueCredentialIds = default!; _explicitNullProperties?.Remove("credentialIds"); }
+            else if (parseNode.GetChildNode("credentialIds") is { } nullNodeCredentialIds && nullNodeCredentialIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialIds = null;
             if (parseNode.GetChildNode("expectedPreviewRevision") is null) { _explicitNullValueExpectedPreviewRevision = default!; _explicitNullProperties?.Remove("expectedPreviewRevision"); }
             else if (parseNode.GetChildNode("expectedPreviewRevision") is { } nullNodeExpectedPreviewRevision && nullNodeExpectedPreviewRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedPreviewRevision = null;
             if (parseNode.GetChildNode("expectedSource") is null) { _explicitNullValueExpectedSource = default!; _explicitNullProperties?.Remove("expectedSource"); }
@@ -27,6 +29,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("workflowIds") is { } nullNodeWorkflowIds && nullNodeWorkflowIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkflowIds = null;
         }
 
+        /// <summary>Credentials of the project on the branch. Apply updates only the name, description and expressions of a selected credential, so its secrets stay. A credential that does not exist in the project blocks Apply.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? CredentialIds { get => _explicitNullValueCredentialIds; set { _explicitNullValueCredentialIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credentialIds"); else _explicitNullProperties?.Remove("credentialIds"); } }
+        private List<string>? _explicitNullValueCredentialIds = default!;
+#nullable restore
+#else
+        public List<string> CredentialIds { get => _explicitNullValueCredentialIds; set { _explicitNullValueCredentialIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credentialIds"); else _explicitNullProperties?.Remove("credentialIds"); } }
+        private List<string> _explicitNullValueCredentialIds = default!;
+#endif
         /// <summary>The `revision` of the reviewed preview. The operation builds the preview again. When it differs, the operation returns status `preview-changed` and changes nothing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -83,8 +95,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "credentialIds", n => { CredentialIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "expectedPreviewRevision", n => { ExpectedPreviewRevision = n.GetStringValue(); } },
                 { "expectedSource", n => { ExpectedSource = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ApplyProjectSelectionRequestExpectedSource>(global::Soenneker.N8n.OpenApiClient.Models.ApplyProjectSelectionRequestExpectedSource.CreateFromDiscriminatorValue); } },
                 { "folderIds", n => { FolderIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -98,6 +111,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfPrimitiveValues<string>("credentialIds", CredentialIds);
             writer.WriteStringValue("expectedPreviewRevision", ExpectedPreviewRevision);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ApplyProjectSelectionRequestExpectedSource>("expectedSource", ExpectedSource);
             writer.WriteCollectionOfPrimitiveValues<string>("folderIds", FolderIds);

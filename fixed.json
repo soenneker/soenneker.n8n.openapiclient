@@ -12,7 +12,7 @@
       "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
     },
     "version": "1.1.1",
-    "x-n8n-version": "3.5.0"
+    "x-n8n-version": "3.6.0"
   },
   "servers": [
     {
@@ -3800,13 +3800,556 @@
         "x-required-scope": "testRun:cancel"
       }
     },
+    "/execution-limits/policies": {
+      "get": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: List the execution limit policies",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the named execution limit policies, sorted by name, with the number of projects that have each policy.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "operationId": "ListExecutionLimitPolicies",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListExecutionLimitPolicies200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:read"
+      },
+      "post": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Create an execution limit policy",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nCreates a named policy with no projects. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "CreateExecutionLimitPolicy",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateExecutionLimitPolicyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGenerated"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessableEntity"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          },
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGenerated"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
+      }
+    },
+    "/execution-limits/policies/{policyId}": {
+      "get": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Retrieve an execution limit policy",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns one named policy and the number of projects that have it.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "operationId": "GetExecutionLimitPolicy",
+        "parameters": [
+          {
+            "name": "policyId",
+            "in": "path",
+            "description": "The ID of the execution limit policy.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGenerated"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:read"
+      },
+      "patch": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Update an execution limit policy",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nChanges the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "UpdateExecutionLimitPolicy",
+        "parameters": [
+          {
+            "name": "policyId",
+            "in": "path",
+            "description": "The ID of the execution limit policy.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExecutionLimitPolicyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGenerated"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
+      },
+      "delete": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Delete an execution limit policy",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nDeletes a policy. A policy that a project or the new-projects scope uses is rejected with 409. Remove the policy from them first.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "DeleteExecutionLimitPolicy",
+        "parameters": [
+          {
+            "name": "policyId",
+            "in": "path",
+            "description": "The ID of the execution limit policy.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation successful."
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
+      }
+    },
+    "/execution-limits/policies/{policyId}/duplicate": {
+      "post": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Duplicate an execution limit policy",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nCreates a policy with the period and maximum of this policy and a new name. The copy has no projects.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "DuplicateExecutionLimitPolicy",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          },
+          {
+            "name": "policyId",
+            "in": "path",
+            "description": "The ID of the execution limit policy.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DuplicateExecutionLimitPolicyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGenerated"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessableEntity"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          },
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGenerated"
+                }
+              }
+            },
+            "x-client-success-response-status": "201"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
+      }
+    },
+    "/execution-limits/policies/{policyId}/projects": {
+      "get": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: List the projects of an execution limit policy",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the projects that have this policy, sorted by name.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "operationId": "ListExecutionLimitPolicyProjects",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor"
+          },
+          {
+            "name": "policyId",
+            "in": "path",
+            "description": "The ID of the execution limit policy.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListExecutionLimitPolicyProjects200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:read"
+      },
+      "post": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Assign an execution limit policy to projects",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nGives this policy to each team project. It replaces the policy or the project-specific limits that a project has. An unknown project fails the full request with 404, and a personal project with 400.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "AssignExecutionLimitPolicyProjects",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/idempotencyKey"
+          },
+          {
+            "name": "policyId",
+            "in": "path",
+            "description": "The ID of the execution limit policy.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignExecutionLimitPolicyProjectsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Operation successful."
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/unprocessableEntity"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
+      },
+      "delete": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Remove an execution limit policy from projects",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nRemoves this policy from each given project. A project with a different policy keeps it. An unknown project fails the full request with 404, and a personal project with 400.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "UnassignExecutionLimitPolicyProjects",
+        "parameters": [
+          {
+            "name": "policyId",
+            "in": "path",
+            "description": "The ID of the execution limit policy.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectIds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "maxLength": 3700,
+              "type": "string",
+              "description": "Comma-separated IDs of the team projects. A request accepts at most 100 projects.",
+              "example": "a1B2c3D4e5F6g7H8,i9J0k1L2m3N4o5P6"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation successful."
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
+      }
+    },
     "/execution-limits/instance": {
       "get": {
         "tags": [
           "ExecutionLimits"
         ],
         "summary": "Preview: Retrieve the instance execution limit",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the instance execution limit, the period unit, and the default limit for new team projects. A fresh instance returns \u0060periodUnit: month\u0060, \u0060maxExecutions: null\u0060, and \u0060defaultProjectMaxExecutions: null\u0060. Each new team project gets \u0060defaultProjectMaxExecutions\u0060 as its own limit when it is created. Existing projects keep their limits.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the instance execution limit, the period unit, and the default limit for new team projects. A fresh instance returns \u0060periodUnit: month\u0060, \u0060maxExecutions: null\u0060, and \u0060defaultProjectMaxExecutions: null\u0060.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
         "operationId": "GetInstanceExecutionLimit",
         "responses": {
           "200": {
@@ -3839,7 +4382,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Replace the instance execution limit",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReplaces the instance execution limit settings. All three fields are required, and a \u0060GET\u0060 response is a valid \u0060PUT\u0060 body. \u0060defaultProjectMaxExecutions\u0060 cannot be above \u0060maxExecutions\u0060. Each new team project gets \u0060defaultProjectMaxExecutions\u0060 as its own limit when it is created. Existing projects keep their limits.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReplaces the instance execution limit settings. All three fields are required, and a \u0060GET\u0060 response is a valid \u0060PUT\u0060 body. \u0060defaultProjectMaxExecutions\u0060 cannot be above \u0060maxExecutions\u0060.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
         "operationId": "PutInstanceExecutionLimit",
         "requestBody": {
           "content": {
@@ -3917,6 +4460,213 @@
           }
         },
         "x-required-scope": "executionLimit:read"
+      }
+    },
+    "/execution-limits/projects/{projectId}/usage": {
+      "get": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Retrieve the execution usage of a project",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the execution usage of one team project for the current period of its policy: the period unit, the start date of the period, the time of the next reset, the execution limit, the workflow executions counted, the executions that remain, and the policy that sets the limit.\n\n- Only workflow executions in the trigger, webhook, CLI, retry, and evaluation modes count. Each one counts one time, when it starts. Manual, chat, sub-workflow, error workflow, and agent executions do not count, and neither do executions that n8n Assistant starts. An execution that the limit blocks does not count.\n- A period uses UTC days. A day starts at 00:00 UTC, a week starts on Monday, and a month is the calendar month. Each project counts over the period of its own policy, so \u0060periodUnit\u0060, \u0060periodStart\u0060, and \u0060resetsAt\u0060 can be different for each project.\n- \u0060policyId\u0060 and \u0060policyName\u0060 show the policy that sets the limit of the project. When the project has its own limits, \u0060policyName\u0060 is \u0060null\u0060.\n- When the policy has no maximum, \u0060maxExecutions\u0060 and \u0060remaining\u0060 are \u0060null\u0060.\n- \u0060workflowExecutions\u0060 can be above \u0060maxExecutions\u0060, for example after the limit was lowered. \u0060remaining\u0060 is then 0.\n- A project with no executions in the period has \u0060workflowExecutions: 0\u0060.\n- The count can be a few seconds behind the latest executions.\n- When the project has no policy, it has no period to count over. Returns 200, and every field except \u0060projectId\u0060 is \u0060null\u0060.\n- Returns 404 when no team project has this ID. A personal project also returns 404.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "operationId": "GetProjectExecutionUsage",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "The ID of the project.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetProjectExecutionUsage200Response"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:read"
+      }
+    },
+    "/execution-limits/projects/{projectId}": {
+      "get": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Retrieve the execution limit of a project",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the execution limit that applies to a team project. \u0060source\u0060 is \u0060policy\u0060 for a named policy, with its ID and name, \u0060project\u0060 for the limits of this project only, and \u0060none\u0060 when the project has no limit. A personal project is rejected with 400.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "operationId": "GetProjectExecutionLimit",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "The ID of the project.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectExecutionLimitDtoGenerated"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:read"
+      },
+      "put": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Set the execution limit of a project",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nSets where the limit of a team project comes from. \u0060source: project\u0060 sets limits for this project only. \u0060source: policy\u0060 gives the project a named policy. Either one replaces what the project had, and the last write wins. Limits set with \u0060source: project\u0060 cannot be above the instance limit when the project period fits in the instance period. A \u0060GET\u0060 response is not a valid \u0060PUT\u0060 body. A personal project is rejected with 400.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "PutProjectExecutionLimit",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "The ID of the project.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutProjectExecutionLimitRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectExecutionLimitDtoGenerated"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "415": {
+            "$ref": "#/components/responses/unsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
+      },
+      "delete": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Remove the execution limits of a project",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nRemoves the named policy or the limits of a team project. The project then has no limit. A personal project is rejected with 400.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "DeleteProjectExecutionLimit",
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "description": "The ID of the project.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation successful."
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
       }
     },
     "/executions": {
@@ -6812,7 +7562,7 @@
           "Promotions"
         ],
         "summary": "Beta: Update the promotion settings",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nChanges who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Send only the settings to change. A setting that you leave out keeps its value. Each who-can setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes. When requireApproval is alwaysRequired, every promote pushes a new branch. With a gitlab provider, it also opens a merge request. With a git provider, n8n cannot see the review and cannot stop direct pushes.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nChanges who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Send only the settings to change. A setting that you leave out keeps its value. Each who-can setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes. When requireApproval is alwaysRequired, every promote pushes a new branch. With a gitlab provider, it also opens a merge request. With a git provider, n8n cannot see the review and cannot stop direct pushes. To turn project environments off, delete the project environments first. Otherwise the request returns 409 and saves nothing.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "UpdatePromotionSettings",
         "requestBody": {
           "content": {
@@ -6843,6 +7593,9 @@
           },
           "403": {
             "$ref": "#/components/responses/forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
           },
           "415": {
             "$ref": "#/components/responses/unsupportedMediaType"
@@ -7284,7 +8037,7 @@
           "Promotions"
         ],
         "summary": "Beta: Create a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCreates an environment for one direction on an existing provider. The settings must match the direction. A GitLab remote URL must belong to the saved provider. The environment stores only the repository path and derives remoteUrl from the current provider base URL. Plain Git environments keep the full remote URL. The instance can have one environment for each direction.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCreates an environment for one direction on an existing provider. The settings must match the direction. A GitLab remote URL must belong to the saved provider. The environment stores only the repository path and derives remoteUrl from the current provider base URL. Plain Git environments keep the full remote URL. The instance can have one environment for each direction. An environment with scope projects needs project environments on. Otherwise the request returns 403.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "CreatePromotionEnvironment",
         "parameters": [
           {
@@ -7358,7 +8111,7 @@
           "Promotions"
         ],
         "summary": "Beta: List promotion environments",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns a cursor-paginated list of environments. Filter by \u0060scope\u0060 and \u0060direction\u0060 for the instance environments, or by \u0060providerId\u0060 to see which environments a provider edit affects.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns a cursor-paginated list of environments. Filter by \u0060scope\u0060 and \u0060direction\u0060 for the instance environments, or by \u0060providerId\u0060 to see which environments a provider edit affects. Each environment lists its linked team projects in \u0060projects\u0060.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
         "operationId": "GetPromotionEnvironments",
         "parameters": [
           {
@@ -7939,7 +8692,7 @@
           "Promotions"
         ],
         "summary": "Beta: Promote all team projects",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nExports every team project, commits it, and pushes to the configured base branch or a new timestamped branch. When the requireApproval setting is alwaysRequired, it always pushes a new branch, whatever the environment setting is. The response reports the target branch in \u0060git.branchName\u0060. Personal projects are ignored. A workflow on the branch that moved to a personal project is refused with 400, because the destination would delete it. A workflow or folder on the branch that moved to another team project is refused with 400 while its old project still exists, because Apply can\u0027t move it between projects. Requires a Promote environment with instance scope. Only instance owners and admins can promote all team projects. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nExports every team project, commits it, and pushes to the configured base branch or a new timestamped branch. When the requireApproval setting is alwaysRequired, it always pushes a new branch, whatever the environment setting is. While project environments are on, each team project that promotes to its own environment is left out. The response reports the target branch in \u0060git.branchName\u0060. Personal projects are ignored. A workflow on the branch that moved to a personal project is refused with 400, because the destination would delete it. A workflow or folder on the branch that moved to another team project is refused with 400 while its old project still exists, because Apply can\u0027t move it between projects. Promote does not write a credential of a personal project to the branch. A credential, sub-workflow or error workflow of a personal project that a promoted workflow uses is a missing dependency: the branch does not hold it after the Promote. When the Promote has missing dependencies, send confirmMissingDependencies to promote without them. Without it, status \u0060missing-dependencies\u0060 returns them in \u0060missingDependencies\u0060, and nothing is pushed. Optionally send expectedPreviewRevision with the \u0060revision\u0060 of the Promote check, so that the confirmation covers exactly the reviewed lists. Status \u0060preview-changed\u0060 means the lists changed since that check, and nothing was pushed. Status \u0060promoted\u0060 includes counts and git, and lists the confirmed entries in \u0060missingDependencies\u0060. Inspect status before reading counts. Requires a Promote environment with instance scope. Only instance owners and admins can promote all team projects. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
         "operationId": "PromotePackage",
         "parameters": [
           {
@@ -7971,7 +8724,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PromotePackage200Response"
+                  "$ref": "#/components/schemas/PromotePackageResultDtoGenerated"
                 }
               }
             }
@@ -8016,7 +8769,7 @@
           "Promotions"
         ],
         "summary": "Beta: Check the dependencies of a Promote of all team projects",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLists what the workflows of the team projects use and the branch does not hold after a Promote of all team projects. It changes nothing. \u0060missingDependencies\u0060 lists the credentials, sub-workflows and error workflows of personal projects, which a promotion does not carry. \u0060warnings\u0060 lists the references to a credential, workflow or variable that does not exist on this instance. Each entry gives its name, its type and the workflows that use it in \u0060consumers\u0060. It never gives the project or the owner of the dependency. \u0060accessible\u0060 tells whether you can read it. The Promote stops on an entry or a warning where \u0060blocking\u0060 is true. References in expressions are not checked. \u0060revision\u0060 changes when one of the two lists changes. Requires a Promote environment with instance scope.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLists what the workflows of the team projects use and the branch does not hold after a Promote of all team projects. It changes nothing. While project environments are on, each team project that promotes to its own environment is left out. \u0060missingDependencies\u0060 lists the credentials, sub-workflows and error workflows of personal projects and of left-out team projects, which a promotion does not carry. \u0060warnings\u0060 lists the references to a credential, workflow or variable that does not exist on this instance. Each entry gives its name, its type and the workflows that use it in \u0060consumers\u0060. It never gives the owner of the dependency. It gives the project only for a dependency of a left-out team project, in the \u0060other-project\u0060 group. \u0060accessible\u0060 tells whether you can read it. An entry does not stop the Promote, but the Promote needs confirmMissingDependencies when \u0060missingDependencies\u0060 is not empty. A warning needs no confirmation. References in expressions are not checked. \u0060revision\u0060 changes when one of the two lists changes. Send it as expectedPreviewRevision with the Promote. Requires a Promote environment with instance scope.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
         "operationId": "GetPromoteCheck",
         "parameters": [
           {
@@ -8069,7 +8822,7 @@
           "Promotions"
         ],
         "summary": "Beta: Apply a package to the instance",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nChecks the full package at the configured branch tip. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview; status \u0060source-changed\u0060 means the branch moved since that review and nothing was imported. Optionally send expectedPreviewRevision with the \u0060revision\u0060 of the reviewed preview; status \u0060preview-changed\u0060 means this instance changed since that review and nothing was imported. Returns status \u0060blocked\u0060 before import writes if bindings need setup, if the import conflicts with this instance, if an entry of \u0060check.missingDependencies\u0060 has \u0060blocking: true\u0060, or if the apply would delete team projects that the package does not hold. \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). Retain environmentId and git for Continue. Status \u0060applied\u0060 includes counts and warnings. Inspect status before reading counts. Existing target variable values, including empty strings, are preserved. Workflows and folders move within their project to match the branch, and folders take the name on the branch. Apply cannot move a workflow or folder between projects. It returns a \u0060moved\u0060 conflict in \u0060blocked\u0060 with both projects. For a personal project, the conflict gives only the ID. Requires an Apply environment with instance scope. The importer checks user write permissions; granular API-key write scopes are not passed to it. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nChecks the full package at the configured branch tip. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview; status \u0060source-changed\u0060 means the branch moved since that review and nothing was imported. Optionally send expectedPreviewRevision with the \u0060revision\u0060 of the reviewed preview; status \u0060preview-changed\u0060 means this instance changed since that review and nothing was imported. Returns status \u0060blocked\u0060 before import writes if bindings need setup, if the import conflicts with this instance, if the apply would delete team projects that the package does not hold, or if a dependency is missing: an entry of \u0060check.missingDependencies\u0060 with \u0060blocking: true\u0060, or an entry with \u0060blocking: false\u0060 that Continue did not confirm. \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). Resolve an entry with \u0060blocking: true\u0060 before you apply again. To apply without an entry with \u0060blocking: false\u0060, send \u0060confirmMissingDependencies: true\u0060 with Continue. Apply never creates a credential of another project. The workflow keeps its reference to the credential. \u0060check.warnings\u0060 also lists the references that were already broken on the source instance, which need no confirmation. Retain environmentId and git for Continue. Status \u0060applied\u0060 includes counts, warnings and \u0060missingDependencies\u0060: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Existing target variable values, including empty strings, are preserved. Workflows and folders move within their project to match the branch, and folders take the name on the branch. Apply cannot move a workflow or folder between projects. It returns a \u0060moved\u0060 conflict in \u0060blocked\u0060 with both projects. For a personal project, the conflict gives only the ID. Requires an Apply environment with instance scope. The importer checks user write permissions; granular API-key write scopes are not passed to it. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
         "operationId": "ApplyPackage",
         "parameters": [
           {
@@ -8146,7 +8899,7 @@
           "Promotions"
         ],
         "summary": "Beta: Continue Apply after binding setup",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRechecks the configured source and current target bindings. Send expectedSource with the environmentId, branchName, and full commitSha from the reviewed Apply result. Send \u0060confirmDestructiveChanges: true\u0060 to also apply destructive data table changes and delete the reported team projects. Send expectedPreviewRevision to confirm only what the reviewed preview showed. Status \u0060source-changed\u0060 or \u0060preview-changed\u0060 requires a new Apply review. Status \u0060blocked\u0060 returns every blocker again, without import writes. Status \u0060applied\u0060 includes counts and warnings. Inspect status before reading counts. Existing target variable values are preserved. Requires the same instance environment and permissions as Apply. The importer checks user write permissions; granular API-key write scopes are not passed to it. No server session or exactly-once guarantee is provided. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRechecks the configured source and current target bindings. Send expectedSource with the environmentId, branchName, and full commitSha from the reviewed Apply result. Send \u0060confirmDestructiveChanges: true\u0060 to also apply destructive data table changes and delete the reported team projects. Send \u0060confirmMissingDependencies: true\u0060 to continue without the entries of \u0060check.missingDependencies\u0060 that have \u0060blocking: false\u0060. Without it, an Apply that has such an entry returns \u0060blocked\u0060 and changes nothing. An entry with \u0060blocking: true\u0060 stops the Apply with or without the confirmation. Apply never creates a credential of another project. The workflow keeps its reference to the credential, and the credential stays missing. The two confirmations are independent. Send expectedPreviewRevision to confirm only what the reviewed preview showed. Status \u0060source-changed\u0060 or \u0060preview-changed\u0060 requires a new Apply review. Status \u0060blocked\u0060 returns every blocker again, without import writes. Status \u0060applied\u0060 includes counts, warnings and \u0060missingDependencies\u0060: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Existing target variable values are preserved. Requires the same instance environment and permissions as Apply. The importer checks user write permissions; granular API-key write scopes are not passed to it. No server session or exactly-once guarantee is provided. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
         "operationId": "ContinueApplyPackage",
         "parameters": [
           {
@@ -8358,7 +9111,7 @@
           "Promotions"
         ],
         "summary": "Beta: Preview the changes of a project in one direction",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCompares a team project on this instance with the branch of its promotion environment for that direction. For \u0060promote\u0060 the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. For \u0060apply\u0060 the preview is what applying the branch changes on this instance, the key needs the promotions:apply scope, and the user must be an instance owner or admin. \u0060resources\u0060 lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its \u0060key\u0060, \u0060type\u0060, \u0060id\u0060, \u0060change\u0060 and the \u0060parentKey\u0060 of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where \u0060selectable\u0060 is true by \u0060workflowIds\u0060 and \u0060folderIds\u0060; the project itself is always included. \u0060dependencies\u0060 links each workflow to the resources it uses; selecting the workflow sends a dependency when \u0060included\u0060 is true. A deleted promote workflow with \u0060movedToProject\u0060, or an added one with \u0060movedFromProject\u0060, moved between projects; promoting it is refused until it moves back. \u0060blocker\u0060 is set when an open review holds the changes of a Promote. For \u0060promote\u0060, \u0060missingDependencies\u0060 lists the credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that the branch does not hold after the Promote. \u0060warnings\u0060 lists the references to a credential, workflow or variable that does not exist on this instance. The two lists cover the whole project, so use \u0060consumers\u0060 to find the entries of a selection. An entry never gives the owner of the dependency. It gives the project in \u0060project\u0060 only when you can access that project. An entry does not stop the Promote. For \u0060apply\u0060, \u0060check\u0060 lists what blocks the Apply. \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that a workflow of the project on the branch uses and that is not usable on this instance after the Apply. The list covers every workflow of the project on the branch, so use \u0060consumers\u0060 to find the entries of a selection. An entry with \u0060condition\u0060 depends on the selection: it holds only when the selection includes (\u0060target-selected\u0060) or does not include (\u0060target-not-selected\u0060) the workflow with the \u0060id\u0060 of the entry. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). \u0060revision\u0060 identifies this preview: send it as expectedPreviewRevision with Promote or Apply. \u0060commitSha\u0060 is the commit the preview was read from.\n\nRequires one of these API key scopes: \u0060promotions:promote\u0060, \u0060promotions:apply\u0060.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCompares a team project on this instance with the branch of its promotion environment for that direction. For \u0060promote\u0060 the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. For \u0060apply\u0060 the preview is what applying the branch changes on this instance, the key needs the promotions:apply scope, and the user must be an instance owner or admin. \u0060resources\u0060 lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its \u0060key\u0060, \u0060type\u0060, \u0060id\u0060, \u0060change\u0060 and the \u0060parentKey\u0060 of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where \u0060selectable\u0060 is true by \u0060workflowIds\u0060 and \u0060folderIds\u0060; the project itself is always included. \u0060dependencies\u0060 links each workflow to the resources it uses; selecting the workflow sends a dependency when \u0060included\u0060 is true. A deleted promote workflow with \u0060movedToProject\u0060, or an added one with \u0060movedFromProject\u0060, moved between projects; promoting it is refused until it moves back. \u0060blocker\u0060 is set when an open review holds the changes of a Promote. For \u0060promote\u0060, \u0060missingDependencies\u0060 lists the credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that the branch does not hold after the Promote. \u0060warnings\u0060 lists the references to a credential, workflow or variable that does not exist on this instance. The two lists cover the whole project, so use \u0060consumers\u0060 to find the entries of a selection. An entry never gives the owner of the dependency. It gives the project in \u0060project\u0060 only when you can access that project. A Promote of workflows that have an entry in \u0060missingDependencies\u0060 needs confirmMissingDependencies. A warning needs no confirmation. For \u0060apply\u0060, \u0060check\u0060 lists what blocks the Apply. \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that a workflow of the project on the branch uses and that is not usable on this instance after the Apply. The list covers every workflow of the project on the branch, so use \u0060consumers\u0060 to find the entries of a selection. An entry with \u0060condition\u0060 depends on the selection: it holds only when the selection includes (\u0060target-selected\u0060) or does not include (\u0060target-not-selected\u0060) the workflow with the \u0060id\u0060 of the entry. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). \u0060revision\u0060 identifies this preview: send it as expectedPreviewRevision with Promote or Apply. \u0060commitSha\u0060 is the commit the preview was read from.\n\nRequires one of these API key scopes: \u0060promotions:promote\u0060, \u0060promotions:apply\u0060.",
         "operationId": "GetPromotionChanges",
         "parameters": [
           {
@@ -8511,7 +9264,7 @@
           "Promotions"
         ],
         "summary": "Beta: Promote a selection of a project\u0027s workflows and folders",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nPromotes a chosen set of a team project\u0027s workflows and folders to the branch of the project\u0027s Promote environment. The project\u0027s own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with \u0027Nothing to promote\u0027 means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project\u0027s change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status \u0060preview-changed\u0060 means the project on this instance or its branch changed since that review, and nothing was pushed. Status \u0060promoted\u0060 includes counts and git. Inspect status before reading counts. When the requireApproval setting is alwaysRequired, the push always goes to a new branch, whatever the environment setting is. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nPromotes a chosen set of a team project\u0027s workflows and folders to the branch of the project\u0027s Promote environment. The project\u0027s own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with \u0027Nothing to promote\u0027 means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project\u0027s change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status \u0060preview-changed\u0060 means the project on this instance or its branch changed since that review, and nothing was pushed. Promote does not write a credential of another project, or of a personal project, to the branch. A credential, sub-workflow or error workflow that a selected workflow uses is a missing dependency when a personal project owns it, or when another team project owns it and the branch does not hold it. When the selection has missing dependencies, send confirmMissingDependencies to promote without them. Without it, status \u0060missing-dependencies\u0060 returns them in \u0060missingDependencies\u0060, and nothing is pushed. With expectedPreviewRevision, the confirmation covers exactly the lists of the reviewed preview. Status \u0060promoted\u0060 includes counts and git, and lists the confirmed entries in \u0060missingDependencies\u0060. Inspect status before reading counts. When the requireApproval setting is alwaysRequired, the push always goes to a new branch, whatever the environment setting is. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
         "operationId": "PromoteProjectSelection",
         "parameters": [
           {
@@ -8542,7 +9295,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PromoteProjectSelection200Response"
+                  "$ref": "#/components/schemas/PromotePackageResultDtoGenerated"
                 }
               }
             }
@@ -8587,7 +9340,7 @@
           "Promotions"
         ],
         "summary": "Beta: Apply a selection of a project\u0027s workflows and folders",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nApplies selected changes from the project\u0027s Apply branch. The project\u0027s name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status \u0060source-changed\u0060 means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status \u0060preview-changed\u0060 means this instance changed since that review and nothing was imported. Status \u0060blocked\u0060 returns the blockers before import writes: bindings that need setup, conflicts with this instance, and entries of \u0060check.missingDependencies\u0060 that have \u0060blocking: true\u0060. \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). Apply cannot move a selected workflow or a folder of this project between projects. It returns a \u0060moved\u0060 conflict in \u0060blocked\u0060 with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status \u0060applied\u0060 includes counts and warnings. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nApplies selected changes from the project\u0027s Apply branch. The project\u0027s name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status \u0060source-changed\u0060 means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status \u0060preview-changed\u0060 means this instance changed since that review and nothing was imported. Status \u0060blocked\u0060 returns the blockers before import writes: bindings that need setup, conflicts with this instance, and missing dependencies (an entry of \u0060check.missingDependencies\u0060 with \u0060blocking: true\u0060, or an entry with \u0060blocking: false\u0060 that Continue did not confirm). \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). Resolve an entry with \u0060blocking: true\u0060 before you apply again. To apply without an entry with \u0060blocking: false\u0060, send \u0060confirmMissingDependencies: true\u0060 with Continue. Apply never creates a credential of another project. The workflow keeps its reference to the credential. \u0060check.warnings\u0060 also lists the references that were already broken on the source instance, which need no confirmation. Apply cannot move a selected workflow or a folder of this project between projects. It returns a \u0060moved\u0060 conflict in \u0060blocked\u0060 with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status \u0060applied\u0060 includes counts, warnings and \u0060missingDependencies\u0060: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
         "operationId": "ApplyProjectSelection",
         "parameters": [
           {
@@ -8663,7 +9416,7 @@
           "Promotions"
         ],
         "summary": "Beta: Continue applying a selection after binding setup",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRechecks the project\u0027s Apply source and the current bindings for the selection. Resend the full selection: workflowIds and folderIds. Send the required expectedSource with the environmentId, branchName, and full commitSha from the reviewed Apply result. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Send \u0060confirmDestructiveChanges: true\u0060 to also apply destructive data table changes. The server does not keep a session. Status \u0060source-changed\u0060 or \u0060preview-changed\u0060 requires a new Apply review. Status \u0060blocked\u0060 returns every blocker again, before import writes. Status \u0060applied\u0060 includes counts and warnings. Inspect status before reading counts. Unselected content stays unchanged. Requires the same Apply environment and permissions as the initial selection apply. The importer checks user write permissions. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRechecks the project\u0027s Apply source and the current bindings for the selection. Resend the full selection: workflowIds and folderIds. Send the required expectedSource with the environmentId, branchName, and full commitSha from the reviewed Apply result. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Send \u0060confirmDestructiveChanges: true\u0060 to also apply destructive data table changes. Send \u0060confirmMissingDependencies: true\u0060 to continue without the entries of \u0060check.missingDependencies\u0060 that have \u0060blocking: false\u0060. Without it, an Apply that has such an entry returns \u0060blocked\u0060 and changes nothing. An entry with \u0060blocking: true\u0060 stops the Apply with or without the confirmation. Apply never creates a credential of another project. The workflow keeps its reference to the credential, and the credential stays missing. The two confirmations are independent. With expectedPreviewRevision, they cover only what the reviewed preview showed. The server does not keep a session. Status \u0060source-changed\u0060 or \u0060preview-changed\u0060 requires a new Apply review. Status \u0060blocked\u0060 returns every blocker again, before import writes. Status \u0060applied\u0060 includes counts, warnings and \u0060missingDependencies\u0060: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Unselected content stays unchanged. Requires the same Apply environment and permissions as the initial selection apply. The importer checks user write permissions. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
         "operationId": "ContinueApplyProjectSelection",
         "parameters": [
           {
@@ -8740,7 +9493,7 @@
           "Promotions"
         ],
         "summary": "Beta: List promotion reviews",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the promotion reviews that the Inbox of the key owner shows. Instance owners and admins see all reviews. \u0060state\u0060 selects the open or the closed reviews, as the Inbox tabs do. The list starts with the newest activity. The first page reads all open reviews from the Git host and records their new states. The next pages read only their own reviews and record no state, so paging does not move a review. An approval or a close between two pages can still move a review. \u0060title\u0060, \u0060webUrl\u0060, \u0060headCommitSha\u0060 and \u0060hasConflicts\u0060 come from the Git host. \u0060remoteError\u0060 tells why they are missing. Returns 403 when the instance does not use promotion reviews.\n\nRequires the \u0060promotions:readReviews\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the promotion reviews that the Inbox of the key owner shows. Instance owners and admins see all reviews. Other users see the reviews of the projects where their project role can read reviews, for example through the whoCanPromote or whoCanApprove setting. Only instance owners and admins see a review of a whole-instance promotion. \u0060state\u0060 selects the open or the closed reviews, as the Inbox tabs do. The list starts with the newest activity. The first page reads all open reviews from the Git host and records their new states. The next pages read only their own reviews and record no state, so paging does not move a review. An approval or a close between two pages can still move a review. \u0060title\u0060, \u0060webUrl\u0060, \u0060headCommitSha\u0060 and \u0060hasConflicts\u0060 come from the Git host. \u0060remoteError\u0060 tells why they are missing. Returns 403 when the instance does not use promotion reviews.\n\nRequires the \u0060promotions:readReviews\u0060 API key scope.",
         "operationId": "GetPromotionReviews",
         "parameters": [
           {
@@ -10979,6 +11732,13 @@
             }
           },
           {
+            "name": "isArchived",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/GetWorkflowsIsArchivedParameter"
+            }
+          },
+          {
             "name": "tags",
             "in": "query",
             "schema": {
@@ -12512,6 +13272,47 @@
           }
         }
       },
+      "ExecutionLimitPolicyDtoGenerated": {
+        "required": [
+          "id",
+          "name",
+          "periodUnit",
+          "maxExecutions",
+          "projectCount"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the policy.",
+            "format": "uuid"
+          },
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the policy. Each policy has a different name.",
+            "example": "Standard team"
+          },
+          "periodUnit": {
+            "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGeneratedPeriodUnit"
+          },
+          "maxExecutions": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number.",
+            "nullable": true,
+            "example": 10000
+          },
+          "projectCount": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of projects that have this policy.",
+            "example": 3
+          }
+        }
+      },
       "InstanceExecutionLimitDtoGenerated": {
         "required": [
           "periodUnit",
@@ -12535,7 +13336,45 @@
             "maximum": 2147483647,
             "minimum": 1,
             "type": "integer",
-            "description": "Default execution limit for new team projects, or null for no default. Cannot be above maxExecutions. Each new team project gets this limit when it is created. Existing projects keep their limits.",
+            "description": "Default execution limit for new team projects, or null for no default. Cannot be above maxExecutions.",
+            "nullable": true,
+            "example": 10000
+          }
+        }
+      },
+      "ProjectExecutionLimitDtoGenerated": {
+        "required": [
+          "source",
+          "policyId",
+          "policyName",
+          "periodUnit",
+          "maxExecutions"
+        ],
+        "type": "object",
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/ProjectExecutionLimitDtoGeneratedSource"
+          },
+          "policyId": {
+            "type": "string",
+            "description": "The ID of the named policy when \u0060source\u0060 is \u0060policy\u0060, else null.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "policyName": {
+            "type": "string",
+            "description": "The name of the named policy when \u0060source\u0060 is \u0060policy\u0060, else null.",
+            "nullable": true,
+            "example": "Standard team"
+          },
+          "periodUnit": {
+            "$ref": "#/components/schemas/ProjectExecutionLimitDtoGeneratedPeriodUnit"
+          },
+          "maxExecutions": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum executions of the project per period, or null for no limit.",
             "nullable": true,
             "example": 10000
           }
@@ -13349,17 +14188,17 @@
           },
           "blocking": {
             "type": "boolean",
-            "description": "Whether the operation stops on this dependency. When false, the operation continues without it."
+            "description": "Whether the dependency stops the operation. When false, the operation continues without it if the request has \u0060confirmMissingDependencies: true\u0060. Always false for a Promote."
           },
           "condition": {
             "$ref": "#/components/schemas/PromotionMissingDependencyGeneratedCondition"
           },
           "consumers": {
-            "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PromotionMissingDependencyGeneratedConsumersItem"
-            }
+            },
+            "description": "Workflows that use the dependency. Empty only for a selected credential that no workflow uses."
           }
         }
       },
@@ -13368,7 +14207,6 @@
           "kind",
           "code",
           "name",
-          "blocking",
           "consumers"
         ],
         "type": "object",
@@ -13386,10 +14224,6 @@
           "name": {
             "type": "string"
           },
-          "blocking": {
-            "type": "boolean",
-            "description": "Whether the operation stops on this reference."
-          },
           "consumers": {
             "minItems": 1,
             "type": "array",
@@ -13399,10 +14233,88 @@
           }
         }
       },
-      "PromotionCredentialExpressionValueGenerated": {
+      "PromotePackageResultDtoGenerated": {
+        "discriminator": {
+          "propertyName": "status",
+          "mapping": {
+            "promoted": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1Variant",
+            "preview-changed": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf2Variant",
+            "missing-dependencies": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf3Variant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf3"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "status",
+            "mapping": {
+              "promoted": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1",
+              "preview-changed": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf2",
+              "missing-dependencies": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf3"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "PromotionApplyWarningGenerated": {
+        "discriminator": {
+          "propertyName": "code",
+          "mapping": {
+            "variable-shadowed": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1Variant",
+            "missing-on-source": "#/components/schemas/PromotionApplyWarningGeneratedPromotionDependencyWarningGenerated"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/PromotionDependencyWarningGenerated"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "code",
+            "mapping": {
+              "variable-shadowed": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1",
+              "missing-on-source": "#/components/schemas/PromotionDependencyWarningGenerated"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ]
+      },
+      "PromotionCredentialDataValueGenerated": {
         "anyOf": [
           {
             "type": "string"
+          },
+          {
+            "type": "number"
           },
           {
             "type": "boolean"
@@ -13410,14 +14322,14 @@
           {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PromotionCredentialExpressionValueGenerated"
+              "$ref": "#/components/schemas/PromotionCredentialDataValueGenerated"
             }
           },
           {
-            "$ref": "#/components/schemas/PromotionCredentialExpressionValueGeneratedAnyOf4"
+            "$ref": "#/components/schemas/PromotionCredentialDataValueGeneratedAnyOf5"
           }
         ],
-        "description": "Values can be strings, booleans, arrays, or nested objects. A string leaf is an expression, except the plain value of a field that decides which other fields show."
+        "description": "Values can be strings, numbers, booleans, arrays, or nested objects. A string leaf is an expression, except a setting of the credential type or the allowed domains list."
       },
       "PromotionApplyCheckGenerated": {
         "required": [
@@ -13458,7 +14370,7 @@
           "warnings": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PromotionApplyCheckGeneratedWarningsItem"
+              "$ref": "#/components/schemas/PromotionApplyWarningGenerated"
             }
           },
           "missingDependencies": {
@@ -14512,7 +15424,8 @@
           "propertyName": "kind",
           "mapping": {
             "shadowed": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf1Variant",
-            "notLoaded": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant"
+            "notLoaded": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant",
+            "blockedByInstance": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -14522,13 +15435,17 @@
             },
             {
               "$ref": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3"
             }
           ],
           "discriminator": {
             "propertyName": "kind",
             "mapping": {
               "shadowed": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf1",
-              "notLoaded": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2"
+              "notLoaded": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2",
+              "blockedByInstance": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3"
             }
           }
         },
@@ -14587,7 +15504,8 @@
           "propertyName": "kind",
           "mapping": {
             "shadowed": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf1Variant",
-            "notLoaded": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant"
+            "notLoaded": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant",
+            "blockedByInstance": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -14597,13 +15515,17 @@
             },
             {
               "$ref": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3"
             }
           ],
           "discriminator": {
             "propertyName": "kind",
             "mapping": {
               "shadowed": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf1",
-              "notLoaded": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2"
+              "notLoaded": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2",
+              "blockedByInstance": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3"
             }
           }
         },
@@ -14804,7 +15726,8 @@
           "propertyName": "kind",
           "mapping": {
             "shadowed": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf1Variant",
-            "notLoaded": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant"
+            "notLoaded": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant",
+            "blockedByInstance": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -14814,13 +15737,17 @@
             },
             {
               "$ref": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3"
             }
           ],
           "discriminator": {
             "propertyName": "kind",
             "mapping": {
               "shadowed": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf1",
-              "notLoaded": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2"
+              "notLoaded": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf2",
+              "blockedByInstance": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3"
             }
           }
         },
@@ -14874,7 +15801,8 @@
           "propertyName": "kind",
           "mapping": {
             "shadowed": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf1Variant",
-            "notLoaded": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant"
+            "notLoaded": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant",
+            "blockedByInstance": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant"
           }
         },
         "x-client-original-tagged-union": {
@@ -14884,13 +15812,17 @@
             },
             {
               "$ref": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2"
+            },
+            {
+              "$ref": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3"
             }
           ],
           "discriminator": {
             "propertyName": "kind",
             "mapping": {
               "shadowed": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf1",
-              "notLoaded": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2"
+              "notLoaded": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2",
+              "blockedByInstance": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3"
             }
           }
         },
@@ -16324,38 +17256,6 @@
           }
         }
       },
-      "PromotionApplyCheckGeneratedWarningsItem": {
-        "required": [
-          "kind",
-          "code",
-          "name",
-          "scope",
-          "consumers"
-        ],
-        "type": "object",
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/VariableKind"
-          },
-          "code": {
-            "$ref": "#/components/schemas/VariableShadowedCode"
-          },
-          "name": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "scope": {
-            "$ref": "#/components/schemas/PromotionApplyCheckGeneratedWarningsItemScope"
-          },
-          "consumers": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PromotionApplyCheckGeneratedWarningsItemConsumersItem"
-            }
-          }
-        }
-      },
       "PromotionResourceGeneratedMovedToProject": {
         "required": [
           "id"
@@ -17319,6 +18219,13 @@
           },
           "resetsAt": {
             "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "policyName": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -17419,6 +18326,13 @@
           },
           "resetsAt": {
             "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "policyName": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -17465,6 +18379,13 @@
           },
           "resetsAt": {
             "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "policyName": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -17521,6 +18442,23 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "PromotionEnvironmentPublicDtoGeneratedOneOf1ProjectsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 36,
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -17613,6 +18551,23 @@
           }
         }
       },
+      "PromotionEnvironmentPublicDtoGeneratedOneOf2ProjectsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 36,
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "PromotionEnvironmentPublicDtoGeneratedOneOf2Settings": {
         "required": [
           "schemaVersion",
@@ -17647,6 +18602,123 @@
           },
           "matchesEnvironment": {
             "type": "boolean"
+          }
+        }
+      },
+      "PromotePackageResultDtoGeneratedOneOf1Counts": {
+        "required": [
+          "workflows",
+          "folders",
+          "credentials",
+          "dataTables",
+          "variables",
+          "tags"
+        ],
+        "type": "object",
+        "properties": {
+          "workflows": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "folders": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "credentials": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "dataTables": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "variables": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "tags": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      },
+      "PromotePackageResultDtoGeneratedOneOf1Git": {
+        "required": [
+          "commitSha",
+          "branchName"
+        ],
+        "type": "object",
+        "properties": {
+          "commitSha": {
+            "type": "string"
+          },
+          "branchName": {
+            "type": "string"
+          }
+        }
+      },
+      "PromotePackageResultDtoGeneratedOneOf1Review": {
+        "required": [
+          "reviewId",
+          "number",
+          "webUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "reviewId": {
+            "maxLength": 36,
+            "minLength": 1,
+            "type": "string"
+          },
+          "number": {
+            "type": "integer"
+          },
+          "webUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "PromotePackageResultDtoGeneratedOneOf1WarningsItem": {
+        "required": [
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "linkUrl": {
+            "type": "string"
+          }
+        }
+      },
+      "PromotionApplyWarningGeneratedOneOf1Scope": {
+        "required": [
+          "kind"
+        ],
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/GlobalKind"
+          }
+        }
+      },
+      "PromotionApplyWarningGeneratedOneOf1ConsumersItem": {
+        "required": [
+          "project",
+          "workflows"
+        ],
+        "type": "object",
+        "properties": {
+          "project": {
+            "$ref": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1ConsumersItemProject"
+          },
+          "workflows": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1ConsumersItemWorkflowsItem"
+            }
           }
         }
       },
@@ -17697,38 +18769,6 @@
           },
           "tags": {
             "$ref": "#/components/schemas/ApplyPackageResultDtoGeneratedOneOf1CountsTags"
-          }
-        }
-      },
-      "ApplyPackageResultDtoGeneratedOneOf1WarningsItem": {
-        "required": [
-          "kind",
-          "code",
-          "name",
-          "scope",
-          "consumers"
-        ],
-        "type": "object",
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/VariableKind"
-          },
-          "code": {
-            "$ref": "#/components/schemas/VariableShadowedCode"
-          },
-          "name": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "scope": {
-            "$ref": "#/components/schemas/ApplyPackageResultDtoGeneratedOneOf1WarningsItemScope"
-          },
-          "consumers": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ApplyPackageResultDtoGeneratedOneOf1WarningsItemConsumersItem"
-            }
           }
         }
       },
@@ -18086,6 +19126,13 @@
           "data": {
             "$ref": "#/components/schemas/PromotionResourceDetailGeneratedOneOf4BeforeDataProperty"
           },
+          "omittedFields": {
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
           "dataIsComplete": {
             "type": "boolean"
           }
@@ -18120,6 +19167,13 @@
           },
           "data": {
             "$ref": "#/components/schemas/PromotionResourceDetailGeneratedOneOf4AfterDataProperty"
+          },
+          "omittedFields": {
+            "type": "array",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            }
           },
           "dataIsComplete": {
             "type": "boolean"
@@ -19042,36 +20096,6 @@
           }
         }
       },
-      "PromotionApplyCheckGeneratedWarningsItemScope": {
-        "required": [
-          "kind"
-        ],
-        "type": "object",
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/GlobalKind"
-          }
-        }
-      },
-      "PromotionApplyCheckGeneratedWarningsItemConsumersItem": {
-        "required": [
-          "project",
-          "workflows"
-        ],
-        "type": "object",
-        "properties": {
-          "project": {
-            "$ref": "#/components/schemas/PromotionApplyCheckGeneratedWarningsItemConsumersItemProject"
-          },
-          "workflows": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PromotionApplyCheckGeneratedWarningsItemConsumersItemWorkflowsItem"
-            }
-          }
-        }
-      },
       "SamlConfigurationPublicDtoGeneratedSignatureConfigLocation": {
         "required": [
           "reference",
@@ -19570,6 +20594,38 @@
         },
         "description": "Connection socket options."
       },
+      "PromotionApplyWarningGeneratedOneOf1ConsumersItemProject": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "PromotionApplyWarningGeneratedOneOf1ConsumersItemWorkflowsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "ApplyPackageResultDtoGeneratedOneOf1CountsProjects": {
         "required": [
           "created",
@@ -19784,36 +20840,6 @@
           "skipped": {
             "minimum": 0,
             "type": "integer"
-          }
-        }
-      },
-      "ApplyPackageResultDtoGeneratedOneOf1WarningsItemScope": {
-        "required": [
-          "kind"
-        ],
-        "type": "object",
-        "properties": {
-          "kind": {
-            "$ref": "#/components/schemas/GlobalKind"
-          }
-        }
-      },
-      "ApplyPackageResultDtoGeneratedOneOf1WarningsItemConsumersItem": {
-        "required": [
-          "project",
-          "workflows"
-        ],
-        "type": "object",
-        "properties": {
-          "project": {
-            "$ref": "#/components/schemas/ApplyPackageResultDtoGeneratedOneOf1WarningsItemConsumersItemProject"
-          },
-          "workflows": {
-            "minItems": 1,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ApplyPackageResultDtoGeneratedOneOf1WarningsItemConsumersItemWorkflowsItem"
-            }
           }
         }
       },
@@ -20569,38 +21595,6 @@
           }
         }
       },
-      "PromotionApplyCheckGeneratedWarningsItemConsumersItemProject": {
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
-      "PromotionApplyCheckGeneratedWarningsItemConsumersItemWorkflowsItem": {
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
       "WorkflowPublicDtoGeneratedNodesItemCustomTelemetryTagsTagItem": {
         "required": [
           "key",
@@ -20755,38 +21749,6 @@
           "failed": {
             "minimum": 0,
             "type": "integer"
-          }
-        }
-      },
-      "ApplyPackageResultDtoGeneratedOneOf1WarningsItemConsumersItemProject": {
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
-      "ApplyPackageResultDtoGeneratedOneOf1WarningsItemConsumersItemWorkflowsItem": {
-        "required": [
-          "id",
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "id": {
-            "minLength": 1,
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
           }
         }
       },
@@ -22284,6 +23246,133 @@
           }
         }
       },
+      "ListExecutionLimitPolicies200Response": {
+        "required": [
+          "data",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListExecutionLimitPolicies200ResponseDataItem"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CreateExecutionLimitPolicyRequest": {
+        "required": [
+          "name",
+          "periodUnit",
+          "maxExecutions"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the policy. Each policy has a different name.",
+            "example": "Standard team"
+          },
+          "periodUnit": {
+            "$ref": "#/components/schemas/CreateExecutionLimitPolicyRequestPeriodUnit"
+          },
+          "maxExecutions": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number.",
+            "nullable": true,
+            "example": 10000
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateExecutionLimitPolicyRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the policy. Each policy has a different name.",
+            "example": "Standard team"
+          },
+          "periodUnit": {
+            "$ref": "#/components/schemas/UpdateExecutionLimitPolicyRequestPeriodUnit"
+          },
+          "maxExecutions": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number.",
+            "nullable": true,
+            "example": 10000
+          }
+        },
+        "additionalProperties": false
+      },
+      "DuplicateExecutionLimitPolicyRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the policy. Each policy has a different name.",
+            "example": "Standard team"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ListExecutionLimitPolicyProjects200Response": {
+        "required": [
+          "data",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListExecutionLimitPolicyProjects200ResponseDataItem"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AssignExecutionLimitPolicyProjectsRequest": {
+        "required": [
+          "projectIds"
+        ],
+        "type": "object",
+        "properties": {
+          "projectIds": {
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "maxLength": 36,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "The IDs of the team projects. A request accepts at most 100 projects."
+          }
+        },
+        "additionalProperties": false
+      },
       "PutInstanceExecutionLimitRequest": {
         "required": [
           "periodUnit",
@@ -22307,7 +23396,7 @@
             "maximum": 2147483647,
             "minimum": 1,
             "type": "integer",
-            "description": "Default execution limit for new team projects, or null for no default. Cannot be above maxExecutions. Each new team project gets this limit when it is created. Existing projects keep their limits.",
+            "description": "Default execution limit for new team projects, or null for no default. Cannot be above maxExecutions.",
             "nullable": true,
             "example": 10000
           }
@@ -22362,6 +23451,114 @@
             "example": 57500
           }
         }
+      },
+      "GetProjectExecutionUsage200Response": {
+        "required": [
+          "periodUnit",
+          "periodStart",
+          "resetsAt",
+          "maxExecutions",
+          "workflowExecutions",
+          "remaining",
+          "projectId",
+          "policyId",
+          "policyName"
+        ],
+        "type": "object",
+        "properties": {
+          "periodUnit": {
+            "$ref": "#/components/schemas/GetProjectExecutionUsage200ResponsePeriodUnit"
+          },
+          "periodStart": {
+            "type": "string",
+            "description": "The first UTC day of the current period. Null when the project has no policy.",
+            "format": "date",
+            "nullable": true,
+            "example": "2026-11-01"
+          },
+          "resetsAt": {
+            "type": "string",
+            "description": "Start of the next period, at 00:00 UTC. Null when the project has no policy.",
+            "format": "date-time",
+            "nullable": true,
+            "example": "2026-12-01T00:00:00.000Z"
+          },
+          "maxExecutions": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum executions allowed for the project per period. Null when the policy has no maximum, or the project has no policy.",
+            "nullable": true,
+            "example": 100000
+          },
+          "workflowExecutions": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Workflow executions counted in the current period. Null when the project has no policy.",
+            "nullable": true,
+            "example": 42500
+          },
+          "remaining": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "Executions left before the limit is reached, never below 0. Null when the policy has no maximum, or the project has no policy.",
+            "nullable": true,
+            "example": 57500
+          },
+          "projectId": {
+            "type": "string",
+            "description": "The ID of the team project.",
+            "example": "a1B2c3D4e5F6g7H8"
+          },
+          "policyId": {
+            "type": "string",
+            "description": "The ID of the policy that sets the limit of the project: a named policy, or the own limits of the project. Null when the project has no policy.",
+            "format": "uuid",
+            "nullable": true,
+            "example": "0195f3a2-8c41-7d2e-9b6a-3f1e2d4c5b6a"
+          },
+          "policyName": {
+            "type": "string",
+            "description": "The name of the policy. Null when the project has its own limits, or has no policy.",
+            "nullable": true,
+            "example": "Standard team"
+          }
+        }
+      },
+      "PutProjectExecutionLimitRequest": {
+        "discriminator": {
+          "propertyName": "source",
+          "mapping": {
+            "project": "#/components/schemas/PutProjectExecutionLimitRequestOneOf1Variant",
+            "policy": "#/components/schemas/PutProjectExecutionLimitRequestOneOf2Variant"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/PutProjectExecutionLimitRequestOneOf1"
+            },
+            {
+              "$ref": "#/components/schemas/PutProjectExecutionLimitRequestOneOf2"
+            }
+          ],
+          "discriminator": {
+            "propertyName": "source",
+            "mapping": {
+              "project": "#/components/schemas/PutProjectExecutionLimitRequestOneOf1",
+              "policy": "#/components/schemas/PutProjectExecutionLimitRequestOneOf2"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ]
       },
       "GetExecutions200Response": {
         "required": [
@@ -24626,39 +25823,18 @@
           },
           "force": {
             "type": "boolean"
+          },
+          "expectedPreviewRevision": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string",
+            "description": "The \u0060revision\u0060 of the reviewed Promote check. The Promote reads the check again. When it differs, the Promote returns status \u0060preview-changed\u0060 and pushes nothing."
+          },
+          "confirmMissingDependencies": {
+            "type": "boolean",
+            "description": "Promotes without the dependencies in \u0060missingDependencies\u0060. Without it, a Promote that has missing dependencies returns status \u0060missing-dependencies\u0060 and pushes nothing. Without \u0060expectedPreviewRevision\u0060, it covers every missing dependency when the Promote runs, including those that are not in the reviewed result."
           }
         },
         "additionalProperties": false
-      },
-      "PromotePackage200Response": {
-        "required": [
-          "environmentId",
-          "counts",
-          "git"
-        ],
-        "type": "object",
-        "properties": {
-          "environmentId": {
-            "maxLength": 36,
-            "minLength": 1,
-            "type": "string"
-          },
-          "counts": {
-            "$ref": "#/components/schemas/PromotePackage200ResponseCounts"
-          },
-          "git": {
-            "$ref": "#/components/schemas/PromotePackage200ResponseGit"
-          },
-          "review": {
-            "$ref": "#/components/schemas/PromotePackage200ResponseReview"
-          },
-          "warnings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/PromotePackage200ResponseWarningsItem"
-            }
-          }
-        }
       },
       "GetPromoteCheck200Response": {
         "required": [
@@ -24717,6 +25893,10 @@
           "confirmDestructiveChanges": {
             "type": "boolean",
             "description": "Also applies destructive data table changes, which a \u0060destructive-change\u0060 conflict reports: removed or retyped columns. The values in those columns are removed. Rows and other columns are kept. On a full apply, also deletes the team projects that a \u0060project-deletion\u0060 conflict reports, with everything in them. Without \u0060expectedPreviewRevision\u0060, the confirmation covers every such change and deletion when Continue runs, including those that are not in the reviewed result."
+          },
+          "confirmMissingDependencies": {
+            "type": "boolean",
+            "description": "Continues without the entries of \u0060check.missingDependencies\u0060 that have \u0060blocking: false\u0060. Without it, such an entry returns status \u0060blocked\u0060. Without \u0060expectedPreviewRevision\u0060, it covers every such entry when Continue runs, including those that are not in the reviewed result."
           }
         },
         "additionalProperties": false
@@ -24913,44 +26093,13 @@
             "pattern": "^[0-9a-f]{64}$",
             "type": "string",
             "description": "The \u0060revision\u0060 of the reviewed preview. The operation builds the preview again. When it differs, the operation returns status \u0060preview-changed\u0060 and changes nothing."
+          },
+          "confirmMissingDependencies": {
+            "type": "boolean",
+            "description": "Promotes without the dependencies in \u0060missingDependencies\u0060. Without it, a Promote that has missing dependencies returns status \u0060missing-dependencies\u0060 and pushes nothing. Without \u0060expectedPreviewRevision\u0060, it covers every missing dependency when the Promote runs, including those that are not in the reviewed result."
           }
         },
         "additionalProperties": false
-      },
-      "PromoteProjectSelection200Response": {
-        "discriminator": {
-          "propertyName": "status",
-          "mapping": {
-            "promoted": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1Variant",
-            "preview-changed": "#/components/schemas/PromoteProjectSelection200ResponseOneOf2Variant"
-          }
-        },
-        "x-client-original-tagged-union": {
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1"
-            },
-            {
-              "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf2"
-            }
-          ],
-          "discriminator": {
-            "propertyName": "status",
-            "mapping": {
-              "promoted": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1",
-              "preview-changed": "#/components/schemas/PromoteProjectSelection200ResponseOneOf2"
-            }
-          }
-        },
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "status"
-        ]
       },
       "ApplyProjectSelectionRequest": {
         "type": "object",
@@ -24971,6 +26120,15 @@
               "type": "string"
             },
             "description": "Folders of the project on the branch. Apply creates a selected folder, or moves and renames it to match the branch."
+          },
+          "credentialIds": {
+            "type": "array",
+            "items": {
+              "maxLength": 36,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Credentials of the project on the branch. Apply updates only the name, description and expressions of a selected credential, so its secrets stay. A credential that does not exist in the project blocks Apply."
           },
           "expectedSource": {
             "$ref": "#/components/schemas/ApplyProjectSelectionRequestExpectedSource"
@@ -25006,6 +26164,15 @@
             },
             "description": "Folders of the project on the branch. Apply creates a selected folder, or moves and renames it to match the branch."
           },
+          "credentialIds": {
+            "type": "array",
+            "items": {
+              "maxLength": 36,
+              "minLength": 1,
+              "type": "string"
+            },
+            "description": "Credentials of the project on the branch. Apply updates only the name, description and expressions of a selected credential, so its secrets stay. A credential that does not exist in the project blocks Apply."
+          },
           "expectedSource": {
             "$ref": "#/components/schemas/ContinueApplyProjectSelectionRequestExpectedSource"
           },
@@ -25017,6 +26184,10 @@
           "confirmDestructiveChanges": {
             "type": "boolean",
             "description": "Also applies destructive data table changes, which a \u0060destructive-change\u0060 conflict reports: removed or retyped columns. The values in those columns are removed. Rows and other columns are kept. On a full apply, also deletes the team projects that a \u0060project-deletion\u0060 conflict reports, with everything in them. Without \u0060expectedPreviewRevision\u0060, the confirmation covers every such change and deletion when Continue runs, including those that are not in the reviewed result."
+          },
+          "confirmMissingDependencies": {
+            "type": "boolean",
+            "description": "Continues without the entries of \u0060check.missingDependencies\u0060 that have \u0060blocking: false\u0060. Without it, such an entry returns status \u0060blocked\u0060. Without \u0060expectedPreviewRevision\u0060, it covers every such entry when Continue runs, including those that are not in the reviewed result."
           }
         },
         "additionalProperties": false
@@ -28896,7 +30067,7 @@
       "PromotionApplyCheckGeneratedMissingBindingsItemOneOf1ExpressionDataProperty": {
         "type": "object",
         "additionalProperties": {
-          "$ref": "#/components/schemas/PromotionCredentialExpressionValueGenerated"
+          "$ref": "#/components/schemas/PromotionCredentialDataValueGenerated"
         },
         "description": "Credential expressions."
       },
@@ -28999,13 +30170,13 @@
       "PromotionResourceDetailGeneratedOneOf4BeforeDataProperty": {
         "type": "object",
         "additionalProperties": {
-          "$ref": "#/components/schemas/PromotionCredentialExpressionValueGenerated"
+          "$ref": "#/components/schemas/PromotionCredentialDataValueGenerated"
         }
       },
       "PromotionResourceDetailGeneratedOneOf4AfterDataProperty": {
         "type": "object",
         "additionalProperties": {
-          "$ref": "#/components/schemas/PromotionCredentialExpressionValueGenerated"
+          "$ref": "#/components/schemas/PromotionCredentialDataValueGenerated"
         }
       },
       "AgentPublicDtoGeneratedActiveVersionIntegrationsItemSettingsProperty": {
@@ -29986,6 +31157,64 @@
             "type": "integer",
             "description": "ID of the underlying workflow execution, if still retained.",
             "nullable": true
+          }
+        }
+      },
+      "ListExecutionLimitPolicies200ResponseDataItem": {
+        "required": [
+          "id",
+          "name",
+          "periodUnit",
+          "maxExecutions",
+          "projectCount"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the policy.",
+            "format": "uuid"
+          },
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the policy. Each policy has a different name.",
+            "example": "Standard team"
+          },
+          "periodUnit": {
+            "$ref": "#/components/schemas/ListExecutionLimitPolicies200ResponseDataItemPeriodUnit"
+          },
+          "maxExecutions": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number.",
+            "nullable": true,
+            "example": 10000
+          },
+          "projectCount": {
+            "minimum": 0,
+            "type": "integer",
+            "description": "The number of projects that have this policy.",
+            "example": 3
+          }
+        }
+      },
+      "ListExecutionLimitPolicyProjects200ResponseDataItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the project."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the project."
           }
         }
       },
@@ -31258,93 +32487,6 @@
           }
         }
       },
-      "PromotePackage200ResponseCounts": {
-        "required": [
-          "workflows",
-          "folders",
-          "credentials",
-          "dataTables",
-          "variables",
-          "tags"
-        ],
-        "type": "object",
-        "properties": {
-          "workflows": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "folders": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "credentials": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "dataTables": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "variables": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "tags": {
-            "minimum": 0,
-            "type": "integer"
-          }
-        }
-      },
-      "PromotePackage200ResponseGit": {
-        "required": [
-          "commitSha",
-          "branchName"
-        ],
-        "type": "object",
-        "properties": {
-          "commitSha": {
-            "type": "string"
-          },
-          "branchName": {
-            "type": "string"
-          }
-        }
-      },
-      "PromotePackage200ResponseReview": {
-        "required": [
-          "reviewId",
-          "number",
-          "webUrl"
-        ],
-        "type": "object",
-        "properties": {
-          "reviewId": {
-            "maxLength": 36,
-            "minLength": 1,
-            "type": "string"
-          },
-          "number": {
-            "type": "integer"
-          },
-          "webUrl": {
-            "type": "string"
-          }
-        }
-      },
-      "PromotePackage200ResponseWarningsItem": {
-        "required": [
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string"
-          },
-          "linkUrl": {
-            "type": "string"
-          }
-        }
-      },
       "ApplyPackageRequestExpectedSource": {
         "required": [
           "environmentId",
@@ -31490,7 +32632,7 @@
           "warnings": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PromotionApplyCheckGeneratedWarningsItem"
+              "$ref": "#/components/schemas/PromotionApplyWarningGenerated"
             }
           },
           "missingDependencies": {
@@ -31573,7 +32715,8 @@
       "GetPromotionChanges200ResponseBlocker": {
         "required": [
           "code",
-          "reviewId"
+          "reviewId",
+          "viewerCanRead"
         ],
         "type": "object",
         "properties": {
@@ -31582,6 +32725,10 @@
           },
           "reviewId": {
             "type": "string"
+          },
+          "viewerCanRead": {
+            "type": "boolean",
+            "description": "Whether the user, or the owner of the API key, can read the open review in the Inbox. Reading it through the API also needs the \u0060promotions:readReviews\u0060 key scope. A review of a whole-instance promotion can block a project, and only instance owners and admins can read it."
           }
         },
         "description": "Set when an open review already holds the changes of this project. The preview then lists no resources. Only a Promote that opens a review on a new branch sets it."
@@ -31627,7 +32774,7 @@
           "warnings": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/PromotionApplyCheckGeneratedWarningsItem"
+              "$ref": "#/components/schemas/PromotionApplyWarningGenerated"
             }
           },
           "missingDependencies": {
@@ -36255,93 +37402,6 @@
         },
         "additionalProperties": false
       },
-      "PromoteProjectSelection200ResponseOneOf1Counts": {
-        "required": [
-          "workflows",
-          "folders",
-          "credentials",
-          "dataTables",
-          "variables",
-          "tags"
-        ],
-        "type": "object",
-        "properties": {
-          "workflows": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "folders": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "credentials": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "dataTables": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "variables": {
-            "minimum": 0,
-            "type": "integer"
-          },
-          "tags": {
-            "minimum": 0,
-            "type": "integer"
-          }
-        }
-      },
-      "PromoteProjectSelection200ResponseOneOf1Git": {
-        "required": [
-          "commitSha",
-          "branchName"
-        ],
-        "type": "object",
-        "properties": {
-          "commitSha": {
-            "type": "string"
-          },
-          "branchName": {
-            "type": "string"
-          }
-        }
-      },
-      "PromoteProjectSelection200ResponseOneOf1Review": {
-        "required": [
-          "reviewId",
-          "number",
-          "webUrl"
-        ],
-        "type": "object",
-        "properties": {
-          "reviewId": {
-            "maxLength": 36,
-            "minLength": 1,
-            "type": "string"
-          },
-          "number": {
-            "type": "integer"
-          },
-          "webUrl": {
-            "type": "string"
-          }
-        }
-      },
-      "PromoteProjectSelection200ResponseOneOf1WarningsItem": {
-        "required": [
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "message": {
-            "type": "string"
-          },
-          "linkUrl": {
-            "type": "string"
-          }
-        }
-      },
       "GetLogStreamingDestinations200ResponseDataItemOneOf1CircuitBreaker": {
         "type": "object",
         "properties": {
@@ -36510,6 +37570,23 @@
           }
         }
       },
+      "GetPromotionEnvironments200ResponseDataItemOneOf1ProjectsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 36,
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "GetPromotionEnvironments200ResponseDataItemOneOf1Settings": {
         "required": [
           "schemaVersion",
@@ -36581,6 +37658,23 @@
           "updatedAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "GetPromotionEnvironments200ResponseDataItemOneOf2ProjectsItem": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 36,
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           }
         }
       },
@@ -40609,6 +41703,13 @@
           },
           "resetsAt": {
             "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "policyName": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -40670,6 +41771,13 @@
           },
           "resetsAt": {
             "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "policyName": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -40731,6 +41839,13 @@
           },
           "resetsAt": {
             "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "policyName": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -40792,6 +41907,13 @@
           },
           "resetsAt": {
             "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "policyName": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -40853,6 +41975,13 @@
           },
           "resetsAt": {
             "type": "string"
+          },
+          "policyId": {
+            "type": "string"
+          },
+          "policyName": {
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -41884,6 +43013,34 @@
           ]
         }
       },
+      "ExecutionLimitPolicyDtoGeneratedPeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period over which each project counts its executions.",
+        "example": "month",
+        "x-ms-enum": {
+          "name": "ExecutionLimitPolicyDtoGeneratedPeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            }
+          ]
+        }
+      },
       "InstanceExecutionLimitDtoGeneratedPeriodUnit": {
         "enum": [
           "day",
@@ -41895,6 +43052,63 @@
         "example": "month",
         "x-ms-enum": {
           "name": "InstanceExecutionLimitDtoGeneratedPeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            }
+          ]
+        }
+      },
+      "ProjectExecutionLimitDtoGeneratedSource": {
+        "enum": [
+          "none",
+          "project",
+          "policy"
+        ],
+        "type": "string",
+        "description": "Where the limit of the project comes from: \u0060none\u0060 (no limit), \u0060project\u0060 (the limits of this project only) or \u0060policy\u0060 (a named policy).",
+        "example": "policy",
+        "x-ms-enum": {
+          "name": "ProjectExecutionLimitDtoGeneratedSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "none",
+              "name": "None"
+            },
+            {
+              "value": "project",
+              "name": "Project"
+            },
+            {
+              "value": "policy",
+              "name": "Policy"
+            }
+          ]
+        }
+      },
+      "ProjectExecutionLimitDtoGeneratedPeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period over which the project counts its executions. Null when \u0060source\u0060 is \u0060none\u0060.",
+        "nullable": true,
+        "example": "month",
+        "x-ms-enum": {
+          "name": "ProjectExecutionLimitDtoGeneratedPeriodUnit",
           "modelAsString": false,
           "values": [
             {
@@ -43743,6 +44957,86 @@
           ]
         }
       },
+      "PromotedStatus": {
+        "enum": [
+          "promoted"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PromotedStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "promoted",
+              "name": "Promoted"
+            }
+          ]
+        }
+      },
+      "PreviewChangedStatus": {
+        "enum": [
+          "preview-changed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PreviewChangedStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "preview-changed",
+              "name": "PreviewChanged"
+            }
+          ]
+        }
+      },
+      "MissingDependenciesStatus": {
+        "enum": [
+          "missing-dependencies"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "MissingDependenciesStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "missing-dependencies",
+              "name": "MissingDependencies"
+            }
+          ]
+        }
+      },
+      "VariableKind": {
+        "enum": [
+          "variable"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VariableKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "variable",
+              "name": "Variable"
+            }
+          ]
+        }
+      },
+      "VariableShadowedCode": {
+        "enum": [
+          "variable-shadowed"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "VariableShadowedCode",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "variable-shadowed",
+              "name": "VariableShadowed"
+            }
+          ]
+        }
+      },
       "AppliedStatus": {
         "enum": [
           "applied"
@@ -43787,22 +45081,6 @@
             {
               "value": "source-changed",
               "name": "SourceChanged"
-            }
-          ]
-        }
-      },
-      "PreviewChangedStatus": {
-        "enum": [
-          "preview-changed"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PreviewChangedStatus",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "preview-changed",
-              "name": "PreviewChanged"
             }
           ]
         }
@@ -44063,6 +45341,22 @@
           ]
         }
       },
+      "BlockedByInstanceKind": {
+        "enum": [
+          "blockedByInstance"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "BlockedByInstanceKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "blockedByInstance",
+              "name": "BlockedByInstance"
+            }
+          ]
+        }
+      },
       "ReusedStatus": {
         "enum": [
           "reused"
@@ -44269,22 +45563,6 @@
             {
               "value": "credential",
               "name": "Credential"
-            }
-          ]
-        }
-      },
-      "VariableKind": {
-        "enum": [
-          "variable"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "VariableKind",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "variable",
-              "name": "Variable"
             }
           ]
         }
@@ -45678,22 +46956,6 @@
             {
               "value": "access-required",
               "name": "AccessRequired"
-            }
-          ]
-        }
-      },
-      "VariableShadowedCode": {
-        "enum": [
-          "variable-shadowed"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "VariableShadowedCode",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "variable-shadowed",
-              "name": "VariableShadowed"
             }
           ]
         }
@@ -47169,6 +48431,62 @@
           ]
         }
       },
+      "CreateExecutionLimitPolicyRequestPeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period over which each project counts its executions.",
+        "example": "month",
+        "x-ms-enum": {
+          "name": "CreateExecutionLimitPolicyRequestPeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            }
+          ]
+        }
+      },
+      "UpdateExecutionLimitPolicyRequestPeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period over which each project counts its executions.",
+        "example": "month",
+        "x-ms-enum": {
+          "name": "UpdateExecutionLimitPolicyRequestPeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            }
+          ]
+        }
+      },
       "PutInstanceExecutionLimitRequestPeriodUnit": {
         "enum": [
           "day",
@@ -47208,6 +48526,35 @@
         "example": "month",
         "x-ms-enum": {
           "name": "GetInstanceExecutionUsage200ResponsePeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            }
+          ]
+        }
+      },
+      "GetProjectExecutionUsage200ResponsePeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period of the policy of the project. Null when the project has no policy.",
+        "nullable": true,
+        "example": "month",
+        "x-ms-enum": {
+          "name": "GetProjectExecutionUsage200ResponsePeriodUnit",
           "modelAsString": false,
           "values": [
             {
@@ -48522,10 +49869,11 @@
       "ExportPackageRequestCredentialExportPolicy": {
         "enum": [
           "expression-values-only",
+          "expressions-and-settings",
           "no-values"
         ],
         "type": "string",
-        "description": "Whether expression values from credential data are bundled into the package. \u0060expression-values-only\u0060 includes credential fields whose value is an n8n expression (for example \u0060={{ $secrets.apiKey }}\u0060). A literal value travels only when it decides whether another credential field shows (a toggle or an auth type, for example) and an exported expression sits in that field. No other literal value travels. \u0060no-values\u0060 keeps credential data out of the package entirely, so each credential file carries only its id, name and type.",
+        "description": "Which credential data travels in the package. \u0060expression-values-only\u0060 (the default) includes credential fields whose value is an n8n expression (for example \u0060={{ $secrets.apiKey }}\u0060). A literal value travels only when it decides whether another credential field shows and an exported expression sits in that field. Packages that use it stay readable by older n8n versions. \u0060expressions-and-settings\u0060 also includes settings: the values of toggle, dropdown, multi-select and number fields that the credential type declares, that are not password fields, and that hold a valid value for the field. The allowed domains list travels together with its mode. Secrets and other text stay out of the package, and the file lists the names of those fields in \u0060omittedFields\u0060, never their values. Older n8n versions cannot read files with \u0060omittedFields\u0060. \u0060no-values\u0060 keeps credential data out of the package entirely, so each credential file carries only its id, name, type and description.",
         "example": "expression-values-only",
         "x-ms-enum": {
           "name": "ExportPackageRequestCredentialExportPolicy",
@@ -48534,6 +49882,10 @@
             {
               "value": "expression-values-only",
               "name": "ExpressionValuesOnly"
+            },
+            {
+              "value": "expressions-and-settings",
+              "name": "ExpressionsAndSettings"
             },
             {
               "value": "no-values",
@@ -49308,6 +50660,66 @@
         ],
         "type": "boolean"
       },
+      "ProjectSource": {
+        "enum": [
+          "project"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ProjectSource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "project",
+              "name": "Project"
+            }
+          ]
+        }
+      },
+      "PutProjectExecutionLimitRequestOneOf1PeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period over which the project counts its executions.",
+        "example": "month",
+        "x-ms-enum": {
+          "name": "PutProjectExecutionLimitRequestOneOf1PeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            }
+          ]
+        }
+      },
+      "PolicySource": {
+        "enum": [
+          "policy"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PolicySource",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "policy",
+              "name": "Policy"
+            }
+          ]
+        }
+      },
       "CreateLogStreamingDestinationRequestOneOf2Protocol": {
         "enum": [
           "udp",
@@ -49402,22 +50814,6 @@
             {
               "value": "projects",
               "name": "Projects"
-            }
-          ]
-        }
-      },
-      "PromotedStatus": {
-        "enum": [
-          "promoted"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "PromotedStatus",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "promoted",
-              "name": "Promoted"
             }
           ]
         }
@@ -50809,6 +52205,34 @@
             {
               "value": "cancelled",
               "name": "Cancelled"
+            }
+          ]
+        }
+      },
+      "ListExecutionLimitPolicies200ResponseDataItemPeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period over which each project counts its executions.",
+        "example": "month",
+        "x-ms-enum": {
+          "name": "ListExecutionLimitPolicies200ResponseDataItemPeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
             }
           ]
         }
@@ -55741,6 +57165,28 @@
           ]
         }
       },
+      "GetWorkflowsIsArchivedParameter": {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "type": "string",
+        "description": "Whether the workflows are archived. Leave this parameter unset to return archived and non-archived workflows.",
+        "x-ms-enum": {
+          "name": "GetWorkflowsIsArchivedParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "true",
+              "name": "TrueValue"
+            },
+            {
+              "value": "false",
+              "name": "FalseValue"
+            }
+          ]
+        }
+      },
       "GetWorkflowsExcludePinnedDataParameter": {
         "enum": [
           "true",
@@ -55827,10 +57273,10 @@
           ]
         }
       },
-      "PromotionCredentialExpressionValueGeneratedAnyOf4": {
+      "PromotionCredentialDataValueGeneratedAnyOf5": {
         "type": "object",
         "additionalProperties": {
-          "$ref": "#/components/schemas/PromotionCredentialExpressionValueGenerated"
+          "$ref": "#/components/schemas/PromotionCredentialDataValueGenerated"
         }
       },
       "PullSourceControl409ResponseSchemaError": {
@@ -57211,6 +58657,7 @@
               "scope",
               "remote",
               "provider",
+              "projects",
               "createdAt",
               "updatedAt",
               "direction",
@@ -57235,6 +58682,13 @@
               },
               "provider": {
                 "$ref": "#/components/schemas/PromotionEnvironmentPublicDtoGeneratedOneOf1Provider"
+              },
+              "projects": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotionEnvironmentPublicDtoGeneratedOneOf1ProjectsItem"
+                },
+                "description": "The linked team projects with their names, ordered by project ID. Always empty for scope instance."
               },
               "createdAt": {
                 "type": "string",
@@ -57269,6 +58723,7 @@
               "scope",
               "remote",
               "provider",
+              "projects",
               "createdAt",
               "updatedAt",
               "direction",
@@ -57294,6 +58749,13 @@
               "provider": {
                 "$ref": "#/components/schemas/PromotionEnvironmentPublicDtoGeneratedOneOf2Provider"
               },
+              "projects": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotionEnvironmentPublicDtoGeneratedOneOf2ProjectsItem"
+                },
+                "description": "The linked team projects with their names, ordered by project ID. Always empty for scope instance."
+              },
               "createdAt": {
                 "type": "string",
                 "format": "date-time"
@@ -57315,6 +58777,195 @@
           }
         ]
       },
+      "PromotePackageResultDtoGeneratedOneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PromotePackageResultDtoGenerated"
+          },
+          {
+            "required": [
+              "status",
+              "environmentId",
+              "counts",
+              "git",
+              "missingDependencies"
+            ],
+            "type": "object",
+            "properties": {
+              "status": {
+                "$ref": "#/components/schemas/PromotedStatus"
+              },
+              "environmentId": {
+                "maxLength": 36,
+                "minLength": 1,
+                "type": "string"
+              },
+              "counts": {
+                "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1Counts"
+              },
+              "git": {
+                "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1Git"
+              },
+              "review": {
+                "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1Review"
+              },
+              "warnings": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1WarningsItem"
+                }
+              },
+              "missingDependencies": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotionMissingDependencyGenerated"
+                },
+                "description": "The confirmed missing dependencies. The branch does not hold them."
+              }
+            }
+          }
+        ]
+      },
+      "PromotePackageResultDtoGeneratedOneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PromotePackageResultDtoGenerated"
+          },
+          {
+            "required": [
+              "status",
+              "environmentId"
+            ],
+            "type": "object",
+            "properties": {
+              "status": {
+                "$ref": "#/components/schemas/PreviewChangedStatus"
+              },
+              "environmentId": {
+                "maxLength": 36,
+                "minLength": 1,
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "PromotePackageResultDtoGeneratedOneOf3Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PromotePackageResultDtoGenerated"
+          },
+          {
+            "required": [
+              "status",
+              "environmentId",
+              "missingDependencies",
+              "dependencyWarnings"
+            ],
+            "type": "object",
+            "properties": {
+              "status": {
+                "$ref": "#/components/schemas/MissingDependenciesStatus"
+              },
+              "environmentId": {
+                "maxLength": 36,
+                "minLength": 1,
+                "type": "string"
+              },
+              "missingDependencies": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotionMissingDependencyGenerated"
+                }
+              },
+              "dependencyWarnings": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotionDependencyWarningGenerated"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "PromotionApplyWarningGeneratedOneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PromotionApplyWarningGenerated"
+          },
+          {
+            "required": [
+              "kind",
+              "code",
+              "name",
+              "scope",
+              "consumers"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/VariableKind"
+              },
+              "code": {
+                "$ref": "#/components/schemas/VariableShadowedCode"
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope": {
+                "$ref": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1Scope"
+              },
+              "consumers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1ConsumersItem"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "PromotionApplyWarningGeneratedPromotionDependencyWarningGenerated": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PromotionApplyWarningGenerated"
+          },
+          {
+            "required": [
+              "kind",
+              "code",
+              "name",
+              "consumers"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/PromotionDependencyWarningGeneratedKind"
+              },
+              "code": {
+                "$ref": "#/components/schemas/MissingOnSourceCode"
+              },
+              "id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "consumers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotionDependencyWarningGeneratedConsumersItem"
+                }
+              }
+            }
+          }
+        ]
+      },
       "ApplyPackageResultDtoGeneratedOneOf1Variant": {
         "allOf": [
           {
@@ -57326,7 +58977,8 @@
               "git",
               "status",
               "counts",
-              "warnings"
+              "warnings",
+              "missingDependencies"
             ],
             "type": "object",
             "properties": {
@@ -57347,8 +58999,15 @@
               "warnings": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/components/schemas/ApplyPackageResultDtoGeneratedOneOf1WarningsItem"
+                  "$ref": "#/components/schemas/PromotionApplyWarningGenerated"
                 }
+              },
+              "missingDependencies": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PromotionMissingDependencyGenerated"
+                },
+                "description": "The confirmed missing dependencies. They are still missing on this instance."
               }
             }
           }
@@ -57877,6 +59536,28 @@
           }
         ]
       },
+      "CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItem"
+          },
+          {
+            "required": [
+              "kind",
+              "ruleId"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/BlockedByInstanceKind"
+              },
+              "ruleId": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
       "CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorOneOf1Variant": {
         "allOf": [
           {
@@ -57987,6 +59668,28 @@
             "properties": {
               "kind": {
                 "$ref": "#/components/schemas/NotLoadedKind"
+              },
+              "ruleId": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem"
+          },
+          {
+            "required": [
+              "kind",
+              "ruleId"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/BlockedByInstanceKind"
               },
               "ruleId": {
                 "type": "string"
@@ -58319,6 +60022,28 @@
           }
         ]
       },
+      "PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItem"
+          },
+          {
+            "required": [
+              "kind",
+              "ruleId"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/BlockedByInstanceKind"
+              },
+              "ruleId": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
       "PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorOneOf1Variant": {
         "allOf": [
           {
@@ -58413,6 +60138,28 @@
           }
         ]
       },
+      "PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PolicyDocumentWriteResultPublicDtoGeneratedWarningsItem"
+          },
+          {
+            "required": [
+              "kind",
+              "ruleId"
+            ],
+            "type": "object",
+            "properties": {
+              "kind": {
+                "$ref": "#/components/schemas/BlockedByInstanceKind"
+              },
+              "ruleId": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
       "PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorOneOf1Variant": {
         "allOf": [
           {
@@ -58490,11 +60237,11 @@
                 "type": "string"
               },
               "consumers": {
-                "minItems": 1,
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/PromotionApplyCheckGeneratedMissingBindingsItemOneOf1ConsumersItem"
-                }
+                },
+                "description": "Workflows that use the credential. Empty for a selected credential that no workflow uses."
               },
               "ownerProject": {
                 "$ref": "#/components/schemas/PromotionApplyCheckGeneratedMissingBindingsItemOneOf1OwnerProject"
@@ -59758,6 +61505,65 @@
           }
         ]
       },
+      "PutProjectExecutionLimitRequestOneOf1Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PutProjectExecutionLimitRequest"
+          },
+          {
+            "required": [
+              "source",
+              "periodUnit",
+              "maxExecutions"
+            ],
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "#/components/schemas/ProjectSource"
+              },
+              "periodUnit": {
+                "$ref": "#/components/schemas/PutProjectExecutionLimitRequestOneOf1PeriodUnit"
+              },
+              "maxExecutions": {
+                "maximum": 2147483647,
+                "minimum": 1,
+                "type": "integer",
+                "description": "Maximum executions of the project per period, or null for no limit.",
+                "nullable": true,
+                "example": 10000
+              }
+            },
+            "additionalProperties": false,
+            "description": "Limits for this project only."
+          }
+        ]
+      },
+      "PutProjectExecutionLimitRequestOneOf2Variant": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PutProjectExecutionLimitRequest"
+          },
+          {
+            "required": [
+              "source",
+              "policyId"
+            ],
+            "type": "object",
+            "properties": {
+              "source": {
+                "$ref": "#/components/schemas/PolicySource"
+              },
+              "policyId": {
+                "type": "string",
+                "description": "The ID of the named policy to give to the project.",
+                "format": "uuid"
+              }
+            },
+            "additionalProperties": false,
+            "description": "A named policy."
+          }
+        ]
+      },
       "CreateLogStreamingDestinationRequestOneOf1Variant": {
         "allOf": [
           {
@@ -60323,71 +62129,6 @@
               }
             },
             "additionalProperties": false
-          }
-        ]
-      },
-      "PromoteProjectSelection200ResponseOneOf1Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PromoteProjectSelection200Response"
-          },
-          {
-            "required": [
-              "environmentId",
-              "counts",
-              "git",
-              "status"
-            ],
-            "type": "object",
-            "properties": {
-              "environmentId": {
-                "maxLength": 36,
-                "minLength": 1,
-                "type": "string"
-              },
-              "counts": {
-                "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1Counts"
-              },
-              "git": {
-                "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1Git"
-              },
-              "review": {
-                "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1Review"
-              },
-              "warnings": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1WarningsItem"
-                }
-              },
-              "status": {
-                "$ref": "#/components/schemas/PromotedStatus"
-              }
-            }
-          }
-        ]
-      },
-      "PromoteProjectSelection200ResponseOneOf2Variant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/PromoteProjectSelection200Response"
-          },
-          {
-            "required": [
-              "status",
-              "environmentId"
-            ],
-            "type": "object",
-            "properties": {
-              "status": {
-                "$ref": "#/components/schemas/PreviewChangedStatus"
-              },
-              "environmentId": {
-                "maxLength": 36,
-                "minLength": 1,
-                "type": "string"
-              }
-            }
           }
         ]
       },
@@ -61805,6 +63546,7 @@
               "scope",
               "remote",
               "provider",
+              "projects",
               "createdAt",
               "updatedAt",
               "direction",
@@ -61828,6 +63570,13 @@
               },
               "provider": {
                 "$ref": "#/components/schemas/GetPromotionEnvironments200ResponseDataItemOneOf1Provider"
+              },
+              "projects": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/GetPromotionEnvironments200ResponseDataItemOneOf1ProjectsItem"
+                },
+                "description": "The linked team projects with their names, ordered by project ID. Always empty for scope instance."
               },
               "createdAt": {
                 "type": "string",
@@ -61859,6 +63608,7 @@
               "scope",
               "remote",
               "provider",
+              "projects",
               "createdAt",
               "updatedAt",
               "direction",
@@ -61882,6 +63632,13 @@
               },
               "provider": {
                 "$ref": "#/components/schemas/GetPromotionEnvironments200ResponseDataItemOneOf2Provider"
+              },
+              "projects": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/GetPromotionEnvironments200ResponseDataItemOneOf2ProjectsItem"
+                },
+                "description": "The linked team projects with their names, ordered by project ID. Always empty for scope instance."
               },
               "createdAt": {
                 "type": "string",
@@ -64021,6 +65778,7 @@
         "scope",
         "remote",
         "provider",
+        "projects",
         "createdAt",
         "updatedAt",
         "direction",
@@ -64045,6 +65803,13 @@
         },
         "provider": {
           "$ref": "#/components/schemas/PromotionEnvironmentPublicDtoGeneratedOneOf1Provider"
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PromotionEnvironmentPublicDtoGeneratedOneOf1ProjectsItem"
+          },
+          "description": "The linked team projects with their names, ordered by project ID. Always empty for scope instance."
         },
         "createdAt": {
           "type": "string",
@@ -64072,6 +65837,7 @@
         "scope",
         "remote",
         "provider",
+        "projects",
         "createdAt",
         "updatedAt",
         "direction",
@@ -64097,6 +65863,13 @@
         "provider": {
           "$ref": "#/components/schemas/PromotionEnvironmentPublicDtoGeneratedOneOf2Provider"
         },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PromotionEnvironmentPublicDtoGeneratedOneOf2ProjectsItem"
+          },
+          "description": "The linked team projects with their names, ordered by project ID. Always empty for scope instance."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
@@ -64116,13 +65889,137 @@
         }
       }
     },
+    "PromotePackageResultDtoGeneratedOneOf1": {
+      "required": [
+        "status",
+        "environmentId",
+        "counts",
+        "git",
+        "missingDependencies"
+      ],
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/components/schemas/PromotedStatus"
+        },
+        "environmentId": {
+          "maxLength": 36,
+          "minLength": 1,
+          "type": "string"
+        },
+        "counts": {
+          "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1Counts"
+        },
+        "git": {
+          "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1Git"
+        },
+        "review": {
+          "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1Review"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PromotePackageResultDtoGeneratedOneOf1WarningsItem"
+          }
+        },
+        "missingDependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PromotionMissingDependencyGenerated"
+          },
+          "description": "The confirmed missing dependencies. The branch does not hold them."
+        }
+      }
+    },
+    "PromotePackageResultDtoGeneratedOneOf2": {
+      "required": [
+        "status",
+        "environmentId"
+      ],
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/components/schemas/PreviewChangedStatus"
+        },
+        "environmentId": {
+          "maxLength": 36,
+          "minLength": 1,
+          "type": "string"
+        }
+      }
+    },
+    "PromotePackageResultDtoGeneratedOneOf3": {
+      "required": [
+        "status",
+        "environmentId",
+        "missingDependencies",
+        "dependencyWarnings"
+      ],
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/components/schemas/MissingDependenciesStatus"
+        },
+        "environmentId": {
+          "maxLength": 36,
+          "minLength": 1,
+          "type": "string"
+        },
+        "missingDependencies": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PromotionMissingDependencyGenerated"
+          }
+        },
+        "dependencyWarnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PromotionDependencyWarningGenerated"
+          }
+        }
+      }
+    },
+    "PromotionApplyWarningGeneratedOneOf1": {
+      "required": [
+        "kind",
+        "code",
+        "name",
+        "scope",
+        "consumers"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/VariableKind"
+        },
+        "code": {
+          "$ref": "#/components/schemas/VariableShadowedCode"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1Scope"
+        },
+        "consumers": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PromotionApplyWarningGeneratedOneOf1ConsumersItem"
+          }
+        }
+      }
+    },
     "ApplyPackageResultDtoGeneratedOneOf1": {
       "required": [
         "environmentId",
         "git",
         "status",
         "counts",
-        "warnings"
+        "warnings",
+        "missingDependencies"
       ],
       "type": "object",
       "properties": {
@@ -64143,8 +66040,15 @@
         "warnings": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/ApplyPackageResultDtoGeneratedOneOf1WarningsItem"
+            "$ref": "#/components/schemas/PromotionApplyWarningGenerated"
           }
+        },
+        "missingDependencies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PromotionMissingDependencyGenerated"
+          },
+          "description": "The confirmed missing dependencies. They are still missing on this instance."
         }
       }
     },
@@ -64545,6 +66449,21 @@
         }
       }
     },
+    "CredentialTypePolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3": {
+      "required": [
+        "kind",
+        "ruleId"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/BlockedByInstanceKind"
+        },
+        "ruleId": {
+          "type": "string"
+        }
+      }
+    },
     "CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorOneOf1": {
       "required": [
         "kind",
@@ -64622,6 +66541,21 @@
       "properties": {
         "kind": {
           "$ref": "#/components/schemas/NotLoadedKind"
+        },
+        "ruleId": {
+          "type": "string"
+        }
+      }
+    },
+    "CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3": {
+      "required": [
+        "kind",
+        "ruleId"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/BlockedByInstanceKind"
         },
         "ruleId": {
           "type": "string"
@@ -64861,6 +66795,21 @@
         }
       }
     },
+    "PolicyEffectiveWriteResultPublicDtoGeneratedWarningsItemOneOf3": {
+      "required": [
+        "kind",
+        "ruleId"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/BlockedByInstanceKind"
+        },
+        "ruleId": {
+          "type": "string"
+        }
+      }
+    },
     "PolicyDocumentWriteResultPublicDtoGeneratedPolicyRulesItemSelectorOneOf1": {
       "required": [
         "kind",
@@ -64927,6 +66876,21 @@
         }
       }
     },
+    "PolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3": {
+      "required": [
+        "kind",
+        "ruleId"
+      ],
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/components/schemas/BlockedByInstanceKind"
+        },
+        "ruleId": {
+          "type": "string"
+        }
+      }
+    },
     "PolicyAttachmentsPublicDtoGeneratedAttachmentsItemRulesItemSelectorOneOf1": {
       "required": [
         "kind",
@@ -64985,11 +66949,11 @@
           "type": "string"
         },
         "consumers": {
-          "minItems": 1,
           "type": "array",
           "items": {
             "$ref": "#/components/schemas/PromotionApplyCheckGeneratedMissingBindingsItemOneOf1ConsumersItem"
-          }
+          },
+          "description": "Workflows that use the credential. Empty for a selected credential that no workflow uses."
         },
         "ownerProject": {
           "$ref": "#/components/schemas/PromotionApplyCheckGeneratedMissingBindingsItemOneOf1OwnerProject"
@@ -66079,7 +68043,7 @@
     "PromotionApplyCheckGeneratedMissingBindingsItemOneOf1ExpressionData": {
       "type": "object",
       "additionalProperties": {
-        "$ref": "#/components/schemas/PromotionCredentialExpressionValueGenerated"
+        "$ref": "#/components/schemas/PromotionCredentialDataValueGenerated"
       },
       "description": "Credential expressions."
     },
@@ -66182,13 +68146,13 @@
     "PromotionResourceDetailGeneratedOneOf4BeforeData": {
       "type": "object",
       "additionalProperties": {
-        "$ref": "#/components/schemas/PromotionCredentialExpressionValueGenerated"
+        "$ref": "#/components/schemas/PromotionCredentialDataValueGenerated"
       }
     },
     "PromotionResourceDetailGeneratedOneOf4AfterData": {
       "type": "object",
       "additionalProperties": {
-        "$ref": "#/components/schemas/PromotionCredentialExpressionValueGenerated"
+        "$ref": "#/components/schemas/PromotionCredentialDataValueGenerated"
       }
     },
     "AgentPublicDtoGeneratedActiveVersionIntegrationsItemSettings": {
@@ -66354,6 +68318,51 @@
     "ExamplePayload": {
       "type": "object",
       "description": "Placeholder schema for path example refs"
+    },
+    "PutProjectExecutionLimitRequestOneOf1": {
+      "required": [
+        "source",
+        "periodUnit",
+        "maxExecutions"
+      ],
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/components/schemas/ProjectSource"
+        },
+        "periodUnit": {
+          "$ref": "#/components/schemas/PutProjectExecutionLimitRequestOneOf1PeriodUnit"
+        },
+        "maxExecutions": {
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer",
+          "description": "Maximum executions of the project per period, or null for no limit.",
+          "nullable": true,
+          "example": 10000
+        }
+      },
+      "additionalProperties": false,
+      "description": "Limits for this project only."
+    },
+    "PutProjectExecutionLimitRequestOneOf2": {
+      "required": [
+        "source",
+        "policyId"
+      ],
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/components/schemas/PolicySource"
+        },
+        "policyId": {
+          "type": "string",
+          "description": "The ID of the named policy to give to the project.",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A named policy."
     },
     "CreateLogStreamingDestinationRequestOneOf1": {
       "required": [
@@ -66866,57 +68875,6 @@
         }
       },
       "additionalProperties": false
-    },
-    "PromoteProjectSelection200ResponseOneOf1": {
-      "required": [
-        "environmentId",
-        "counts",
-        "git",
-        "status"
-      ],
-      "type": "object",
-      "properties": {
-        "environmentId": {
-          "maxLength": 36,
-          "minLength": 1,
-          "type": "string"
-        },
-        "counts": {
-          "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1Counts"
-        },
-        "git": {
-          "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1Git"
-        },
-        "review": {
-          "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1Review"
-        },
-        "warnings": {
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/PromoteProjectSelection200ResponseOneOf1WarningsItem"
-          }
-        },
-        "status": {
-          "$ref": "#/components/schemas/PromotedStatus"
-        }
-      }
-    },
-    "PromoteProjectSelection200ResponseOneOf2": {
-      "required": [
-        "status",
-        "environmentId"
-      ],
-      "type": "object",
-      "properties": {
-        "status": {
-          "$ref": "#/components/schemas/PreviewChangedStatus"
-        },
-        "environmentId": {
-          "maxLength": 36,
-          "minLength": 1,
-          "type": "string"
-        }
-      }
     },
     "PutCredentialTypeInstancePolicyRequestRulesItemSelectorOneOf1": {
       "required": [
@@ -67984,6 +69942,7 @@
         "scope",
         "remote",
         "provider",
+        "projects",
         "createdAt",
         "updatedAt",
         "direction",
@@ -68008,6 +69967,13 @@
         "provider": {
           "$ref": "#/components/schemas/GetPromotionEnvironments200ResponseDataItemOneOf1Provider"
         },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/GetPromotionEnvironments200ResponseDataItemOneOf1ProjectsItem"
+          },
+          "description": "The linked team projects with their names, ordered by project ID. Always empty for scope instance."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
@@ -68031,6 +69997,7 @@
         "scope",
         "remote",
         "provider",
+        "projects",
         "createdAt",
         "updatedAt",
         "direction",
@@ -68054,6 +70021,13 @@
         },
         "provider": {
           "$ref": "#/components/schemas/GetPromotionEnvironments200ResponseDataItemOneOf2Provider"
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/GetPromotionEnvironments200ResponseDataItemOneOf2ProjectsItem"
+          },
+          "description": "The linked team projects with their names, ordered by project ID. Always empty for scope instance."
         },
         "createdAt": {
           "type": "string",

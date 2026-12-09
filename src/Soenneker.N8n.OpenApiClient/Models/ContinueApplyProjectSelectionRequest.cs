@@ -19,6 +19,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("confirmDestructiveChanges") is null) { _explicitNullValueConfirmDestructiveChanges = default!; _explicitNullProperties?.Remove("confirmDestructiveChanges"); }
             else if (parseNode.GetChildNode("confirmDestructiveChanges") is { } nullNodeConfirmDestructiveChanges && nullNodeConfirmDestructiveChanges.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfirmDestructiveChanges = null;
+            if (parseNode.GetChildNode("confirmMissingDependencies") is null) { _explicitNullValueConfirmMissingDependencies = default!; _explicitNullProperties?.Remove("confirmMissingDependencies"); }
+            else if (parseNode.GetChildNode("confirmMissingDependencies") is { } nullNodeConfirmMissingDependencies && nullNodeConfirmMissingDependencies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfirmMissingDependencies = null;
+            if (parseNode.GetChildNode("credentialIds") is null) { _explicitNullValueCredentialIds = default!; _explicitNullProperties?.Remove("credentialIds"); }
+            else if (parseNode.GetChildNode("credentialIds") is { } nullNodeCredentialIds && nullNodeCredentialIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialIds = null;
             if (parseNode.GetChildNode("expectedPreviewRevision") is null) { _explicitNullValueExpectedPreviewRevision = default!; _explicitNullProperties?.Remove("expectedPreviewRevision"); }
             else if (parseNode.GetChildNode("expectedPreviewRevision") is { } nullNodeExpectedPreviewRevision && nullNodeExpectedPreviewRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedPreviewRevision = null;
             if (parseNode.GetChildNode("expectedSource") is null) { _explicitNullValueExpectedSource = default!; _explicitNullProperties?.Remove("expectedSource"); }
@@ -32,6 +36,19 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>Also applies destructive data table changes, which a `destructive-change` conflict reports: removed or retyped columns. The values in those columns are removed. Rows and other columns are kept. On a full apply, also deletes the team projects that a `project-deletion` conflict reports, with everything in them. Without `expectedPreviewRevision`, the confirmation covers every such change and deletion when Continue runs, including those that are not in the reviewed result.</summary>
         public bool? ConfirmDestructiveChanges { get => _explicitNullValueConfirmDestructiveChanges; set { _explicitNullValueConfirmDestructiveChanges = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confirmDestructiveChanges"); else _explicitNullProperties?.Remove("confirmDestructiveChanges"); } }
         private bool? _explicitNullValueConfirmDestructiveChanges = default!;
+        /// <summary>Continues without the entries of `check.missingDependencies` that have `blocking: false`. Without it, such an entry returns status `blocked`. Without `expectedPreviewRevision`, it covers every such entry when Continue runs, including those that are not in the reviewed result.</summary>
+        public bool? ConfirmMissingDependencies { get => _explicitNullValueConfirmMissingDependencies; set { _explicitNullValueConfirmMissingDependencies = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confirmMissingDependencies"); else _explicitNullProperties?.Remove("confirmMissingDependencies"); } }
+        private bool? _explicitNullValueConfirmMissingDependencies = default!;
+        /// <summary>Credentials of the project on the branch. Apply updates only the name, description and expressions of a selected credential, so its secrets stay. A credential that does not exist in the project blocks Apply.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? CredentialIds { get => _explicitNullValueCredentialIds; set { _explicitNullValueCredentialIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credentialIds"); else _explicitNullProperties?.Remove("credentialIds"); } }
+        private List<string>? _explicitNullValueCredentialIds = default!;
+#nullable restore
+#else
+        public List<string> CredentialIds { get => _explicitNullValueCredentialIds; set { _explicitNullValueCredentialIds = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credentialIds"); else _explicitNullProperties?.Remove("credentialIds"); } }
+        private List<string> _explicitNullValueCredentialIds = default!;
+#endif
         /// <summary>The `revision` of the reviewed preview. The operation builds the preview again. When it differs, the operation returns status `preview-changed` and changes nothing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,9 +105,11 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "confirmDestructiveChanges", n => { ConfirmDestructiveChanges = n.GetBoolValue(); } },
+                { "confirmMissingDependencies", n => { ConfirmMissingDependencies = n.GetBoolValue(); } },
+                { "credentialIds", n => { CredentialIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "expectedPreviewRevision", n => { ExpectedPreviewRevision = n.GetStringValue(); } },
                 { "expectedSource", n => { ExpectedSource = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ContinueApplyProjectSelectionRequestExpectedSource>(global::Soenneker.N8n.OpenApiClient.Models.ContinueApplyProjectSelectionRequestExpectedSource.CreateFromDiscriminatorValue); } },
                 { "folderIds", n => { FolderIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -105,6 +124,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("confirmDestructiveChanges", ConfirmDestructiveChanges);
+            writer.WriteBoolValue("confirmMissingDependencies", ConfirmMissingDependencies);
+            writer.WriteCollectionOfPrimitiveValues<string>("credentialIds", CredentialIds);
             writer.WriteStringValue("expectedPreviewRevision", ExpectedPreviewRevision);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ContinueApplyProjectSelectionRequestExpectedSource>("expectedSource", ExpectedSource);
             writer.WriteCollectionOfPrimitiveValues<string>("folderIds", FolderIds);

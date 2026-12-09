@@ -86,12 +86,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>The warnings property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedWarningsItem>? Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
-        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedWarningsItem>? _explicitNullValueWarnings = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyWarningGenerated>? Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyWarningGenerated>? _explicitNullValueWarnings = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedWarningsItem> Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
-        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedWarningsItem> _explicitNullValueWarnings = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyWarningGenerated> Warnings { get => _explicitNullValueWarnings; set { _explicitNullValueWarnings = value; AdditionalData?.Remove("warnings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("warnings"); else _explicitNullProperties?.Remove("warnings"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyWarningGenerated> _explicitNullValueWarnings = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGenerated"/> and sets the default values.
@@ -123,7 +123,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "missingBindings", n => { MissingBindings = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "missingDependencies", n => { MissingDependencies = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>(global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "missingProjects", n => { MissingProjects = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingProjectsItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingProjectsItem.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "warnings", n => { Warnings = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedWarningsItem>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedWarningsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "warnings", n => { Warnings = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyWarningGenerated>(global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyWarningGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -138,7 +138,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem>("missingBindings", MissingBindings);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionMissingDependencyGenerated>("missingDependencies", MissingDependencies);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingProjectsItem>("missingProjects", MissingProjects);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedWarningsItem>("warnings", Warnings);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyWarningGenerated>("warnings", Warnings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

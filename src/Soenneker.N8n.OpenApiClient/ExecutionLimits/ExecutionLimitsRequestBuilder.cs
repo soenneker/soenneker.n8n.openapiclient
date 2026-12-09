@@ -3,6 +3,8 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance;
+using Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies;
+using Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,6 +21,16 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits
         public global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance.InstanceRequestBuilder Instance
         {
             get => new global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Instance.InstanceRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The policies property</summary>
+        public global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.PoliciesRequestBuilder Policies
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.PoliciesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The projects property</summary>
+        public global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.ProjectsRequestBuilder Projects
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.ProjectsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.ExecutionLimits.ExecutionLimitsRequestBuilder"/> and sets the default values.

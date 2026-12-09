@@ -19,6 +19,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("commitMessage") is null) { _explicitNullValueCommitMessage = default!; _explicitNullProperties?.Remove("commitMessage"); }
             else if (parseNode.GetChildNode("commitMessage") is { } nullNodeCommitMessage && nullNodeCommitMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CommitMessage = null;
+            if (parseNode.GetChildNode("confirmMissingDependencies") is null) { _explicitNullValueConfirmMissingDependencies = default!; _explicitNullProperties?.Remove("confirmMissingDependencies"); }
+            else if (parseNode.GetChildNode("confirmMissingDependencies") is { } nullNodeConfirmMissingDependencies && nullNodeConfirmMissingDependencies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConfirmMissingDependencies = null;
             if (parseNode.GetChildNode("credentialIds") is null) { _explicitNullValueCredentialIds = default!; _explicitNullProperties?.Remove("credentialIds"); }
             else if (parseNode.GetChildNode("credentialIds") is { } nullNodeCredentialIds && nullNodeCredentialIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialIds = null;
             if (parseNode.GetChildNode("expectedPreviewRevision") is null) { _explicitNullValueExpectedPreviewRevision = default!; _explicitNullProperties?.Remove("expectedPreviewRevision"); }
@@ -39,6 +41,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string CommitMessage { get => _explicitNullValueCommitMessage; set { _explicitNullValueCommitMessage = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("commitMessage"); else _explicitNullProperties?.Remove("commitMessage"); } }
         private string _explicitNullValueCommitMessage = default!;
 #endif
+        /// <summary>Promotes without the dependencies in `missingDependencies`. Without it, a Promote that has missing dependencies returns status `missing-dependencies` and pushes nothing. Without `expectedPreviewRevision`, it covers every missing dependency when the Promote runs, including those that are not in the reviewed result.</summary>
+        public bool? ConfirmMissingDependencies { get => _explicitNullValueConfirmMissingDependencies; set { _explicitNullValueConfirmMissingDependencies = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("confirmMissingDependencies"); else _explicitNullProperties?.Remove("confirmMissingDependencies"); } }
+        private bool? _explicitNullValueConfirmMissingDependencies = default!;
         /// <summary>Credentials that the project owns, to promote without a selected workflow that uses them. Promote writes a credential under the folder of its owner project. It never writes secret values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -95,9 +100,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "commitMessage", n => { CommitMessage = n.GetStringValue(); } },
+                { "confirmMissingDependencies", n => { ConfirmMissingDependencies = n.GetBoolValue(); } },
                 { "credentialIds", n => { CredentialIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "expectedPreviewRevision", n => { ExpectedPreviewRevision = n.GetStringValue(); } },
                 { "folderIds", n => { FolderIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -112,6 +118,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("commitMessage", CommitMessage);
+            writer.WriteBoolValue("confirmMissingDependencies", ConfirmMissingDependencies);
             writer.WriteCollectionOfPrimitiveValues<string>("credentialIds", CredentialIds);
             writer.WriteStringValue("expectedPreviewRevision", ExpectedPreviewRevision);
             writer.WriteCollectionOfPrimitiveValues<string>("folderIds", FolderIds);

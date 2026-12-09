@@ -22,6 +22,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("code") is { } nullNodeCode && nullNodeCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Code = null;
             if (parseNode.GetChildNode("reviewId") is null) { _explicitNullValueReviewId = default!; _explicitNullProperties?.Remove("reviewId"); }
             else if (parseNode.GetChildNode("reviewId") is { } nullNodeReviewId && nullNodeReviewId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReviewId = null;
+            if (parseNode.GetChildNode("viewerCanRead") is null) { _explicitNullValueViewerCanRead = default!; _explicitNullProperties?.Remove("viewerCanRead"); }
+            else if (parseNode.GetChildNode("viewerCanRead") is { } nullNodeViewerCanRead && nullNodeViewerCanRead.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ViewerCanRead = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -39,6 +41,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string ReviewId { get => _explicitNullValueReviewId; set { _explicitNullValueReviewId = value; AdditionalData?.Remove("reviewId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reviewId"); else _explicitNullProperties?.Remove("reviewId"); } }
         private string _explicitNullValueReviewId = default!;
 #endif
+        /// <summary>Whether the user, or the owner of the API key, can read the open review in the Inbox. Reading it through the API also needs the `promotions:readReviews` key scope. A review of a whole-instance promotion can block a project, and only instance owners and admins can read it.</summary>
+        public bool? ViewerCanRead { get => _explicitNullValueViewerCanRead; set { _explicitNullValueViewerCanRead = value; AdditionalData?.Remove("viewerCanRead"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("viewerCanRead"); else _explicitNullProperties?.Remove("viewerCanRead"); } }
+        private bool? _explicitNullValueViewerCanRead = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.GetPromotionChanges200ResponseBlocker"/> and sets the default values.
         /// </summary>
@@ -66,6 +71,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             {
                 { "code", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ReviewOpenCode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCode = default; _explicitNullProperties?.Remove("code"); AdditionalData["code"] = unknown; } else { Code = parsed; AdditionalData.Remove("code"); } } },
                 { "reviewId", n => { ReviewId = n.GetStringValue(); } },
+                { "viewerCanRead", n => { ViewerCanRead = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -77,6 +83,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ReviewOpenCode>("code", Code);
             writer.WriteStringValue("reviewId", ReviewId);
+            writer.WriteBoolValue("viewerCanRead", ViewerCanRead);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
