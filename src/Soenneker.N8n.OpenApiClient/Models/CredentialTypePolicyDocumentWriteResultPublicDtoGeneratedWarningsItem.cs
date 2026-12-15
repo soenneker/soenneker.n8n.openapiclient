@@ -7,39 +7,41 @@ using System.IO;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
+    /// <summary>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleBlockedByInstanceWarningGenerated"/>, <see cref="global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleNotLoadedWarningGenerated"/>, <see cref="global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleShadowedWarningGenerated"/>
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
-    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
-        // Track explicitly assigned nulls separately from absent properties.
-        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
+    public partial class CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem : IComposedTypeWrapper, IParsable
+    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
+        // Preserve ambiguous union payloads without inventing a discriminator.
+        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
+        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
-        {
-            if (parseNode.GetChildNode("kind") is null) { _explicitNullValueKind = default!; _explicitNullProperties?.Remove("kind"); }
-            else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
-        }
-
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The kind property</summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleBlockedByInstanceWarningGenerated"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
-        private string? _explicitNullValueKind = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleBlockedByInstanceWarningGenerated? PolicyRuleBlockedByInstanceWarningGenerated { get; set; }
 #nullable restore
 #else
-        public string Kind { get => _explicitNullValueKind; set { _explicitNullValueKind = value; AdditionalData?.Remove("kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("kind"); else _explicitNullProperties?.Remove("kind"); } }
-        private string _explicitNullValueKind = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleBlockedByInstanceWarningGenerated PolicyRuleBlockedByInstanceWarningGenerated { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem"/> and sets the default values.
-        /// </summary>
-        public CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleNotLoadedWarningGenerated"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleNotLoadedWarningGenerated? PolicyRuleNotLoadedWarningGenerated { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleNotLoadedWarningGenerated PolicyRuleNotLoadedWarningGenerated { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleShadowedWarningGenerated"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleShadowedWarningGenerated? PolicyRuleShadowedWarningGenerated { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleShadowedWarningGenerated PolicyRuleShadowedWarningGenerated { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -49,13 +51,35 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("kind")?.GetStringValue();
-            return mappingValue switch
+            var result = new global::Soenneker.N8n.OpenApiClient.Models.CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem();
+            if("blockedByInstance".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
-                "blockedByInstance" => new global::Soenneker.N8n.OpenApiClient.Models.CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf3Variant(),
-                "notLoaded" => new global::Soenneker.N8n.OpenApiClient.Models.CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf2Variant(),
-                "shadowed" => new global::Soenneker.N8n.OpenApiClient.Models.CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItemOneOf1Variant(),
-                _ => new global::Soenneker.N8n.OpenApiClient.Models.CredentialTypePolicyDocumentWriteResultPublicDtoGeneratedWarningsItem(),
-            };
+                
+            }
+            else if("notLoaded".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("shadowed".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            
+            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6303(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6299(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema6295(unionPayload) } : null;
+            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
+            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
+            int matchingUnionBranches = 0;
+            if (matchesUnionBranch0 != false) matchingUnionBranches++;
+            if (matchesUnionBranch1 != false) matchingUnionBranches++;
+            if (matchesUnionBranch2 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.PolicyRuleBlockedByInstanceWarningGenerated == null && result.PolicyRuleNotLoadedWarningGenerated == null && result.PolicyRuleShadowedWarningGenerated == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.PolicyRuleShadowedWarningGenerated = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleShadowedWarningGenerated(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.PolicyRuleNotLoadedWarningGenerated = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleNotLoadedWarningGenerated(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.PolicyRuleBlockedByInstanceWarningGenerated = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleBlockedByInstanceWarningGenerated(), parseNode);
+            if (result.PolicyRuleBlockedByInstanceWarningGenerated == null && result.PolicyRuleNotLoadedWarningGenerated == null && result.PolicyRuleShadowedWarningGenerated == null) result.UnrecognizedValue = unionPayload;
+return result;
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -63,10 +87,21 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
+
+            if(PolicyRuleBlockedByInstanceWarningGenerated != null)
             {
-                { "kind", n => { Kind = n.GetStringValue(); } },
-            };
+                return PolicyRuleBlockedByInstanceWarningGenerated.GetFieldDeserializers();
+            }
+            else if(PolicyRuleNotLoadedWarningGenerated != null)
+            {
+                return PolicyRuleNotLoadedWarningGenerated.GetFieldDeserializers();
+            }
+            else if(PolicyRuleShadowedWarningGenerated != null)
+            {
+                return PolicyRuleShadowedWarningGenerated.GetFieldDeserializers();
+            }
+            return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
         /// Serializes information the current object
@@ -74,10 +109,32 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (PolicyRuleBlockedByInstanceWarningGenerated == null && PolicyRuleNotLoadedWarningGenerated == null && PolicyRuleShadowedWarningGenerated == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            int selectedUnionBranches = 0;
+            if (PolicyRuleBlockedByInstanceWarningGenerated != null) selectedUnionBranches++;
+            if (PolicyRuleNotLoadedWarningGenerated != null) selectedUnionBranches++;
+            if (PolicyRuleShadowedWarningGenerated != null) selectedUnionBranches++;
+            if (PolicyRuleBlockedByInstanceWarningGenerated != null && selectedUnionBranches == 1) { if (PolicyRuleBlockedByInstanceWarningGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, PolicyRuleBlockedByInstanceWarningGenerated); return; }
+            if (PolicyRuleNotLoadedWarningGenerated != null && selectedUnionBranches == 1) { if (PolicyRuleNotLoadedWarningGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, PolicyRuleNotLoadedWarningGenerated); return; }
+            if (PolicyRuleShadowedWarningGenerated != null && selectedUnionBranches == 1) { if (PolicyRuleShadowedWarningGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, PolicyRuleShadowedWarningGenerated); return; }
+
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("kind", Kind);
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            if(PolicyRuleBlockedByInstanceWarningGenerated != null)
+            {
+                if (PolicyRuleBlockedByInstanceWarningGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleBlockedByInstanceWarningGenerated>(null, PolicyRuleBlockedByInstanceWarningGenerated);
+            }
+            else if(PolicyRuleNotLoadedWarningGenerated != null)
+            {
+                if (PolicyRuleNotLoadedWarningGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleNotLoadedWarningGenerated>(null, PolicyRuleNotLoadedWarningGenerated);
+            }
+            else if(PolicyRuleShadowedWarningGenerated != null)
+            {
+                if (PolicyRuleShadowedWarningGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PolicyRuleShadowedWarningGenerated>(null, PolicyRuleShadowedWarningGenerated);
+            }
         }
     }
 }

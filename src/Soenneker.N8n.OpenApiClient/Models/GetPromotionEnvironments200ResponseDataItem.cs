@@ -51,8 +51,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("direction")?.GetStringValue();
             return mappingValue switch
             {
-                "apply" => new global::Soenneker.N8n.OpenApiClient.Models.GetPromotionEnvironments200ResponseDataItemOneOf1Variant(),
-                "promote" => new global::Soenneker.N8n.OpenApiClient.Models.GetPromotionEnvironments200ResponseDataItemOneOf2Variant(),
+                "apply" => new global::Soenneker.N8n.OpenApiClient.Models.GetPromotionEnvironments200ResponseDataItemPromotionApplyEnvironmentSummaryGenerated(),
+                "promote" => new global::Soenneker.N8n.OpenApiClient.Models.GetPromotionEnvironments200ResponseDataItemPromotionPromoteEnvironmentSummaryGenerated(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.GetPromotionEnvironments200ResponseDataItem(),
             };
         }

@@ -19,7 +19,7 @@ namespace Soenneker.N8n.OpenApiClient.Users
     public partial class UsersRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.users.item collection</summary>
-        /// <param name="position">The ID or email of the user.</param>
+        /// <param name="position">The ID or email of the user</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Users.Item.WithUserItemRequestBuilder"/></returns>
         public global::Soenneker.N8n.OpenApiClient.Users.Item.WithUserItemRequestBuilder this[string position]
         {

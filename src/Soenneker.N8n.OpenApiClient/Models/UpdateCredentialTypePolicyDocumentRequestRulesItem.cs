@@ -43,12 +43,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>The selector property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemSelector? Selector { get => _explicitNullValueSelector; set { _explicitNullValueSelector = value; AdditionalData?.Remove("selector"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selector"); else _explicitNullProperties?.Remove("selector"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemSelector? _explicitNullValueSelector = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.CreateCredentialTypePolicyDocumentRequestRulesItemSelector? Selector { get => _explicitNullValueSelector; set { _explicitNullValueSelector = value; AdditionalData?.Remove("selector"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selector"); else _explicitNullProperties?.Remove("selector"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.CreateCredentialTypePolicyDocumentRequestRulesItemSelector? _explicitNullValueSelector = default!;
 #nullable restore
 #else
-        public global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemSelector Selector { get => _explicitNullValueSelector; set { _explicitNullValueSelector = value; AdditionalData?.Remove("selector"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selector"); else _explicitNullProperties?.Remove("selector"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemSelector _explicitNullValueSelector = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.CreateCredentialTypePolicyDocumentRequestRulesItemSelector Selector { get => _explicitNullValueSelector; set { _explicitNullValueSelector = value; AdditionalData?.Remove("selector"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("selector"); else _explicitNullProperties?.Remove("selector"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.CreateCredentialTypePolicyDocumentRequestRulesItemSelector _explicitNullValueSelector = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItem"/> and sets the default values.
@@ -77,7 +77,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             {
                 { "action", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemAction>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAction = default; _explicitNullProperties?.Remove("action"); AdditionalData["action"] = unknown; } else { Action = parsed; AdditionalData.Remove("action"); } } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "selector", n => { Selector = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemSelector>(global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemSelector.CreateFromDiscriminatorValue); } },
+                { "selector", n => { Selector = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.CreateCredentialTypePolicyDocumentRequestRulesItemSelector>(global::Soenneker.N8n.OpenApiClient.Models.CreateCredentialTypePolicyDocumentRequestRulesItemSelector.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -89,7 +89,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemAction>("action", Action);
             writer.WriteStringValue("id", Id);
-            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.UpdateCredentialTypePolicyDocumentRequestRulesItemSelector>("selector", Selector);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.CreateCredentialTypePolicyDocumentRequestRulesItemSelector>("selector", Selector);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

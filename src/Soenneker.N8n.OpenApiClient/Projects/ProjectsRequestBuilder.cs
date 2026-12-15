@@ -19,7 +19,7 @@ namespace Soenneker.N8n.OpenApiClient.Projects
     public partial class ProjectsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.projects.item collection</summary>
-        /// <param name="position">The ID of the project.</param>
+        /// <param name="position">The ID of the project</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Projects.Item.WithProjectItemRequestBuilder"/></returns>
         public global::Soenneker.N8n.OpenApiClient.Projects.Item.WithProjectItemRequestBuilder this[string position]
         {

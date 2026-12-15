@@ -51,8 +51,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("kind")?.GetStringValue();
             return mappingValue switch
             {
-                "credential" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItemOneOf1Variant(),
-                "variable" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItemOneOf2Variant(),
+                "credential" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItemPromotionMissingCredentialBindingGenerated(),
+                "variable" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItemPromotionMissingVariableBindingGenerated(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.PromotionApplyCheckGeneratedMissingBindingsItem(),
             };
         }

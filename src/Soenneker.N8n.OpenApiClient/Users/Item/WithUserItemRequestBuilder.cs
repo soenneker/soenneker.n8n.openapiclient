@@ -141,18 +141,15 @@ namespace Soenneker.N8n.OpenApiClient.Users.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithUserItemRequestBuilderDeleteQueryParameters 
         {
+            /// <summary>ID of the project to transfer the deleted user&apos;s workflows and credentials to. Omit to delete those resources instead of transferring them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("transferId")]
             public string? TransferId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("transferId")]
             public string TransferId { get; set; }
-            #pragma warning restore CS1591
 #endif
         }
         /// <summary>

@@ -67,12 +67,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>The preferences property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponsePreferencesItem>? Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
-        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponsePreferencesItem>? _explicitNullValuePreferences = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem>? Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem>? _explicitNullValuePreferences = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponsePreferencesItem> Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
-        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponsePreferencesItem> _explicitNullValuePreferences = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem> Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem> _explicitNullValuePreferences = default!;
 #endif
         /// <summary>The skills property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -112,7 +112,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "counts", n => { Counts = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponseCounts>(global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponseCounts.CreateFromDiscriminatorValue); } },
                 { "issues", n => { Issues = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGenerated>(global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "message", n => { MessageEscaped = n.GetStringValue(); } },
-                { "preferences", n => { Preferences = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponsePreferencesItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponsePreferencesItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "preferences", n => { Preferences = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "skills", n => { Skills = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponseSkillsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponseSkillsItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -126,7 +126,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponseCounts>("counts", Counts);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportBlockingIssueGenerated>("issues", Issues);
             writer.WriteStringValue("message", MessageEscaped);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponsePreferencesItem>("preferences", Preferences);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem>("preferences", Preferences);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportPackageSelection409ResponseSkillsItem>("skills", Skills);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

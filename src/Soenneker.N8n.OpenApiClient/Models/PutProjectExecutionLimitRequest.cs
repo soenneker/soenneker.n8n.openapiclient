@@ -51,8 +51,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("source")?.GetStringValue();
             return mappingValue switch
             {
-                "policy" => new global::Soenneker.N8n.OpenApiClient.Models.PutProjectExecutionLimitRequestOneOf2Variant(),
-                "project" => new global::Soenneker.N8n.OpenApiClient.Models.PutProjectExecutionLimitRequestOneOf1Variant(),
+                "policy" => new global::Soenneker.N8n.OpenApiClient.Models.PutProjectExecutionLimitRequestPutProjectExecutionLimitFromPolicyGenerated(),
+                "project" => new global::Soenneker.N8n.OpenApiClient.Models.PutProjectExecutionLimitRequestPutProjectExecutionLimitFromProjectGenerated(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.PutProjectExecutionLimitRequest(),
             };
         }

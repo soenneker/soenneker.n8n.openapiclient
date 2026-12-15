@@ -35,7 +35,7 @@ namespace Soenneker.N8n.OpenApiClient.Workflows
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WorkflowsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/workflows{?active*,cursor*,excludePinnedData*,includeParentFolder*,isArchived*,limit*,name*,offset*,projectId*,tags*}", pathParameters)
+        public WorkflowsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/workflows{?active*,cursor*,excludePinnedData*,includeParentFolder*,isArchived*,limit*,name*,offset*,projectId*,sortBy*,sortOrder*,tags*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,7 +43,7 @@ namespace Soenneker.N8n.OpenApiClient.Workflows
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public WorkflowsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/workflows{?active*,cursor*,excludePinnedData*,includeParentFolder*,isArchived*,limit*,name*,offset*,projectId*,tags*}", rawUrl)
+        public WorkflowsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/workflows{?active*,cursor*,excludePinnedData*,includeParentFolder*,isArchived*,limit*,name*,offset*,projectId*,sortBy*,sortOrder*,tags*}", rawUrl)
         {
         }
         /// <summary>
@@ -172,14 +172,12 @@ namespace Soenneker.N8n.OpenApiClient.Workflows
             [QueryParameter("excludePinnedData")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetWorkflowsExcludePinnedDataParameter? ExcludePinnedData { get; set; }
             #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Whether to add `parentFolder` to each workflow. `parentFolder` holds the ID of the folder that contains the workflow, or is `null` at the project root.</summary>
             [QueryParameter("includeParentFolder")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetWorkflowsIncludeParentFolderParameter? IncludeParentFolder { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Whether the workflows are archived. Leave this parameter unset to return archived and non-archived workflows.</summary>
             [QueryParameter("isArchived")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetWorkflowsIsArchivedParameter? IsArchived { get; set; }
-            #pragma warning restore CS1591
             /// <summary>The maximum number of items to return.</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }
@@ -212,6 +210,12 @@ namespace Soenneker.N8n.OpenApiClient.Workflows
             public string ProjectId { get; set; }
             #pragma warning restore CS1591
 #endif
+            /// <summary>Workflow field to sort by. The default is the workflow ID. Sorting by `name` ignores letter case.</summary>
+            [QueryParameter("sortBy")]
+            public global::Soenneker.N8n.OpenApiClient.Models.GetWorkflowsSortByParameter? SortBy { get; set; }
+            /// <summary>`asc` sorts ascending and `desc` sorts descending. The default is `asc`.</summary>
+            [QueryParameter("sortOrder")]
+            public global::Soenneker.N8n.OpenApiClient.Models.GetWorkflowsSortOrderParameter? SortOrder { get; set; }
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             #pragma warning disable CS1591

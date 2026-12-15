@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Item;
+using Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Usage;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -15,8 +16,13 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ProjectsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The usage property</summary>
+        public global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Usage.UsageRequestBuilder Usage
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Usage.UsageRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.executionLimits.projects.item collection</summary>
-        /// <param name="position">The ID of the project.</param>
+        /// <param name="position">The ID of the project</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Item.WithProjectItemRequestBuilder"/></returns>
         public global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Item.WithProjectItemRequestBuilder this[string position]
         {

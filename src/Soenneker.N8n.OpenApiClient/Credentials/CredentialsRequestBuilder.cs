@@ -25,7 +25,7 @@ namespace Soenneker.N8n.OpenApiClient.Credentials
             get => new global::Soenneker.N8n.OpenApiClient.Credentials.Schema.SchemaRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.credentials.item collection</summary>
-        /// <param name="position">The ID of the credential.</param>
+        /// <param name="position">The ID of the credential</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Credentials.Item.WithCredentialItemRequestBuilder"/></returns>
         public global::Soenneker.N8n.OpenApiClient.Credentials.Item.WithCredentialItemRequestBuilder this[string position]
         {

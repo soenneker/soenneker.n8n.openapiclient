@@ -58,7 +58,7 @@ namespace Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Projects.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Beta** — breaking changes may still occur without major version bump.Links a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment.Requires the `promotions:manageEnvironments` API key scope.
+        /// **Beta** — breaking changes may still occur without major version bump.Links a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment. A link to a Promote environment first removes the project from the repository of the instance Promote environment, when that repository holds the project. n8n commits the removal to the base branch and pushes it. This commit does not use a promotion branch (`createBranchOnPromotion`) and does not wait for an approval. Another operation on the instance Promote environment returns 423. The provider credentials need push access to the base branch of the instance Promote environment. When the Git host rejects the push, for example on a protected branch, the link fails with 400 and nothing is saved. Other Git errors are those of a Promote (400 or 503).Requires the `promotions:manageEnvironments` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.AddProjectToPromotionEnvironment200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -102,7 +102,7 @@ namespace Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Projects.Item
             return requestInfo;
         }
         /// <summary>
-        /// **Beta** — breaking changes may still occur without major version bump.Links a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment.Requires the `promotions:manageEnvironments` API key scope.
+        /// **Beta** — breaking changes may still occur without major version bump.Links a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment. A link to a Promote environment first removes the project from the repository of the instance Promote environment, when that repository holds the project. n8n commits the removal to the base branch and pushes it. This commit does not use a promotion branch (`createBranchOnPromotion`) and does not wait for an approval. Another operation on the instance Promote environment returns 423. The provider credentials need push access to the base branch of the instance Promote environment. When the Git host rejects the push, for example on a protected branch, the link fails with 400 and nothing is saved. Other Git errors are those of a Promote (400 or 503).Requires the `promotions:manageEnvironments` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

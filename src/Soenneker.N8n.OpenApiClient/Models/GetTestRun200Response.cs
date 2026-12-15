@@ -70,8 +70,15 @@ namespace Soenneker.N8n.OpenApiClient.Models
         private global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseErrorDetails _explicitNullValueErrorDetails = default!;
 #endif
         /// <summary>Overall result of the run, derived from its test cases once completed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult? FinalResult { get => _explicitNullValueFinalResult; set { _explicitNullValueFinalResult = value; AdditionalData?.Remove("finalResult"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("finalResult"); else _explicitNullProperties?.Remove("finalResult"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult? _explicitNullValueFinalResult = default!;
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult FinalResult { get => _explicitNullValueFinalResult; set { _explicitNullValueFinalResult = value; AdditionalData?.Remove("finalResult"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("finalResult"); else _explicitNullProperties?.Remove("finalResult"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult _explicitNullValueFinalResult = default!;
+#endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -133,7 +140,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "createdAt", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
                 { "errorCode", n => { ErrorCode = n.GetStringValue(); } },
                 { "errorDetails", n => { ErrorDetails = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseErrorDetails>(global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseErrorDetails.CreateFromDiscriminatorValue); } },
-                { "finalResult", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFinalResult = default; _explicitNullProperties?.Remove("finalResult"); AdditionalData["finalResult"] = unknown; } else { FinalResult = parsed; AdditionalData.Remove("finalResult"); } } },
+                { "finalResult", n => { FinalResult = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult>(global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "metrics", n => { Metrics = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseMetrics>(global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseMetrics.CreateFromDiscriminatorValue); } },
                 { "runAt", n => { RunAt = n.GetDateTimeOffsetValue(); } },
@@ -153,7 +160,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("createdAt", CreatedAt);
             writer.WriteStringValue("errorCode", ErrorCode);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseErrorDetails>("errorDetails", ErrorDetails);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult>("finalResult", FinalResult);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseFinalResult>("finalResult", FinalResult);
             writer.WriteStringValue("id", Id);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetTestRun200ResponseMetrics>("metrics", Metrics);
             writer.WriteDateTimeOffsetValue("runAt", RunAt);

@@ -51,8 +51,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("authType")?.GetStringValue();
             return mappingValue switch
             {
-                "ssh-key" => new global::Soenneker.N8n.OpenApiClient.Models.CreatePromotionProviderRequestAuthOneOf1Variant(),
-                "token" => new global::Soenneker.N8n.OpenApiClient.Models.CreatePromotionProviderRequestAuthOneOf2Variant(),
+                "ssh-key" => new global::Soenneker.N8n.OpenApiClient.Models.CreatePromotionProviderRequestAuthPromotionGitSshKeyAuthGenerated(),
+                "token" => new global::Soenneker.N8n.OpenApiClient.Models.CreatePromotionProviderRequestAuthPromotionGitTokenAuthGenerated(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.CreatePromotionProviderRequestAuth(),
             };
         }

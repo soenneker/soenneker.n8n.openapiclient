@@ -124,12 +124,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>The preferences property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPreferencesItem>? Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
-        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPreferencesItem>? _explicitNullValuePreferences = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem>? Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem>? _explicitNullValuePreferences = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPreferencesItem> Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
-        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPreferencesItem> _explicitNullValuePreferences = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem> Preferences { get => _explicitNullValuePreferences; set { _explicitNullValuePreferences = value; AdditionalData?.Remove("preferences"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferences"); else _explicitNullProperties?.Remove("preferences"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem> _explicitNullValuePreferences = default!;
 #endif
         /// <summary>Project shells created, or matched and then updated or left as-is (see `projectConflictPolicy`). Present for project packages; empty when importing loose workflows/folders.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -233,7 +233,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "dataTables", n => { DataTables = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedDataTables>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedDataTables.CreateFromDiscriminatorValue); } },
                 { "folders", n => { Folders = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedFoldersItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedFoldersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "package", n => { Package = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPackage>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPackage.CreateFromDiscriminatorValue); } },
-                { "preferences", n => { Preferences = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPreferencesItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPreferencesItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "preferences", n => { Preferences = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "projects", n => { Projects = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedProjectsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedProjectsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "removedFolders", n => { RemovedFolders = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedFoldersItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedFoldersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "removedWorkflows", n => { RemovedWorkflows = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedWorkflowsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedWorkflowsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -257,7 +257,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedDataTables>("dataTables", DataTables);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedFoldersItem>("folders", Folders);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPackage>("package", Package);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedPreferencesItem>("preferences", Preferences);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage409ResponsePreferencesItem>("preferences", Preferences);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedProjectsItem>("projects", Projects);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedFoldersItem>("removedFolders", RemovedFolders);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedRemovedWorkflowsItem>("removedWorkflows", RemovedWorkflows);

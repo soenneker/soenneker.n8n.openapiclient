@@ -162,10 +162,9 @@ namespace Soenneker.N8n.OpenApiClient.Workflows.Item.TestRuns
             /// <summary>The maximum number of items to return.</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }
-            #pragma warning disable CS1591
+            /// <summary>Status to filter the test runs by.</summary>
             [QueryParameter("status")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetTestRunsStatusParameter? Status { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }

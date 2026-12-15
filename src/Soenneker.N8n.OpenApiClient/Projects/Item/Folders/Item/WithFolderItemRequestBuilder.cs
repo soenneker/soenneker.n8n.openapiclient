@@ -184,18 +184,15 @@ namespace Soenneker.N8n.OpenApiClient.Projects.Item.Folders.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithFolderItemRequestBuilderDeleteQueryParameters 
         {
+            /// <summary>Optional target folder ID to move workflows and sub-folders into before deleting.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("transferToFolderId")]
             public string? TransferToFolderId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("transferToFolderId")]
             public string TransferToFolderId { get; set; }
-            #pragma warning restore CS1591
 #endif
         }
     }

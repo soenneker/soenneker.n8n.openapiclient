@@ -121,14 +121,12 @@ namespace Soenneker.N8n.OpenApiClient.Executions
             [QueryParameter("cursor")]
             public string Cursor { get; set; }
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Whether to return the full execution data even if it exceeds the configured size limit (EXECUTIONS_DATA_MAX_DISPLAY_SIZE). Oversized executions are otherwise returned without their data.</summary>
             [QueryParameter("ignoreDataSizeLimit")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetExecutionsIgnoreDataSizeLimitParameter? IgnoreDataSizeLimit { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Whether or not to include the execution&apos;s detailed data</summary>
             [QueryParameter("includeData")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetExecutionsIncludeDataParameter? IncludeData { get; set; }
-            #pragma warning restore CS1591
             /// <summary>The maximum number of items to return.</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }
@@ -145,34 +143,27 @@ namespace Soenneker.N8n.OpenApiClient.Executions
             public string ProjectId { get; set; }
             #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Whether to redact execution data. When `true`, execution output data is always redacted. When `false`, requests unredacted (revealed) data — requires the `execution:reveal` scope. When omitted, follows the workflow redaction policy.</summary>
             [QueryParameter("redactExecutionData")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetExecutionsRedactExecutionDataParameter? RedactExecutionData { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Only return executions that started after this time</summary>
             [QueryParameter("startedAfter")]
             public DateTimeOffset? StartedAfter { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Only return executions that started before this time</summary>
             [QueryParameter("startedBefore")]
             public DateTimeOffset? StartedBefore { get; set; }
-            #pragma warning restore CS1591
-            #pragma warning disable CS1591
+            /// <summary>Status to filter the executions by</summary>
             [QueryParameter("status")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetExecutionsStatusParameter? Status { get; set; }
-            #pragma warning restore CS1591
+            /// <summary>Workflow to filter the executions by</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("workflowId")]
             public string? WorkflowId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("workflowId")]
             public string WorkflowId { get; set; }
-            #pragma warning restore CS1591
 #endif
         }
     }

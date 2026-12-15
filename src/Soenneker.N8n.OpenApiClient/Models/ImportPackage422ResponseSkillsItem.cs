@@ -25,6 +25,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("projectId") is null) { _explicitNullValueProjectId = default!; _explicitNullProperties?.Remove("projectId"); }
             else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
+            if (parseNode.GetChildNode("snapshots") is null) { _explicitNullValueSnapshots = default!; _explicitNullProperties?.Remove("snapshots"); }
+            else if (parseNode.GetChildNode("snapshots") is { } nullNodeSnapshots && nullNodeSnapshots.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Snapshots = null;
             if (parseNode.GetChildNode("sourceSkillId") is null) { _explicitNullValueSourceSkillId = default!; _explicitNullProperties?.Remove("sourceSkillId"); }
             else if (parseNode.GetChildNode("sourceSkillId") is { } nullNodeSourceSkillId && nullNodeSourceSkillId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceSkillId = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -66,6 +68,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
         private string _explicitNullValueProjectId = default!;
 #endif
+        /// <summary>The snapshots property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.N8n.OpenApiClient.Models.SkillSnapshotImportSummaryGenerated? Snapshots { get => _explicitNullValueSnapshots; set { _explicitNullValueSnapshots = value; AdditionalData?.Remove("snapshots"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snapshots"); else _explicitNullProperties?.Remove("snapshots"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.SkillSnapshotImportSummaryGenerated? _explicitNullValueSnapshots = default!;
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.SkillSnapshotImportSummaryGenerated Snapshots { get => _explicitNullValueSnapshots; set { _explicitNullValueSnapshots = value; AdditionalData?.Remove("snapshots"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("snapshots"); else _explicitNullProperties?.Remove("snapshots"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.SkillSnapshotImportSummaryGenerated _explicitNullValueSnapshots = default!;
+#endif
         /// <summary>The sourceSkillId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -102,12 +114,13 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "followingAgentCount", n => { FollowingAgentCount = n.GetIntValue(); } },
                 { "localId", n => { LocalId = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
+                { "snapshots", n => { Snapshots = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.SkillSnapshotImportSummaryGenerated>(global::Soenneker.N8n.OpenApiClient.Models.SkillSnapshotImportSummaryGenerated.CreateFromDiscriminatorValue); } },
                 { "sourceSkillId", n => { SourceSkillId = n.GetStringValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage422ResponseSkillsItemStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
@@ -123,6 +136,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteStringValue("localId", LocalId);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("projectId", ProjectId);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.SkillSnapshotImportSummaryGenerated>("snapshots", Snapshots);
             writer.WriteStringValue("sourceSkillId", SourceSkillId);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportPackage422ResponseSkillsItemStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

@@ -117,8 +117,15 @@ namespace Soenneker.N8n.OpenApiClient.Models
         private string _explicitNullValueId = default!;
 #endif
         /// <summary>Why the Git host data is missing. Then `title`, `webUrl` and `headCommitSha` are NULL, and `hasConflicts` is false without a check. NULL when the Git host answered.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError? RemoteError { get => _explicitNullValueRemoteError; set { _explicitNullValueRemoteError = value; AdditionalData?.Remove("remoteError"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remoteError"); else _explicitNullProperties?.Remove("remoteError"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError? _explicitNullValueRemoteError = default!;
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError RemoteError { get => _explicitNullValueRemoteError; set { _explicitNullValueRemoteError = value; AdditionalData?.Remove("remoteError"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("remoteError"); else _explicitNullProperties?.Remove("remoteError"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError _explicitNullValueRemoteError = default!;
+#endif
         /// <summary>The requester property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -210,7 +217,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "hasConflicts", n => { HasConflicts = n.GetBoolValue(); } },
                 { "headCommitSha", n => { HeadCommitSha = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "remoteError", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRemoteError = default; _explicitNullProperties?.Remove("remoteError"); AdditionalData["remoteError"] = unknown; } else { RemoteError = parsed; AdditionalData.Remove("remoteError"); } } },
+                { "remoteError", n => { RemoteError = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError>(global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError.CreateFromDiscriminatorValue); } },
                 { "requester", n => { Requester = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRequester>(global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRequester.CreateFromDiscriminatorValue); } },
                 { "reviewState", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseReviewState>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueReviewState = default; _explicitNullProperties?.Remove("reviewState"); AdditionalData["reviewState"] = unknown; } else { ReviewState = parsed; AdditionalData.Remove("reviewState"); } } },
                 { "reviewType", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GitlabReviewType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueReviewType = default; _explicitNullProperties?.Remove("reviewType"); AdditionalData["reviewType"] = unknown; } else { ReviewType = parsed; AdditionalData.Remove("reviewType"); } } },
@@ -235,7 +242,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteBoolValue("hasConflicts", HasConflicts);
             writer.WriteStringValue("headCommitSha", HeadCommitSha);
             writer.WriteStringValue("id", Id);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError>("remoteError", RemoteError);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRemoteError>("remoteError", RemoteError);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseRequester>("requester", Requester);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetPromotionReview200ResponseReviewState>("reviewState", ReviewState);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GitlabReviewType>("reviewType", ReviewType);

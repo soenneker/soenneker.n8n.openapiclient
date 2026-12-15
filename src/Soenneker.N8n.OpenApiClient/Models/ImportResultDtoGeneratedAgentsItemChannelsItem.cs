@@ -51,8 +51,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("status")?.GetStringValue();
             return mappingValue switch
             {
-                "reused" => new global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemChannelsItemOneOf1Variant(),
-                "setup-required" => new global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemChannelsItemOneOf2Variant(),
+                "reused" => new global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemChannelsItemImportedAgentReusedChannelGenerated(),
+                "setup-required" => new global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemChannelsItemImportedAgentSetupRequiredChannelGenerated(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemChannelsItem(),
             };
         }

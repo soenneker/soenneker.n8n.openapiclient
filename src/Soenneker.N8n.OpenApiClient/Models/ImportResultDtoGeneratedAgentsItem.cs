@@ -29,6 +29,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("projectId") is { } nullNodeProjectId && nullNodeProjectId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProjectId = null;
             if (parseNode.GetChildNode("publishing") is null) { _explicitNullValuePublishing = default!; _explicitNullProperties?.Remove("publishing"); }
             else if (parseNode.GetChildNode("publishing") is { } nullNodePublishing && nullNodePublishing.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Publishing = null;
+            if (parseNode.GetChildNode("skillRefs") is null) { _explicitNullValueSkillRefs = default!; _explicitNullProperties?.Remove("skillRefs"); }
+            else if (parseNode.GetChildNode("skillRefs") is { } nullNodeSkillRefs && nullNodeSkillRefs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkillRefs = null;
             if (parseNode.GetChildNode("sourceAgentId") is null) { _explicitNullValueSourceAgentId = default!; _explicitNullProperties?.Remove("sourceAgentId"); }
             else if (parseNode.GetChildNode("sourceAgentId") is { } nullNodeSourceAgentId && nullNodeSourceAgentId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SourceAgentId = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
@@ -97,6 +99,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemPublishing Publishing { get => _explicitNullValuePublishing; set { _explicitNullValuePublishing = value; AdditionalData?.Remove("publishing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("publishing"); else _explicitNullProperties?.Remove("publishing"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemPublishing _explicitNullValuePublishing = default!;
 #endif
+        /// <summary>The skillRefs property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemSkillRefsItem>? SkillRefs { get => _explicitNullValueSkillRefs; set { _explicitNullValueSkillRefs = value; AdditionalData?.Remove("skillRefs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skillRefs"); else _explicitNullProperties?.Remove("skillRefs"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemSkillRefsItem>? _explicitNullValueSkillRefs = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemSkillRefsItem> SkillRefs { get => _explicitNullValueSkillRefs; set { _explicitNullValueSkillRefs = value; AdditionalData?.Remove("skillRefs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skillRefs"); else _explicitNullProperties?.Remove("skillRefs"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemSkillRefsItem> _explicitNullValueSkillRefs = default!;
+#endif
         /// <summary>Agent ID in the package.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -133,7 +145,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "activeVersionId", n => { ActiveVersionId = n.GetStringValue(); } },
                 { "channels", n => { Channels = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemChannelsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemChannelsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -141,6 +153,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "publishing", n => { Publishing = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemPublishing>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemPublishing.CreateFromDiscriminatorValue); } },
+                { "skillRefs", n => { SkillRefs = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemSkillRefsItem>(global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemSkillRefsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "sourceAgentId", n => { SourceAgentId = n.GetStringValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
             };
@@ -158,6 +171,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemPublishing>("publishing", Publishing);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemSkillRefsItem>("skillRefs", SkillRefs);
             writer.WriteStringValue("sourceAgentId", SourceAgentId);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ImportResultDtoGeneratedAgentsItemStatus>("status", Status);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

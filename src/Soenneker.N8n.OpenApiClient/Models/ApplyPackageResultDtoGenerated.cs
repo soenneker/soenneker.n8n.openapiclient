@@ -51,10 +51,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("status")?.GetStringValue();
             return mappingValue switch
             {
-                "applied" => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGeneratedOneOf1Variant(),
-                "blocked" => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGeneratedOneOf2Variant(),
-                "preview-changed" => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGeneratedOneOf4Variant(),
-                "source-changed" => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGeneratedOneOf3Variant(),
+                "applied" => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGeneratedPromotionAppliedResultGenerated(),
+                "blocked" => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGeneratedPromotionApplyBlockedResultGenerated(),
+                "preview-changed" => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGeneratedPromotionApplyPreviewChangedResultGenerated(),
+                "source-changed" => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGeneratedPromotionApplySourceChangedResultGenerated(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.ApplyPackageResultDtoGenerated(),
             };
         }

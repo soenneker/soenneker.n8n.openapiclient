@@ -70,7 +70,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>Whether this credential has resolvable fields</summary>
         public bool? IsResolvable { get => _explicitNullValueIsResolvable; set { _explicitNullValueIsResolvable = value; AdditionalData?.Remove("isResolvable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isResolvable"); else _explicitNullProperties?.Remove("isResolvable"); } }
         private bool? _explicitNullValueIsResolvable = default!;
-        /// <summary>The name property</summary>
+        /// <summary>The name of the credential</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
@@ -90,7 +90,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
         private string _explicitNullValueProjectId = default!;
 #endif
-        /// <summary>The type property</summary>
+        /// <summary>The credential type</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }

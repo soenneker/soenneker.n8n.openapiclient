@@ -74,18 +74,18 @@ namespace Soenneker.N8n.OpenApiClient.Settings.LogStreaming.Destinations
         /// <summary>
         /// Create a log streaming destination. The destination takes effect exactly as it would from the UI, using the same validation. Requires the Log Streaming feature to be licensed. When destinations are managed via environment variables, the write is rejected with 409 and nothing is created; reads still return the current values.Requires the `eventBusDestination:create` API key scope.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.LogStreamingDestinationPublicDtoGenerated"/></returns>
+        /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.GetLogStreamingDestinations200ResponseDataItem"/></returns>
         /// <param name="body">A log streaming destination. The `type` field selects the variant and its type-specific fields: `webhook`, `syslog`, or `sentry`.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.N8n.OpenApiClient.Models.TooManyRequestsResponse">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.N8n.OpenApiClient.Models.LogStreamingDestinationPublicDtoGenerated?> PostAsync(global::Soenneker.N8n.OpenApiClient.Models.CreateLogStreamingDestinationRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.N8n.OpenApiClient.Models.GetLogStreamingDestinations200ResponseDataItem?> PostAsync(global::Soenneker.N8n.OpenApiClient.Models.CreateLogStreamingDestinationRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.N8n.OpenApiClient.Models.LogStreamingDestinationPublicDtoGenerated> PostAsync(global::Soenneker.N8n.OpenApiClient.Models.CreateLogStreamingDestinationRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.N8n.OpenApiClient.Models.GetLogStreamingDestinations200ResponseDataItem> PostAsync(global::Soenneker.N8n.OpenApiClient.Models.CreateLogStreamingDestinationRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -96,7 +96,7 @@ namespace Soenneker.N8n.OpenApiClient.Settings.LogStreaming.Destinations
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.LogStreamingDestinationPublicDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.LogStreamingDestinationPublicDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.GetLogStreamingDestinations200ResponseDataItem>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.GetLogStreamingDestinations200ResponseDataItem.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// List the configured log streaming destinations. Requires the Log Streaming feature to be licensed.Requires the `eventBusDestination:list` API key scope.

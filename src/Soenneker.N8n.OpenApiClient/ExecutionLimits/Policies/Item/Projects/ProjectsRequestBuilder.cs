@@ -183,18 +183,15 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.Item.Projects
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ProjectsRequestBuilderDeleteQueryParameters 
         {
+            /// <summary>Comma-separated IDs of the team projects. A request accepts at most 100 projects.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("projectIds")]
             public string? ProjectIds { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("projectIds")]
             public string ProjectIds { get; set; }
-            #pragma warning restore CS1591
 #endif
         }
         /// <summary>

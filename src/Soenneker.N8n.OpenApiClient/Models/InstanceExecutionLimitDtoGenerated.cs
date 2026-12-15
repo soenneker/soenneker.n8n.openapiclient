@@ -17,8 +17,6 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("defaultProjectMaxExecutions") is null) { _explicitNullValueDefaultProjectMaxExecutions = default!; _explicitNullProperties?.Remove("defaultProjectMaxExecutions"); }
-            else if (parseNode.GetChildNode("defaultProjectMaxExecutions") is { } nullNodeDefaultProjectMaxExecutions && nullNodeDefaultProjectMaxExecutions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DefaultProjectMaxExecutions = null;
             if (parseNode.GetChildNode("maxExecutions") is null) { _explicitNullValueMaxExecutions = default!; _explicitNullProperties?.Remove("maxExecutions"); }
             else if (parseNode.GetChildNode("maxExecutions") is { } nullNodeMaxExecutions && nullNodeMaxExecutions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxExecutions = null;
             if (parseNode.GetChildNode("periodUnit") is null) { _explicitNullValuePeriodUnit = default!; _explicitNullProperties?.Remove("periodUnit"); }
@@ -27,9 +25,6 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Default execution limit for new team projects, or null for no default. Cannot be above maxExecutions.</summary>
-        public int? DefaultProjectMaxExecutions { get => _explicitNullValueDefaultProjectMaxExecutions; set { _explicitNullValueDefaultProjectMaxExecutions = value; AdditionalData?.Remove("defaultProjectMaxExecutions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("defaultProjectMaxExecutions"); else _explicitNullProperties?.Remove("defaultProjectMaxExecutions"); } }
-        private int? _explicitNullValueDefaultProjectMaxExecutions = default!;
         /// <summary>Maximum executions allowed across the instance per period, or null for no limit.</summary>
         public int? MaxExecutions { get => _explicitNullValueMaxExecutions; set { _explicitNullValueMaxExecutions = value; AdditionalData?.Remove("maxExecutions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maxExecutions"); else _explicitNullProperties?.Remove("maxExecutions"); } }
         private int? _explicitNullValueMaxExecutions = default!;
@@ -61,7 +56,6 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "defaultProjectMaxExecutions", n => { DefaultProjectMaxExecutions = n.GetIntValue(); } },
                 { "maxExecutions", n => { MaxExecutions = n.GetIntValue(); } },
                 { "periodUnit", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.InstanceExecutionLimitDtoGeneratedPeriodUnit>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePeriodUnit = default; _explicitNullProperties?.Remove("periodUnit"); AdditionalData["periodUnit"] = unknown; } else { PeriodUnit = parsed; AdditionalData.Remove("periodUnit"); } } },
             };
@@ -73,7 +67,6 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("defaultProjectMaxExecutions", DefaultProjectMaxExecutions);
             writer.WriteIntValue("maxExecutions", MaxExecutions);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.InstanceExecutionLimitDtoGeneratedPeriodUnit>("periodUnit", PeriodUnit);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

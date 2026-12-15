@@ -52,9 +52,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
             return mappingValue switch
             {
-                "sentry" => new global::Soenneker.N8n.OpenApiClient.Models.UpdateLogStreamingDestinationRequestOneOf3Variant(),
-                "syslog" => new global::Soenneker.N8n.OpenApiClient.Models.UpdateLogStreamingDestinationRequestOneOf2Variant(),
-                "webhook" => new global::Soenneker.N8n.OpenApiClient.Models.UpdateLogStreamingDestinationRequestOneOf1Variant(),
+                "sentry" => new global::Soenneker.N8n.OpenApiClient.Models.UpdateLogStreamingDestinationRequestUpdateLogStreamingSentryDestinationGenerated(),
+                "syslog" => new global::Soenneker.N8n.OpenApiClient.Models.UpdateLogStreamingDestinationRequestUpdateLogStreamingSyslogDestinationGenerated(),
+                "webhook" => new global::Soenneker.N8n.OpenApiClient.Models.UpdateLogStreamingDestinationRequestUpdateLogStreamingWebhookDestinationGenerated(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.UpdateLogStreamingDestinationRequest(),
             };
         }

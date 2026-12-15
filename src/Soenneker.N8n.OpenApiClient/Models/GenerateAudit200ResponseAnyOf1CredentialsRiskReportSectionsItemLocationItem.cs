@@ -51,10 +51,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("kind")?.GetStringValue();
             return mappingValue switch
             {
-                "community" => new global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItemOneOf3Variant(),
-                "credential" => new global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItemOneOf2Variant(),
-                "custom" => new global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItemOneOf4Variant(),
-                "node" => new global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItemOneOf1Variant(),
+                "community" => new global::Soenneker.N8n.OpenApiClient.Models.TaggedCommunityVariantBC83B36CB7BD7E48(),
+                "credential" => new global::Soenneker.N8n.OpenApiClient.Models.TaggedCredentialVariantD9DDF85F96FC2643(),
+                "custom" => new global::Soenneker.N8n.OpenApiClient.Models.TaggedCustomVariant728D4EA67B0B069A(),
+                "node" => new global::Soenneker.N8n.OpenApiClient.Models.TaggedNodeVariant1AA5F1BE6B751F04(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItem(),
             };
         }

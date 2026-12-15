@@ -92,27 +92,22 @@ namespace Soenneker.N8n.OpenApiClient.Insights.Summary
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SummaryRequestBuilderGetQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>ISO 8601 end date. Defaults to now.</summary>
             [QueryParameter("endDate")]
             public DateTimeOffset? EndDate { get; set; }
-            #pragma warning restore CS1591
+            /// <summary>Project identifier to filter insights by project.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("projectId")]
             public string? ProjectId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("projectId")]
             public string ProjectId { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>ISO 8601 start date. Defaults to 7 days ago.</summary>
             [QueryParameter("startDate")]
             public DateTimeOffset? StartDate { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }

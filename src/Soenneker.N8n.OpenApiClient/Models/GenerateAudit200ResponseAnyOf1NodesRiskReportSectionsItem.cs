@@ -46,12 +46,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>The location property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemLocationItem>? Location { get => _explicitNullValueLocation; set { _explicitNullValueLocation = value; AdditionalData?.Remove("location"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("location"); else _explicitNullProperties?.Remove("location"); } }
-        private List<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemLocationItem>? _explicitNullValueLocation = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItem>? Location { get => _explicitNullValueLocation; set { _explicitNullValueLocation = value; AdditionalData?.Remove("location"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("location"); else _explicitNullProperties?.Remove("location"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItem>? _explicitNullValueLocation = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemLocationItem> Location { get => _explicitNullValueLocation; set { _explicitNullValueLocation = value; AdditionalData?.Remove("location"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("location"); else _explicitNullProperties?.Remove("location"); } }
-        private List<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemLocationItem> _explicitNullValueLocation = default!;
+        public List<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItem> Location { get => _explicitNullValueLocation; set { _explicitNullValueLocation = value; AdditionalData?.Remove("location"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("location"); else _explicitNullProperties?.Remove("location"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItem> _explicitNullValueLocation = default!;
 #endif
         /// <summary>The nextVersions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -119,7 +119,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "description", n => { Description = n.GetStringValue(); } },
-                { "location", n => { Location = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemLocationItem>(global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemLocationItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "location", n => { Location = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItem>(global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "nextVersions", n => { NextVersions = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.AuditVersionGenerated>(global::Soenneker.N8n.OpenApiClient.Models.AuditVersionGenerated.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "recommendation", n => { Recommendation = n.GetStringValue(); } },
                 { "settings", n => { Settings = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemSettings>(global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemSettings.CreateFromDiscriminatorValue); } },
@@ -134,7 +134,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("description", Description);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemLocationItem>("location", Location);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1CredentialsRiskReportSectionsItemLocationItem>("location", Location);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.AuditVersionGenerated>("nextVersions", NextVersions);
             writer.WriteStringValue("recommendation", Recommendation);
             writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GenerateAudit200ResponseAnyOf1NodesRiskReportSectionsItemSettings>("settings", Settings);

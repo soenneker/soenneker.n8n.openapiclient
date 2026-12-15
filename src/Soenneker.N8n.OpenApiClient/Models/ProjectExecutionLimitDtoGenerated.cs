@@ -35,8 +35,15 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public int? MaxExecutions { get => _explicitNullValueMaxExecutions; set { _explicitNullValueMaxExecutions = value; AdditionalData?.Remove("maxExecutions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maxExecutions"); else _explicitNullProperties?.Remove("maxExecutions"); } }
         private int? _explicitNullValueMaxExecutions = default!;
         /// <summary>The period over which the project counts its executions. Null when `source` is `none`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit? PeriodUnit { get => _explicitNullValuePeriodUnit; set { _explicitNullValuePeriodUnit = value; AdditionalData?.Remove("periodUnit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("periodUnit"); else _explicitNullProperties?.Remove("periodUnit"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit? _explicitNullValuePeriodUnit = default!;
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit PeriodUnit { get => _explicitNullValuePeriodUnit; set { _explicitNullValuePeriodUnit = value; AdditionalData?.Remove("periodUnit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("periodUnit"); else _explicitNullProperties?.Remove("periodUnit"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit _explicitNullValuePeriodUnit = default!;
+#endif
         /// <summary>The ID of the named policy when `source` is `policy`, else null.</summary>
         public Guid? PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; AdditionalData?.Remove("policyId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyId"); else _explicitNullProperties?.Remove("policyId"); } }
         private Guid? _explicitNullValuePolicyId = default!;
@@ -79,7 +86,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "maxExecutions", n => { MaxExecutions = n.GetIntValue(); } },
-                { "periodUnit", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePeriodUnit = default; _explicitNullProperties?.Remove("periodUnit"); AdditionalData["periodUnit"] = unknown; } else { PeriodUnit = parsed; AdditionalData.Remove("periodUnit"); } } },
+                { "periodUnit", n => { PeriodUnit = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit>(global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit.CreateFromDiscriminatorValue); } },
                 { "policyId", n => { PolicyId = n.GetGuidValue(); } },
                 { "policyName", n => { PolicyName = n.GetStringValue(); } },
                 { "source", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSource = default; _explicitNullProperties?.Remove("source"); AdditionalData["source"] = unknown; } else { Source = parsed; AdditionalData.Remove("source"); } } },
@@ -93,7 +100,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("maxExecutions", MaxExecutions);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit>("periodUnit", PeriodUnit);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit>("periodUnit", PeriodUnit);
             writer.WriteGuidValue("policyId", PolicyId);
             writer.WriteStringValue("policyName", PolicyName);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedSource>("source", Source);

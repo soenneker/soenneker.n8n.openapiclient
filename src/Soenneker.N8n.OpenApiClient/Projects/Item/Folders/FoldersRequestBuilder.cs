@@ -154,61 +154,48 @@ namespace Soenneker.N8n.OpenApiClient.Projects.Item.Folders
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FoldersRequestBuilderGetQueryParameters 
         {
+            /// <summary>JSON-encoded filter object. Supported fields — parentFolderId, name, tags (array of tag names), excludeFolderIdAndDescendants.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("filter")]
             public string? Filter { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("filter")]
             public string Filter { get; set; }
-            #pragma warning restore CS1591
 #endif
+            /// <summary>JSON-encoded array of fields to include. Valid fields — id, name, createdAt, updatedAt, project, tags, parentFolder, workflowCount, subFolderCount, path.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("select")]
             public string? Select { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("select")]
             public string Select { get; set; }
-            #pragma warning restore CS1591
 #endif
+            /// <summary>Number of items to skip for pagination. Defaults to 0.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("skip")]
             public string? Skip { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("skip")]
             public string Skip { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Sort order for results.</summary>
             [QueryParameter("sortBy")]
             public global::Soenneker.N8n.OpenApiClient.Models.ListFoldersSortByParameter? SortBy { get; set; }
-            #pragma warning restore CS1591
+            /// <summary>Number of items to return. Defaults to 10.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("take")]
             public string? Take { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("take")]
             public string Take { get; set; }
-            #pragma warning restore CS1591
 #endif
         }
     }

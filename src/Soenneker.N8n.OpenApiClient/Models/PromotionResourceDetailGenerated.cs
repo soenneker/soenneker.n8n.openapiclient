@@ -51,13 +51,13 @@ namespace Soenneker.N8n.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("type")?.GetStringValue();
             return mappingValue switch
             {
-                "credential" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedOneOf4Variant(),
-                "dataTable" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedOneOf5Variant(),
-                "folder" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedOneOf2Variant(),
-                "project" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedOneOf1Variant(),
-                "tag" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedOneOf7Variant(),
-                "variable" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedOneOf6Variant(),
-                "workflow" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedOneOf3Variant(),
+                "credential" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedPromotionCredentialResourceDetailGenerated(),
+                "dataTable" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedPromotionDataTableResourceDetailGenerated(),
+                "folder" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedPromotionFolderResourceDetailGenerated(),
+                "project" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedPromotionProjectResourceDetailGenerated(),
+                "tag" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedPromotionTagResourceDetailGenerated(),
+                "variable" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedPromotionVariableResourceDetailGenerated(),
+                "workflow" => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGeneratedPromotionWorkflowResourceDetailGenerated(),
                 _ => new global::Soenneker.N8n.OpenApiClient.Models.PromotionResourceDetailGenerated(),
             };
         }

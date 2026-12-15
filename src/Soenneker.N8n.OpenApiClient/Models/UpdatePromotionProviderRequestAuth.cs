@@ -7,39 +7,33 @@ using System.IO;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
+    /// <summary>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.N8n.OpenApiClient.Models.PromotionGitSshKeyAuthUpdateGenerated"/>, <see cref="global::Soenneker.N8n.OpenApiClient.Models.PromotionGitTokenAuthGenerated"/>
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
-    public partial class UpdatePromotionProviderRequestAuth : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
-    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
-        // Track explicitly assigned nulls separately from absent properties.
-        private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
+    public partial class UpdatePromotionProviderRequestAuth : IComposedTypeWrapper, IParsable
+    , global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder {
+        // Preserve ambiguous union payloads without inventing a discriminator.
+        /// <summary>The complete payload when no unique typed union branch can be selected.</summary>
+        public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
+        public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
-        {
-            if (parseNode.GetChildNode("authType") is null) { _explicitNullValueAuthType = default!; _explicitNullProperties?.Remove("authType"); }
-            else if (parseNode.GetChildNode("authType") is { } nullNodeAuthType && nullNodeAuthType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AuthType = null;
-        }
-
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The authType property</summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.N8n.OpenApiClient.Models.PromotionGitSshKeyAuthUpdateGenerated"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? AuthType { get => _explicitNullValueAuthType; set { _explicitNullValueAuthType = value; AdditionalData?.Remove("authType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authType"); else _explicitNullProperties?.Remove("authType"); } }
-        private string? _explicitNullValueAuthType = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.PromotionGitSshKeyAuthUpdateGenerated? PromotionGitSshKeyAuthUpdateGenerated { get; set; }
 #nullable restore
 #else
-        public string AuthType { get => _explicitNullValueAuthType; set { _explicitNullValueAuthType = value; AdditionalData?.Remove("authType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("authType"); else _explicitNullProperties?.Remove("authType"); } }
-        private string _explicitNullValueAuthType = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.PromotionGitSshKeyAuthUpdateGenerated PromotionGitSshKeyAuthUpdateGenerated { get; set; }
 #endif
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.UpdatePromotionProviderRequestAuth"/> and sets the default values.
-        /// </summary>
-        public UpdatePromotionProviderRequestAuth()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.N8n.OpenApiClient.Models.PromotionGitTokenAuthGenerated"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.N8n.OpenApiClient.Models.PromotionGitTokenAuthGenerated? PromotionGitTokenAuthGenerated { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.PromotionGitTokenAuthGenerated PromotionGitTokenAuthGenerated { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -49,12 +43,28 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             var mappingValue = parseNode.GetChildNode("authType")?.GetStringValue();
-            return mappingValue switch
+            var result = new global::Soenneker.N8n.OpenApiClient.Models.UpdatePromotionProviderRequestAuth();
+            if("ssh-key".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
             {
-                "ssh-key" => new global::Soenneker.N8n.OpenApiClient.Models.UpdatePromotionProviderRequestAuthOneOf1Variant(),
-                "token" => new global::Soenneker.N8n.OpenApiClient.Models.UpdatePromotionProviderRequestAuthOneOf2Variant(),
-                _ => new global::Soenneker.N8n.OpenApiClient.Models.UpdatePromotionProviderRequestAuth(),
-            };
+                
+            }
+            else if("token".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            
+            var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7221(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema7229(unionPayload) } : null;
+            bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
+            bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            int matchingUnionBranches = 0;
+            if (matchesUnionBranch0 != false) matchingUnionBranches++;
+            if (matchesUnionBranch1 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.PromotionGitSshKeyAuthUpdateGenerated == null && result.PromotionGitTokenAuthGenerated == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.PromotionGitSshKeyAuthUpdateGenerated = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.N8n.OpenApiClient.Models.PromotionGitSshKeyAuthUpdateGenerated(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.PromotionGitTokenAuthGenerated = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.N8n.OpenApiClient.Models.PromotionGitTokenAuthGenerated(), parseNode);
+            if (result.PromotionGitSshKeyAuthUpdateGenerated == null && result.PromotionGitTokenAuthGenerated == null) result.UnrecognizedValue = unionPayload;
+return result;
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -62,10 +72,17 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
+
+            if(PromotionGitSshKeyAuthUpdateGenerated != null)
             {
-                { "authType", n => { AuthType = n.GetStringValue(); } },
-            };
+                return PromotionGitSshKeyAuthUpdateGenerated.GetFieldDeserializers();
+            }
+            else if(PromotionGitTokenAuthGenerated != null)
+            {
+                return PromotionGitTokenAuthGenerated.GetFieldDeserializers();
+            }
+            return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
         /// Serializes information the current object
@@ -73,10 +90,25 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <param name="writer">Serialization writer to use to serialize this model</param>
         public virtual void Serialize(ISerializationWriter writer)
         {
+            if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
+            if (PromotionGitSshKeyAuthUpdateGenerated == null && PromotionGitTokenAuthGenerated == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            int selectedUnionBranches = 0;
+            if (PromotionGitSshKeyAuthUpdateGenerated != null) selectedUnionBranches++;
+            if (PromotionGitTokenAuthGenerated != null) selectedUnionBranches++;
+            if (PromotionGitSshKeyAuthUpdateGenerated != null && selectedUnionBranches == 1) { if (PromotionGitSshKeyAuthUpdateGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, PromotionGitSshKeyAuthUpdateGenerated); return; }
+            if (PromotionGitTokenAuthGenerated != null && selectedUnionBranches == 1) { if (PromotionGitTokenAuthGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, PromotionGitTokenAuthGenerated); return; }
+
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("authType", AuthType);
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            if(PromotionGitSshKeyAuthUpdateGenerated != null)
+            {
+                if (PromotionGitSshKeyAuthUpdateGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionGitSshKeyAuthUpdateGenerated>(null, PromotionGitSshKeyAuthUpdateGenerated);
+            }
+            else if(PromotionGitTokenAuthGenerated != null)
+            {
+                if (PromotionGitTokenAuthGenerated is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionGitTokenAuthGenerated>(null, PromotionGitTokenAuthGenerated);
+            }
         }
     }
 }

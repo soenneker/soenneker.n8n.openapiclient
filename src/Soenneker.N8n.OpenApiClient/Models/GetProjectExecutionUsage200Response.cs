@@ -34,6 +34,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("remaining") is { } nullNodeRemaining && nullNodeRemaining.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Remaining = null;
             if (parseNode.GetChildNode("resetsAt") is null) { _explicitNullValueResetsAt = default!; _explicitNullProperties?.Remove("resetsAt"); }
             else if (parseNode.GetChildNode("resetsAt") is { } nullNodeResetsAt && nullNodeResetsAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResetsAt = null;
+            if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
+            else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
             if (parseNode.GetChildNode("workflowExecutions") is null) { _explicitNullValueWorkflowExecutions = default!; _explicitNullProperties?.Remove("workflowExecutions"); }
             else if (parseNode.GetChildNode("workflowExecutions") is { } nullNodeWorkflowExecutions && nullNodeWorkflowExecutions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkflowExecutions = null;
         }
@@ -47,12 +49,19 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public Date? PeriodStart { get => _explicitNullValuePeriodStart; set { _explicitNullValuePeriodStart = value; AdditionalData?.Remove("periodStart"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("periodStart"); else _explicitNullProperties?.Remove("periodStart"); } }
         private Date? _explicitNullValuePeriodStart = default!;
         /// <summary>The period of the policy of the project. Null when the project has no policy.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit? PeriodUnit { get => _explicitNullValuePeriodUnit; set { _explicitNullValuePeriodUnit = value; AdditionalData?.Remove("periodUnit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("periodUnit"); else _explicitNullProperties?.Remove("periodUnit"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit? _explicitNullValuePeriodUnit = default!;
-        /// <summary>The ID of the policy that sets the limit of the project: a named policy, or the own limits of the project. Null when the project has no policy.</summary>
+#nullable restore
+#else
+        public global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit PeriodUnit { get => _explicitNullValuePeriodUnit; set { _explicitNullValuePeriodUnit = value; AdditionalData?.Remove("periodUnit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("periodUnit"); else _explicitNullProperties?.Remove("periodUnit"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit _explicitNullValuePeriodUnit = default!;
+#endif
+        /// <summary>The ID of the named policy when `source` is `policy`, else null.</summary>
         public Guid? PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; AdditionalData?.Remove("policyId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyId"); else _explicitNullProperties?.Remove("policyId"); } }
         private Guid? _explicitNullValuePolicyId = default!;
-        /// <summary>The name of the policy. Null when the project has its own limits, or has no policy.</summary>
+        /// <summary>The name of the named policy when `source` is `policy`, else null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PolicyName { get => _explicitNullValuePolicyName; set { _explicitNullValuePolicyName = value; AdditionalData?.Remove("policyName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyName"); else _explicitNullProperties?.Remove("policyName"); } }
@@ -62,7 +71,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string PolicyName { get => _explicitNullValuePolicyName; set { _explicitNullValuePolicyName = value; AdditionalData?.Remove("policyName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyName"); else _explicitNullProperties?.Remove("policyName"); } }
         private string _explicitNullValuePolicyName = default!;
 #endif
-        /// <summary>The ID of the team project.</summary>
+        /// <summary>The ID of the project.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
@@ -78,6 +87,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>Start of the next period, at 00:00 UTC. Null when the project has no policy.</summary>
         public DateTimeOffset? ResetsAt { get => _explicitNullValueResetsAt; set { _explicitNullValueResetsAt = value; AdditionalData?.Remove("resetsAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resetsAt"); else _explicitNullProperties?.Remove("resetsAt"); } }
         private DateTimeOffset? _explicitNullValueResetsAt = default!;
+        /// <summary>Where the limit of the project comes from: `none` (no policy), `project` (the limits of this project only) or `policy` (a named policy).</summary>
+        public global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponseSource? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponseSource? _explicitNullValueSource = default!;
         /// <summary>Workflow executions counted in the current period. Null when the project has no policy.</summary>
         public int? WorkflowExecutions { get => _explicitNullValueWorkflowExecutions; set { _explicitNullValueWorkflowExecutions = value; AdditionalData?.Remove("workflowExecutions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workflowExecutions"); else _explicitNullProperties?.Remove("workflowExecutions"); } }
         private int? _explicitNullValueWorkflowExecutions = default!;
@@ -104,16 +116,17 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "maxExecutions", n => { MaxExecutions = n.GetIntValue(); } },
                 { "periodStart", n => { PeriodStart = n.GetDateValue(); } },
-                { "periodUnit", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePeriodUnit = default; _explicitNullProperties?.Remove("periodUnit"); AdditionalData["periodUnit"] = unknown; } else { PeriodUnit = parsed; AdditionalData.Remove("periodUnit"); } } },
+                { "periodUnit", n => { PeriodUnit = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit>(global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit.CreateFromDiscriminatorValue); } },
                 { "policyId", n => { PolicyId = n.GetGuidValue(); } },
                 { "policyName", n => { PolicyName = n.GetStringValue(); } },
                 { "projectId", n => { ProjectId = n.GetStringValue(); } },
                 { "remaining", n => { Remaining = n.GetIntValue(); } },
                 { "resetsAt", n => { ResetsAt = n.GetDateTimeOffsetValue(); } },
+                { "source", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponseSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSource = default; _explicitNullProperties?.Remove("source"); AdditionalData["source"] = unknown; } else { Source = parsed; AdditionalData.Remove("source"); } } },
                 { "workflowExecutions", n => { WorkflowExecutions = n.GetIntValue(); } },
             };
         }
@@ -126,12 +139,13 @@ namespace Soenneker.N8n.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("maxExecutions", MaxExecutions);
             writer.WriteDateValue("periodStart", PeriodStart);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit>("periodUnit", PeriodUnit);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponsePeriodUnit>("periodUnit", PeriodUnit);
             writer.WriteGuidValue("policyId", PolicyId);
             writer.WriteStringValue("policyName", PolicyName);
             writer.WriteStringValue("projectId", ProjectId);
             writer.WriteIntValue("remaining", Remaining);
             writer.WriteDateTimeOffsetValue("resetsAt", ResetsAt);
+            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetProjectExecutionUsage200ResponseSource>("source", Source);
             writer.WriteIntValue("workflowExecutions", WorkflowExecutions);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

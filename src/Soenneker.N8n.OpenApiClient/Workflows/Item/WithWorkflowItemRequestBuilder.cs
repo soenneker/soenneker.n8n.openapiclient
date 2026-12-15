@@ -10,6 +10,7 @@ using Soenneker.N8n.OpenApiClient.Workflows.Item.Deactivate;
 using Soenneker.N8n.OpenApiClient.Workflows.Item.Dependencies;
 using Soenneker.N8n.OpenApiClient.Workflows.Item.History;
 using Soenneker.N8n.OpenApiClient.Workflows.Item.Item;
+using Soenneker.N8n.OpenApiClient.Workflows.Item.PublicationStatus;
 using Soenneker.N8n.OpenApiClient.Workflows.Item.Publish;
 using Soenneker.N8n.OpenApiClient.Workflows.Item.Run;
 using Soenneker.N8n.OpenApiClient.Workflows.Item.Tags;
@@ -57,6 +58,11 @@ namespace Soenneker.N8n.OpenApiClient.Workflows.Item
         public global::Soenneker.N8n.OpenApiClient.Workflows.Item.History.HistoryRequestBuilder History
         {
             get => new global::Soenneker.N8n.OpenApiClient.Workflows.Item.History.HistoryRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The publicationStatus property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Workflows.Item.PublicationStatus.PublicationStatusRequestBuilder PublicationStatus
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Workflows.Item.PublicationStatus.PublicationStatusRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The publish property</summary>
         public global::Soenneker.N8n.OpenApiClient.Workflows.Item.Publish.PublishRequestBuilder Publish
@@ -294,10 +300,9 @@ namespace Soenneker.N8n.OpenApiClient.Workflows.Item
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WithWorkflowItemRequestBuilderPutQueryParameters 
         {
-            #pragma warning disable CS1591
+            /// <summary>Whether to publish the update if the workflow is currently published. Set to `false` to save the change as a draft on the existing published version instead of releasing it. Has no effect on a workflow that isn&apos;t currently published.</summary>
             [QueryParameter("publishIfActive")]
             public global::Soenneker.N8n.OpenApiClient.Models.UpdateWorkflowPublishIfActiveParameter? PublishIfActive { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }
