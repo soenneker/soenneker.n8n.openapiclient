@@ -12,7 +12,7 @@
       "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
     },
     "version": "1.1.1",
-    "x-n8n-version": "3.7.0"
+    "x-n8n-version": "3.7.1"
   },
   "servers": [
     {
@@ -12957,77 +12957,6 @@
           }
         },
         "x-required-scope": "workflow:read"
-      }
-    },
-    "/workflows/{workflowId}/run": {
-      "post": {
-        "tags": [
-          "Workflow"
-        ],
-        "summary": "Run a workflow with existing run data",
-        "description": "Start a manual execution of the latest saved version of a workflow. n8n reuses the given run data and runs the nodes up to the destination node. The call returns when the execution starts. It does not wait for the execution to finish. The user must also have the \u0060workflow:execute\u0060 project scope.\n\nRequires the \u0060workflow:execute\u0060 API key scope.",
-        "operationId": "RunWorkflow",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/idempotencyKey"
-          },
-          {
-            "name": "workflowId",
-            "in": "path",
-            "description": "The ID of the workflow",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RunWorkflowRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Operation successful.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RunWorkflow200Response"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "The request body is invalid, or \u0060destinationNode.nodeName\u0060 is not a node in the workflow."
-          },
-          "401": {
-            "$ref": "#/components/responses/unauthorized"
-          },
-          "403": {
-            "description": "The API key or the user does not have the required permission, or the instance is in read-only mode."
-          },
-          "404": {
-            "$ref": "#/components/responses/notFound"
-          },
-          "409": {
-            "description": "The run data does not reach the destination node from a trigger, and the trigger needs an external event to start. Pin data on the trigger. Or add run data for a trigger node that comes before the destination node to \u0060runData\u0060."
-          },
-          "415": {
-            "$ref": "#/components/responses/unsupportedMediaType"
-          },
-          "422": {
-            "$ref": "#/components/responses/unprocessableEntity"
-          },
-          "429": {
-            "$ref": "#/components/responses/tooManyRequests"
-          }
-        },
-        "x-required-scope": "workflow:execute"
       }
     },
     "/workflows/{workflowId}/{workflowVersionId}": {
@@ -29529,42 +29458,6 @@
           }
         }
       },
-      "RunWorkflowRequest": {
-        "required": [
-          "runData",
-          "destinationNode"
-        ],
-        "type": "object",
-        "properties": {
-          "runData": {
-            "$ref": "#/components/schemas/RunWorkflowRequestRunData"
-          },
-          "destinationNode": {
-            "$ref": "#/components/schemas/RunWorkflowRequestDestinationNode"
-          },
-          "dirtyNodeNames": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Names of nodes that changed since the run data was made. n8n runs these nodes again and does not reuse their run data."
-          }
-        },
-        "additionalProperties": false
-      },
-      "RunWorkflow200Response": {
-        "required": [
-          "executionId"
-        ],
-        "type": "object",
-        "properties": {
-          "executionId": {
-            "type": "string",
-            "description": "ID of the new execution. Use \u0060GET /executions/{id}\u0060 to read its status.",
-            "example": "1001"
-          }
-        }
-      },
       "GetDeprecatedWorkflowVersion200Response": {
         "required": [
           "versionId",
@@ -36931,28 +36824,6 @@
             "nullable": true
           }
         }
-      },
-      "RunWorkflowRequestRunData": {
-        "type": "object",
-        "description": "Run data to reuse, keyed by node name. Use \u0060data.resultData.runData\u0060 from \u0060GET /executions/{id}?includeData=true\u0060. n8n reuses the output of these nodes and runs the other nodes up to the destination node. If the run data does not reach the destination node from a trigger, n8n runs the workflow from its trigger. If that trigger needs an external event to start, the API returns \u0060409\u0060."
-      },
-      "RunWorkflowRequestDestinationNode": {
-        "required": [
-          "nodeName",
-          "mode"
-        ],
-        "type": "object",
-        "properties": {
-          "nodeName": {
-            "type": "string",
-            "description": "Name of the node to run to."
-          },
-          "mode": {
-            "$ref": "#/components/schemas/RunWorkflowRequestDestinationNodeMode"
-          }
-        },
-        "additionalProperties": false,
-        "description": "The node where the run stops."
       },
       "GetDeprecatedWorkflowVersion200ResponseNodesItem": {
         "type": "object",
@@ -54471,28 +54342,6 @@
             {
               "value": "failed",
               "name": "Failed"
-            }
-          ]
-        }
-      },
-      "RunWorkflowRequestDestinationNodeMode": {
-        "enum": [
-          "inclusive",
-          "exclusive"
-        ],
-        "type": "string",
-        "description": "\u0060inclusive\u0060 runs the destination node. \u0060exclusive\u0060 stops before the destination node.",
-        "x-ms-enum": {
-          "name": "RunWorkflowRequestDestinationNodeMode",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "inclusive",
-              "name": "Inclusive"
-            },
-            {
-              "value": "exclusive",
-              "name": "Exclusive"
             }
           ]
         }
