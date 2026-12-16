@@ -20038,8 +20038,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -20387,8 +20387,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -22398,8 +22398,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -22571,8 +22571,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -24848,8 +24848,8 @@
           "finished": {
             "type": "boolean",
             "description": "Whether the execution ran to completion. Use \u0060status\u0060 instead.",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "mode": {
             "$ref": "#/components/schemas/GetExecution200ResponseMode"
@@ -24978,8 +24978,8 @@
           "finished": {
             "type": "boolean",
             "description": "Whether the execution ran to completion. Use \u0060status\u0060 instead.",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "mode": {
             "$ref": "#/components/schemas/DeleteExecution200ResponseMode"
@@ -25139,8 +25139,8 @@
           "finished": {
             "type": "boolean",
             "description": "Whether the execution ran to completion. Use \u0060status\u0060 instead.",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "status": {
             "$ref": "#/components/schemas/StopExecution200ResponseStatus"
@@ -25190,8 +25190,8 @@
           "finished": {
             "type": "boolean",
             "description": "Whether the execution ran to completion. Use \u0060status\u0060 instead.",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "retryOf": {
             "type": "string",
@@ -31872,8 +31872,8 @@
           "finished": {
             "type": "boolean",
             "description": "Whether the execution ran to completion. Use \u0060status\u0060 instead.",
-            "example": true,
-            "deprecated": true
+            "deprecated": true,
+            "example": true
           },
           "mode": {
             "$ref": "#/components/schemas/GetExecutions200ResponseDataItemMode"
@@ -34477,8 +34477,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -34862,8 +34862,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -35273,8 +35273,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -35684,8 +35684,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -36069,8 +36069,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -36414,8 +36414,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -36832,8 +36832,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -37006,8 +37006,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -39191,8 +39191,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -39630,8 +39630,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -39867,8 +39867,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -40125,8 +40125,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -40347,8 +40347,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -40527,8 +40527,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -40785,8 +40785,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
@@ -41977,8 +41977,8 @@
           "continueOnFail": {
             "type": "boolean",
             "description": "use onError instead",
-            "example": false,
-            "deprecated": true
+            "deprecated": true,
+            "example": false
           },
           "onError": {
             "type": "string",
