@@ -78,7 +78,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string ProjectId { get => _explicitNullValueProjectId; set { _explicitNullValueProjectId = value; AdditionalData?.Remove("projectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("projectId"); else _explicitNullProperties?.Remove("projectId"); } }
         private string _explicitNullValueProjectId = default!;
 #endif
-        /// <summary>Physical storage in bytes, including indexes and internal overhead. Not reduced immediately by row deletion, and may be a few seconds stale.</summary>
+        /// <summary>Storage in bytes that the table uses, including its indexes. When all data tables together are near the storage limit, only the rows that exist are counted, so deleting rows reduces it. Otherwise it can stay the same after rows are deleted. The value may be a few seconds stale.</summary>
         public int? SizeBytes { get => _explicitNullValueSizeBytes; set { _explicitNullValueSizeBytes = value; AdditionalData?.Remove("sizeBytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sizeBytes"); else _explicitNullProperties?.Remove("sizeBytes"); } }
         private int? _explicitNullValueSizeBytes = default!;
         /// <summary>Timestamp when the table was last updated</summary>

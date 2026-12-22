@@ -35,7 +35,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public List<global::Soenneker.N8n.OpenApiClient.Models.CreateDataTableRowsRequestDataItem> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private List<global::Soenneker.N8n.OpenApiClient.Models.CreateDataTableRowsRequestDataItem> _explicitNullValueData = default!;
 #endif
-        /// <summary>count: return only the number of rows inserted. id: return an array of objects with the id of each inserted row. all: return the full row data for all inserted rows.</summary>
+        /// <summary>Count returns the number of inserted rows. The ID option returns the ID of each inserted row. All returns the full data of each inserted row.</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.CreateDataTableRowsRequestReturnType? ReturnType { get => _explicitNullValueReturnType; set { _explicitNullValueReturnType = value; AdditionalData?.Remove("returnType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("returnType"); else _explicitNullProperties?.Remove("returnType"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.CreateDataTableRowsRequestReturnType? _explicitNullValueReturnType = default!;
         /// <summary>

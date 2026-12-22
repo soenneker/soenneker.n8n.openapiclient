@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
+    /// <summary>
+    /// The icon of the project. For an emoji, use `{&quot;type&quot;: &quot;emoji&quot;, &quot;value&quot;: &quot;🚀&quot;}`. For an icon, use `{&quot;type&quot;: &quot;icon&quot;, &quot;value&quot;: &quot;layers&quot;}`. An icon can also have a `color`, for example `--node--icon--color--blue`.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class CreateProjectRequestIcon : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;

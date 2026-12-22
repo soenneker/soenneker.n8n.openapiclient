@@ -19,7 +19,7 @@ namespace Soenneker.N8n.OpenApiClient.Workflows.Item.TestRuns
     public partial class TestRunsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.workflows.item.testRuns.item collection</summary>
-        /// <param name="position">The ID of the test run.</param>
+        /// <param name="position">The ID of the test run</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Workflows.Item.TestRuns.Item.WithRunItemRequestBuilder"/></returns>
         public global::Soenneker.N8n.OpenApiClient.Workflows.Item.TestRuns.Item.WithRunItemRequestBuilder this[string position]
         {
@@ -162,7 +162,7 @@ namespace Soenneker.N8n.OpenApiClient.Workflows.Item.TestRuns
             /// <summary>The maximum number of items to return.</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }
-            /// <summary>Status to filter the test runs by.</summary>
+            /// <summary>Status to filter the test runs by</summary>
             [QueryParameter("status")]
             public global::Soenneker.N8n.OpenApiClient.Models.GetTestRunsStatusParameter? Status { get; set; }
         }

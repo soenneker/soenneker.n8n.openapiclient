@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
     /// <summary>
-    /// Node types from this package that a node type policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when node type policies are not licensed. An empty nodeTypes list means that no policy blocks a node type from this package.
+    /// Node types and credential types from this package that a policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when policies are not licensed. An empty list means that no policy blocks a type of that kind from this package.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class InstallPackage200ResponsePolicyRestrictions : IAdditionalDataHolder, IParsable
@@ -18,12 +18,24 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("credentialTypes") is null) { _explicitNullValueCredentialTypes = default!; _explicitNullProperties?.Remove("credentialTypes"); }
+            else if (parseNode.GetChildNode("credentialTypes") is { } nullNodeCredentialTypes && nullNodeCredentialTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CredentialTypes = null;
             if (parseNode.GetChildNode("nodeTypes") is null) { _explicitNullValueNodeTypes = default!; _explicitNullProperties?.Remove("nodeTypes"); }
             else if (parseNode.GetChildNode("nodeTypes") is { } nullNodeNodeTypes && nullNodeNodeTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NodeTypes = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Blocked credential types from this package. Lists only the credential types that are blocked.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem>? CredentialTypes { get => _explicitNullValueCredentialTypes; set { _explicitNullValueCredentialTypes = value; AdditionalData?.Remove("credentialTypes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credentialTypes"); else _explicitNullProperties?.Remove("credentialTypes"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem>? _explicitNullValueCredentialTypes = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem> CredentialTypes { get => _explicitNullValueCredentialTypes; set { _explicitNullValueCredentialTypes = value; AdditionalData?.Remove("credentialTypes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credentialTypes"); else _explicitNullProperties?.Remove("credentialTypes"); } }
+        private List<global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem> _explicitNullValueCredentialTypes = default!;
+#endif
         /// <summary>Blocked node types from this package. Lists only the node types that are blocked.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,6 +71,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "credentialTypes", n => { CredentialTypes = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem>(global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "nodeTypes", n => { NodeTypes = n.GetCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsNodeTypesItem>(global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsNodeTypesItem.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -69,6 +82,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem>("credentialTypes", CredentialTypes);
             writer.WriteCollectionOfObjectValues<global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsNodeTypesItem>("nodeTypes", NodeTypes);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

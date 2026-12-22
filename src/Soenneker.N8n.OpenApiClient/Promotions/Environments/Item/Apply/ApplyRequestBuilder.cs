@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.N8n.OpenApiClient.Models;
 using Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Apply.Continue;
+using Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Apply.PackageProjects;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -22,6 +23,11 @@ namespace Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Apply
         public global::Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Apply.Continue.ContinueRequestBuilder Continue
         {
             get => new global::Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Apply.Continue.ContinueRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The packageProjects property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Apply.PackageProjects.PackageProjectsRequestBuilder PackageProjects
+        {
+            get => new global::Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Apply.PackageProjects.PackageProjectsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Promotions.Environments.Item.Apply.ApplyRequestBuilder"/> and sets the default values.

@@ -70,7 +70,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns one named policy and the number of projects that have it.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns one named policy, with `projectCount`, the number of team projects that have it, and `scopes`, the scopes that use it. When `scopes` has `personalProjects`, the policy applies to all personal projects.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -95,7 +95,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.Item
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Changes the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Changes the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period. The response has the current `projectCount` and `scopes` of the policy.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated"/></returns>
         /// <param name="body">The request body</param>
@@ -141,7 +141,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.Item
             return requestInfo;
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns one named policy and the number of projects that have it.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns one named policy, with `projectCount`, the number of team projects that have it, and `scopes`, the scopes that use it. When `scopes` has `personalProjects`, the policy applies to all personal projects.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -160,7 +160,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.Item
             return requestInfo;
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Changes the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Changes the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period. The response has the current `projectCount` and `scopes` of the policy.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

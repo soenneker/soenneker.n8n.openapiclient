@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
+    /// <summary>Use `empty` to return only the variables that have no value</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum EmptyState
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "empty")]
         #pragma warning disable CS1591

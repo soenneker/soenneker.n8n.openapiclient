@@ -12,25 +12,25 @@ using System;
 namespace Soenneker.N8n.OpenApiClient.Variables.Item
 {
     /// <summary>
-    /// Builds and executes requests for operations under \variables\{id}
+    /// Builds and executes requests for operations under \variables\{variableId}
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class VariablesItemRequestBuilder : BaseRequestBuilder
+    public partial class WithVariableItemRequestBuilder : BaseRequestBuilder
     {
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Variables.Item.VariablesItemRequestBuilder"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Variables.Item.WithVariableItemRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public VariablesItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/variables/{id}", pathParameters)
+        public WithVariableItemRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/variables/{variableId}", pathParameters)
         {
         }
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Variables.Item.VariablesItemRequestBuilder"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Variables.Item.WithVariableItemRequestBuilder"/> and sets the default values.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public VariablesItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/variables/{id}", rawUrl)
+        public WithVariableItemRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/variables/{variableId}", rawUrl)
         {
         }
         /// <summary>
@@ -127,11 +127,11 @@ namespace Soenneker.N8n.OpenApiClient.Variables.Item
         /// <summary>
         /// Returns a request builder with the provided arbitrary URL. Using this method means any other path or query parameters are ignored.
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Variables.Item.VariablesItemRequestBuilder"/></returns>
+        /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Variables.Item.WithVariableItemRequestBuilder"/></returns>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
-        public global::Soenneker.N8n.OpenApiClient.Variables.Item.VariablesItemRequestBuilder WithUrl(string rawUrl)
+        public global::Soenneker.N8n.OpenApiClient.Variables.Item.WithVariableItemRequestBuilder WithUrl(string rawUrl)
         {
-            return new global::Soenneker.N8n.OpenApiClient.Variables.Item.VariablesItemRequestBuilder(rawUrl, RequestAdapter);
+            return new global::Soenneker.N8n.OpenApiClient.Variables.Item.WithVariableItemRequestBuilder(rawUrl, RequestAdapter);
         }
     }
 }

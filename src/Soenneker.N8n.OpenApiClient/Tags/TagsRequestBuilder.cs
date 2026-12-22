@@ -19,7 +19,7 @@ namespace Soenneker.N8n.OpenApiClient.Tags
     public partial class TagsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.tags.item collection</summary>
-        /// <param name="position">The ID of the tag.</param>
+        /// <param name="position">The ID of the tag</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Tags.Item.WithTagItemRequestBuilder"/></returns>
         public global::Soenneker.N8n.OpenApiClient.Tags.Item.WithTagItemRequestBuilder this[string position]
         {

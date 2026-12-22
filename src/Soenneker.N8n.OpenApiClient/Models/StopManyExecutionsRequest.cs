@@ -29,10 +29,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Only stop executions that started after this time.</summary>
+        /// <summary>Only stop executions that started after this time</summary>
         public DateTimeOffset? StartedAfter { get => _explicitNullValueStartedAfter; set { _explicitNullValueStartedAfter = value; AdditionalData?.Remove("startedAfter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("startedAfter"); else _explicitNullProperties?.Remove("startedAfter"); } }
         private DateTimeOffset? _explicitNullValueStartedAfter = default!;
-        /// <summary>Only stop executions that started before this time.</summary>
+        /// <summary>Only stop executions that started before this time</summary>
         public DateTimeOffset? StartedBefore { get => _explicitNullValueStartedBefore; set { _explicitNullValueStartedBefore = value; AdditionalData?.Remove("startedBefore"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("startedBefore"); else _explicitNullProperties?.Remove("startedBefore"); } }
         private DateTimeOffset? _explicitNullValueStartedBefore = default!;
         /// <summary>Array of execution statuses to stop. Must include at least one status.</summary>

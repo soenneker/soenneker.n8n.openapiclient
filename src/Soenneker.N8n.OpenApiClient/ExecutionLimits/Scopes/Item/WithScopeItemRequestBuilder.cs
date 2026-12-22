@@ -34,7 +34,31 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Scopes.Item
         {
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the ID and name of the named policy of the scope. When the scope has no policy, both values are `null`. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Removes the named policy of the scope. When you remove the policy of the `newProjects` scope, new team projects get no policy, and existing team projects keep their policy. When you remove the policy of the `personalProjects` scope, personal projects have no limit of their own. When the scope has no policy, returns 204 and changes nothing. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.Requires the `executionLimit:update` API key scope.
+        /// </summary>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::Soenneker.N8n.OpenApiClient.Models.TooManyRequestsResponse">When receiving a 429 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task DeleteAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            var requestInfo = ToDeleteRequestInformation(requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "429", global::Soenneker.N8n.OpenApiClient.Models.TooManyRequestsResponse.CreateFromDiscriminatorValue },
+                { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+                { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
+            };
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the named policy of the scope in `policy`, with its `id`, `name`, `description`, `periodUnit`, and `maxExecutions`. When the scope has no policy, `policy` is `null`. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGenerated"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +83,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Scopes.Item
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Gives the scope a named policy, or removes its policy when `policyId` is `null`. Each new team project gets the policy of the `newProjects` scope, while existing team projects keep their policy. Every personal project uses the policy of the `personalProjects` scope, with each personal project counting its own executions. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A `GET` response is not a valid `PUT` body: send `policyId` only. The `defaultProjectMaxExecutions` of the instance execution limit is a different setting, and this route does not change it.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Gives the scope a named policy. To remove the policy of the scope, use `DELETE`. Returns the policy of the scope in the same shape as `GET`. Each new team project gets the policy of the `newProjects` scope, while existing team projects keep their policy. Every personal project uses the policy of the `personalProjects` scope, with each personal project counting its own executions. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A `GET` response is not a valid `PUT` body: send `policyId` only.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGenerated"/></returns>
         /// <param name="body">The request body</param>
@@ -86,7 +110,26 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Scopes.Item
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the ID and name of the named policy of the scope. When the scope has no policy, both values are `null`. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Removes the named policy of the scope. When you remove the policy of the `newProjects` scope, new team projects get no policy, and existing team projects keep their policy. When you remove the policy of the `personalProjects` scope, personal projects have no limit of their own. When the scope has no policy, returns 204 and changes nothing. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.Requires the `executionLimit:update` API key scope.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToDeleteRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            var requestInfo = new RequestInformation(Method.DELETE, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the named policy of the scope in `policy`, with its `id`, `name`, `description`, `periodUnit`, and `maxExecutions`. When the scope has no policy, `policy` is `null`. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -105,7 +148,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Scopes.Item
             return requestInfo;
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Gives the scope a named policy, or removes its policy when `policyId` is `null`. Each new team project gets the policy of the `newProjects` scope, while existing team projects keep their policy. Every personal project uses the policy of the `personalProjects` scope, with each personal project counting its own executions. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A `GET` response is not a valid `PUT` body: send `policyId` only. The `defaultProjectMaxExecutions` of the instance execution limit is a different setting, and this route does not change it.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Gives the scope a named policy. To remove the policy of the scope, use `DELETE`. Returns the policy of the scope in the same shape as `GET`. Each new team project gets the policy of the `newProjects` scope, while existing team projects keep their policy. Every personal project uses the policy of the `personalProjects` scope, with each personal project counting its own executions. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A `GET` response is not a valid `PUT` body: send `policyId` only.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

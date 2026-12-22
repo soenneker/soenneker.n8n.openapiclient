@@ -17,26 +17,21 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("policyId") is null) { _explicitNullValuePolicyId = default!; _explicitNullProperties?.Remove("policyId"); }
-            else if (parseNode.GetChildNode("policyId") is { } nullNodePolicyId && nullNodePolicyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PolicyId = null;
-            if (parseNode.GetChildNode("policyName") is null) { _explicitNullValuePolicyName = default!; _explicitNullProperties?.Remove("policyName"); }
-            else if (parseNode.GetChildNode("policyName") is { } nullNodePolicyName && nullNodePolicyName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PolicyName = null;
+            if (parseNode.GetChildNode("policy") is null) { _explicitNullValuePolicy = default!; _explicitNullProperties?.Remove("policy"); }
+            else if (parseNode.GetChildNode("policy") is { } nullNodePolicy && nullNodePolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Policy = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The ID of the policy, or null for no policy.</summary>
-        public Guid? PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; AdditionalData?.Remove("policyId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyId"); else _explicitNullProperties?.Remove("policyId"); } }
-        private Guid? _explicitNullValuePolicyId = default!;
-        /// <summary>The name of the policy, or null for no policy.</summary>
+        /// <summary>The named policy of the scope, or null when the scope has no policy.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? PolicyName { get => _explicitNullValuePolicyName; set { _explicitNullValuePolicyName = value; AdditionalData?.Remove("policyName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyName"); else _explicitNullProperties?.Remove("policyName"); } }
-        private string? _explicitNullValuePolicyName = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGeneratedPolicy? Policy { get => _explicitNullValuePolicy; set { _explicitNullValuePolicy = value; AdditionalData?.Remove("policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policy"); else _explicitNullProperties?.Remove("policy"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGeneratedPolicy? _explicitNullValuePolicy = default!;
 #nullable restore
 #else
-        public string PolicyName { get => _explicitNullValuePolicyName; set { _explicitNullValuePolicyName = value; AdditionalData?.Remove("policyName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyName"); else _explicitNullProperties?.Remove("policyName"); } }
-        private string _explicitNullValuePolicyName = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGeneratedPolicy Policy { get => _explicitNullValuePolicy; set { _explicitNullValuePolicy = value; AdditionalData?.Remove("policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policy"); else _explicitNullProperties?.Remove("policy"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGeneratedPolicy _explicitNullValuePolicy = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGenerated"/> and sets the default values.
@@ -63,8 +58,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "policyId", n => { PolicyId = n.GetGuidValue(); } },
-                { "policyName", n => { PolicyName = n.GetStringValue(); } },
+                { "policy", n => { Policy = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGeneratedPolicy>(global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGeneratedPolicy.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -74,8 +68,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteGuidValue("policyId", PolicyId);
-            writer.WriteStringValue("policyName", PolicyName);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitScopePolicyDtoGeneratedPolicy>("policy", Policy);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

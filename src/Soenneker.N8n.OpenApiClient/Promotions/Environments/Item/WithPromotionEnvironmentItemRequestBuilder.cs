@@ -76,7 +76,7 @@ namespace Soenneker.N8n.OpenApiClient.Promotions.Environments.Item
         {
         }
         /// <summary>
-        /// **Beta** — breaking changes may still occur without major version bump.Deletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423.Requires the `promotions:manageEnvironments` API key scope.
+        /// **Beta** — breaking changes may still occur without major version bump.Deletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423. While open promotion reviews of a Promote environment hold a linked project, the delete returns 409. Close them first.Requires the `promotions:manageEnvironments` API key scope.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -152,7 +152,7 @@ namespace Soenneker.N8n.OpenApiClient.Promotions.Environments.Item
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.PromotionEnvironmentPublicDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.PromotionEnvironmentPublicDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Beta** — breaking changes may still occur without major version bump.Deletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423.Requires the `promotions:manageEnvironments` API key scope.
+        /// **Beta** — breaking changes may still occur without major version bump.Deletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423. While open promotion reviews of a Promote environment hold a linked project, the delete returns 409. Close them first.Requires the `promotions:manageEnvironments` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

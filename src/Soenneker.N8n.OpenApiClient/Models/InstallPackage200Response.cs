@@ -97,7 +97,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string PackageName { get => _explicitNullValuePackageName; set { _explicitNullValuePackageName = value; AdditionalData?.Remove("packageName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("packageName"); else _explicitNullProperties?.Remove("packageName"); } }
         private string _explicitNullValuePackageName = default!;
 #endif
-        /// <summary>Node types from this package that a node type policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when node type policies are not licensed. An empty nodeTypes list means that no policy blocks a node type from this package.</summary>
+        /// <summary>Node types and credential types from this package that a policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when policies are not licensed. An empty list means that no policy blocks a type of that kind from this package.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictions? PolicyRestrictions { get => _explicitNullValuePolicyRestrictions; set { _explicitNullValuePolicyRestrictions = value; AdditionalData?.Remove("policyRestrictions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyRestrictions"); else _explicitNullProperties?.Remove("policyRestrictions"); } }

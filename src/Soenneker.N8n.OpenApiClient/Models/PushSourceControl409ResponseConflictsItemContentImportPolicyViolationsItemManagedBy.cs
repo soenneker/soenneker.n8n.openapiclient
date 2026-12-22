@@ -5,20 +5,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public enum CreateAiPreferenceRequestScope
+    public enum PushSourceControl409ResponseConflictsItemContentImportPolicyViolationsItemManagedBy
     #pragma warning restore CS1591
     {
-        [EnumMember(Value = "user")]
+        [EnumMember(Value = "n8n")]
         #pragma warning disable CS1591
-        User,
+        N8N,
         #pragma warning restore CS1591
-        [EnumMember(Value = "project")]
+        [EnumMember(Value = "admin")]
         #pragma warning disable CS1591
-        Project,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "instance")]
-        #pragma warning disable CS1591
-        Instance,
+        Admin,
         #pragma warning restore CS1591
     }
 }

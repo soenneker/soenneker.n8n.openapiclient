@@ -23,12 +23,6 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("requireApproval") is { } nullNodeRequireApproval && nullNodeRequireApproval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequireApproval = null;
             if (parseNode.GetChildNode("reviewsEnabled") is null) { _explicitNullValueReviewsEnabled = default!; _explicitNullProperties?.Remove("reviewsEnabled"); }
             else if (parseNode.GetChildNode("reviewsEnabled") is { } nullNodeReviewsEnabled && nullNodeReviewsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReviewsEnabled = null;
-            if (parseNode.GetChildNode("whoCanApply") is null) { _explicitNullValueWhoCanApply = default!; _explicitNullProperties?.Remove("whoCanApply"); }
-            else if (parseNode.GetChildNode("whoCanApply") is { } nullNodeWhoCanApply && nullNodeWhoCanApply.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WhoCanApply = null;
-            if (parseNode.GetChildNode("whoCanApprove") is null) { _explicitNullValueWhoCanApprove = default!; _explicitNullProperties?.Remove("whoCanApprove"); }
-            else if (parseNode.GetChildNode("whoCanApprove") is { } nullNodeWhoCanApprove && nullNodeWhoCanApprove.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WhoCanApprove = null;
-            if (parseNode.GetChildNode("whoCanPromote") is null) { _explicitNullValueWhoCanPromote = default!; _explicitNullProperties?.Remove("whoCanPromote"); }
-            else if (parseNode.GetChildNode("whoCanPromote") is { } nullNodeWhoCanPromote && nullNodeWhoCanPromote.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WhoCanPromote = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -42,15 +36,6 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>Whether promotion reviews are on. `false`: every promote pushes to the base branch, whatever the Promote environment and `requireApproval` say. The default is `true`.</summary>
         public bool? ReviewsEnabled { get => _explicitNullValueReviewsEnabled; set { _explicitNullValueReviewsEnabled = value; AdditionalData?.Remove("reviewsEnabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reviewsEnabled"); else _explicitNullProperties?.Remove("reviewsEnabled"); } }
         private bool? _explicitNullValueReviewsEnabled = default!;
-        /// <summary>Who can apply changes into a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.</summary>
-        public global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply? WhoCanApply { get => _explicitNullValueWhoCanApply; set { _explicitNullValueWhoCanApply = value; AdditionalData?.Remove("whoCanApply"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("whoCanApply"); else _explicitNullProperties?.Remove("whoCanApply"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply? _explicitNullValueWhoCanApply = default!;
-        /// <summary>Who can see and approve the promotion reviews of a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.</summary>
-        public global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApprove? WhoCanApprove { get => _explicitNullValueWhoCanApprove; set { _explicitNullValueWhoCanApprove = value; AdditionalData?.Remove("whoCanApprove"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("whoCanApprove"); else _explicitNullProperties?.Remove("whoCanApprove"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApprove? _explicitNullValueWhoCanApprove = default!;
-        /// <summary>Who can promote a project and see its promotion reviews. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.</summary>
-        public global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanPromote? WhoCanPromote { get => _explicitNullValueWhoCanPromote; set { _explicitNullValueWhoCanPromote = value; AdditionalData?.Remove("whoCanPromote"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("whoCanPromote"); else _explicitNullProperties?.Remove("whoCanPromote"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanPromote? _explicitNullValueWhoCanPromote = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGenerated"/> and sets the default values.
         /// </summary>
@@ -74,14 +59,11 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>
             {
                 { "projectEnvironments", n => { ProjectEnvironments = n.GetBoolValue(); } },
                 { "requireApproval", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequireApproval = default; _explicitNullProperties?.Remove("requireApproval"); AdditionalData["requireApproval"] = unknown; } else { RequireApproval = parsed; AdditionalData.Remove("requireApproval"); } } },
                 { "reviewsEnabled", n => { ReviewsEnabled = n.GetBoolValue(); } },
-                { "whoCanApply", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhoCanApply = default; _explicitNullProperties?.Remove("whoCanApply"); AdditionalData["whoCanApply"] = unknown; } else { WhoCanApply = parsed; AdditionalData.Remove("whoCanApply"); } } },
-                { "whoCanApprove", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApprove>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhoCanApprove = default; _explicitNullProperties?.Remove("whoCanApprove"); AdditionalData["whoCanApprove"] = unknown; } else { WhoCanApprove = parsed; AdditionalData.Remove("whoCanApprove"); } } },
-                { "whoCanPromote", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanPromote>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueWhoCanPromote = default; _explicitNullProperties?.Remove("whoCanPromote"); AdditionalData["whoCanPromote"] = unknown; } else { WhoCanPromote = parsed; AdditionalData.Remove("whoCanPromote"); } } },
             };
         }
         /// <summary>
@@ -94,9 +76,6 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteBoolValue("projectEnvironments", ProjectEnvironments);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedRequireApproval>("requireApproval", RequireApproval);
             writer.WriteBoolValue("reviewsEnabled", ReviewsEnabled);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApply>("whoCanApply", WhoCanApply);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanApprove>("whoCanApprove", WhoCanApprove);
-            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PromotionSettingsPublicDtoGeneratedWhoCanPromote>("whoCanPromote", WhoCanPromote);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -30,10 +30,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>instance: blocked on the instance by default. projects: allowed on the instance, but blocked in one or more projects.</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsNodeTypesItemBlockedOn? BlockedOn { get => _explicitNullValueBlockedOn; set { _explicitNullValueBlockedOn = value; AdditionalData?.Remove("blockedOn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("blockedOn"); else _explicitNullProperties?.Remove("blockedOn"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.InstallPackage200ResponsePolicyRestrictionsNodeTypesItemBlockedOn? _explicitNullValueBlockedOn = default!;
-        /// <summary>Whether a project can allow this node type. True when an instance policy blocks the node type unless a project allows it.</summary>
+        /// <summary>Whether a project can allow this type. True when an instance policy blocks the type unless a project allows it.</summary>
         public bool? OptInAvailable { get => _explicitNullValueOptInAvailable; set { _explicitNullValueOptInAvailable = value; AdditionalData?.Remove("optInAvailable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("optInAvailable"); else _explicitNullProperties?.Remove("optInAvailable"); } }
         private bool? _explicitNullValueOptInAvailable = default!;
-        /// <summary>Full node type name, such as n8n-nodes-example.exampleNode.</summary>
+        /// <summary>Full type name: a node type such as n8n-nodes-example.exampleNode, or a credential type such as exampleApi.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }

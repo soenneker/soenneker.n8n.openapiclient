@@ -47,7 +47,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies
         {
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the named execution limit policies, sorted by name, with the number of projects that have each policy.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the named execution limit policies, sorted by name. Each policy has `projectCount`, the number of team projects that have it, and `scopes`, the scopes that use it.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ListExecutionLimitPolicies200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -72,7 +72,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.ListExecutionLimitPolicies200Response>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.ListExecutionLimitPolicies200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Creates a named policy with no projects. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Creates a named policy with no projects and no scopes, so `projectCount` is 0 and `scopes` is empty. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated"/></returns>
         /// <param name="body">The request body</param>
@@ -99,7 +99,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the named execution limit policies, sorted by name, with the number of projects that have each policy.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the named execution limit policies, sorted by name. Each policy has `projectCount`, the number of team projects that have it, and `scopes`, the scopes that use it.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -118,7 +118,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies
             return requestInfo;
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Creates a named policy with no projects. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Creates a named policy with no projects and no scopes, so `projectCount` is 0 and `scopes` is empty. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -149,7 +149,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies
             return new global::Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.PoliciesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the named execution limit policies, sorted by name, with the number of projects that have each policy.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the named execution limit policies, sorted by name. Each policy has `projectCount`, the number of team projects that have it, and `scopes`, the scopes that use it.Requires the `executionLimit:read` API key scope.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PoliciesRequestBuilderGetQueryParameters 

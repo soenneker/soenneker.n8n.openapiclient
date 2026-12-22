@@ -21,7 +21,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("policyId") is { } nullNodePolicyId && nullNodePolicyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PolicyId = null;
         }
 
-        /// <summary>The ID of a named policy, or null to remove the policy of the scope.</summary>
+        /// <summary>The ID of a named policy.</summary>
         public Guid? PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyId"); else _explicitNullProperties?.Remove("policyId"); } }
         private Guid? _explicitNullValuePolicyId = default!;
         /// <summary>

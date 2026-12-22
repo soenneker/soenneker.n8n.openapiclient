@@ -12,7 +12,7 @@
       "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
     },
     "version": "1.1.1",
-    "x-n8n-version": "3.7.4"
+    "x-n8n-version": "3.8.0"
   },
   "servers": [
     {
@@ -904,6 +904,7 @@
           {
             "name": "scope",
             "in": "query",
+            "description": "Return only the preferences of this scope",
             "schema": {
               "$ref": "#/components/schemas/ListAiPreferencesScopeParameter"
             }
@@ -911,10 +912,12 @@
           {
             "name": "projectId",
             "in": "query",
+            "description": "Return only the preferences of this project. Use it with no scope or with the \u0060project\u0060 scope.",
             "schema": {
               "maxLength": 36,
               "minLength": 1,
-              "type": "string"
+              "type": "string",
+              "description": "Return only the preferences of this project. Use it with no scope or with the \u0060project\u0060 scope."
             }
           }
         ],
@@ -1031,7 +1034,7 @@
           {
             "name": "aiPreferenceId",
             "in": "path",
-            "description": "The ID of the AI preference.",
+            "description": "The ID of the AI preference",
             "required": true,
             "schema": {
               "type": "string",
@@ -1076,7 +1079,7 @@
           {
             "name": "aiPreferenceId",
             "in": "path",
-            "description": "The ID of the AI preference.",
+            "description": "The ID of the AI preference",
             "required": true,
             "schema": {
               "type": "string",
@@ -1140,7 +1143,7 @@
           {
             "name": "aiPreferenceId",
             "in": "path",
-            "description": "The ID of the AI preference.",
+            "description": "The ID of the AI preference",
             "required": true,
             "schema": {
               "type": "string",
@@ -2208,7 +2211,7 @@
         "tags": [
           "Credential"
         ],
-        "summary": "Transfer a credential to another project.",
+        "summary": "Transfer a credential to another project",
         "description": "Transfer a credential to another project.\n\nRequires the \u0060credential:move\u0060 API key scope.",
         "operationId": "TransferCredential",
         "parameters": [
@@ -2406,7 +2409,7 @@
           "DataTable"
         ],
         "summary": "List all data tables",
-        "description": "Retrieve a list of all data tables with optional filtering, sorting, and pagination. Each table includes \u0060sizeBytes\u0060, the value the \u0060size\u0060 sort option orders by.\n\nRequires the \u0060dataTable:list\u0060 API key scope.",
+        "description": "Retrieve a list of all data tables with optional filtering, sorting, and pagination. Each table includes \u0060sizeBytes\u0060. The \u0060size\u0060 sort option orders by the disk space of each table. When the data tables are near the storage limit, the disk space can be higher than \u0060sizeBytes\u0060, so the order can differ from the \u0060sizeBytes\u0060 values.\n\nRequires the \u0060dataTable:list\u0060 API key scope.",
         "operationId": "ListDataTables",
         "parameters": [
           {
@@ -3371,7 +3374,7 @@
           {
             "name": "returnData",
             "in": "query",
-            "description": "If true, return the deleted rows. If false, return true on success.",
+            "description": "Whether to return the deleted rows. When this is off, the operation returns true on success.",
             "schema": {
               "$ref": "#/components/schemas/DeleteDataTableRowsReturnDataParameter"
             }
@@ -3379,7 +3382,7 @@
           {
             "name": "dryRun",
             "in": "query",
-            "description": "If true, preview which rows would be deleted without actually deleting them.",
+            "description": "Whether to preview which rows would be deleted without deleting them",
             "schema": {
               "$ref": "#/components/schemas/DeleteDataTableRowsDryRunParameter"
             }
@@ -3501,7 +3504,7 @@
           {
             "name": "status",
             "in": "query",
-            "description": "Status to filter the test runs by.",
+            "description": "Status to filter the test runs by",
             "schema": {
               "$ref": "#/components/schemas/GetTestRunsStatusParameter"
             }
@@ -3628,7 +3631,7 @@
           {
             "name": "runId",
             "in": "path",
-            "description": "The ID of the test run.",
+            "description": "The ID of the test run",
             "required": true,
             "schema": {
               "type": "string"
@@ -3689,7 +3692,7 @@
           {
             "name": "runId",
             "in": "path",
-            "description": "The ID of the test run.",
+            "description": "The ID of the test run",
             "required": true,
             "schema": {
               "type": "string"
@@ -3750,7 +3753,7 @@
           {
             "name": "runId",
             "in": "path",
-            "description": "The ID of the test run.",
+            "description": "The ID of the test run",
             "required": true,
             "schema": {
               "type": "string"
@@ -3810,7 +3813,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: List the execution limit policies",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the named execution limit policies, sorted by name, with the number of projects that have each policy.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the named execution limit policies, sorted by name. Each policy has \u0060projectCount\u0060, the number of team projects that have it, and \u0060scopes\u0060, the scopes that use it.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
         "operationId": "ListExecutionLimitPolicies",
         "parameters": [
           {
@@ -3854,7 +3857,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Create an execution limit policy",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nCreates a named policy with no projects. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nCreates a named policy with no projects and no scopes, so \u0060projectCount\u0060 is 0 and \u0060scopes\u0060 is empty. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
         "operationId": "CreateExecutionLimitPolicy",
         "parameters": [
           {
@@ -3927,7 +3930,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Retrieve an execution limit policy",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns one named policy and the number of projects that have it.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns one named policy, with \u0060projectCount\u0060, the number of team projects that have it, and \u0060scopes\u0060, the scopes that use it. When \u0060scopes\u0060 has \u0060personalProjects\u0060, the policy applies to all personal projects.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
         "operationId": "GetExecutionLimitPolicy",
         "parameters": [
           {
@@ -3975,7 +3978,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Update an execution limit policy",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nChanges the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nChanges the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period. The response has the current \u0060projectCount\u0060 and \u0060scopes\u0060 of the policy.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
         "operationId": "UpdateExecutionLimitPolicy",
         "parameters": [
           {
@@ -4087,7 +4090,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Duplicate an execution limit policy",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nCreates a policy with the period and maximum of this policy and a new name. The copy has no projects.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nCreates a policy with the description, the period, and the maximum of this policy and a new name. The copy has no projects and no scopes, so \u0060projectCount\u0060 is 0 and \u0060scopes\u0060 is empty.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
         "operationId": "DuplicateExecutionLimitPolicy",
         "parameters": [
           {
@@ -4568,7 +4571,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Retrieve the execution limit of a project",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the limit that applies to a project. A team project has \u0060source\u0060 \u0060policy\u0060 (a named policy, with its ID and name), \u0060project\u0060 (its own limits), or \u0060none\u0060. A personal project uses the \u0060personalProjects\u0060 scope policy: \u0060policy\u0060 when that scope has one, otherwise \u0060none\u0060. Returns 404 for an unknown project.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the limit that applies to a project. A team project has \u0060source\u0060 \u0060policy\u0060 (a named policy), \u0060project\u0060 (its own limits), or \u0060none\u0060. \u0060policy\u0060 holds the \u0060id\u0060, \u0060name\u0060, \u0060periodUnit\u0060, and \u0060maxExecutions\u0060 of the limit. When \u0060source\u0060 is \u0060project\u0060, \u0060policy.id\u0060 and \u0060policy.name\u0060 are \u0060null\u0060. When \u0060source\u0060 is \u0060none\u0060, \u0060policy\u0060 is \u0060null\u0060. A personal project uses the \u0060personalProjects\u0060 scope policy: \u0060source\u0060 is \u0060policy\u0060 when that scope has one, otherwise \u0060none\u0060. Returns 404 for an unknown project.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
         "operationId": "GetProjectExecutionLimit",
         "parameters": [
           {
@@ -4615,7 +4618,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Set the execution limit of a project",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nSets where the limit of a team project comes from. \u0060source: project\u0060 sets limits for this project only. \u0060source: policy\u0060 gives the project a named policy. Either one replaces what the project had, and the last write wins. Limits set with \u0060source: project\u0060 cannot be above the instance limit when the project period fits in the instance period. A \u0060GET\u0060 response is not a valid \u0060PUT\u0060 body. A personal project is rejected with 400.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nSets where the limit of a team project comes from. \u0060source: project\u0060 sets limits for this project only. \u0060source: policy\u0060 gives the project a named policy. Either one replaces what the project had, and the last write wins. Returns the limit of the project in the same shape as \u0060GET\u0060. Limits set with \u0060source: project\u0060 cannot be above the instance limit when the project period fits in the instance period. A \u0060GET\u0060 response is not a valid \u0060PUT\u0060 body. A personal project is rejected with 400.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
         "operationId": "PutProjectExecutionLimit",
         "parameters": [
           {
@@ -4723,7 +4726,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Retrieve the execution limit policy of a scope",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the ID and name of the named policy of the scope. When the scope has no policy, both values are \u0060null\u0060. Supported scopes are \u0060newProjects\u0060 and \u0060personalProjects\u0060. Another scope returns 400.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nReturns the named policy of the scope in \u0060policy\u0060, with its \u0060id\u0060, \u0060name\u0060, \u0060description\u0060, \u0060periodUnit\u0060, and \u0060maxExecutions\u0060. When the scope has no policy, \u0060policy\u0060 is \u0060null\u0060. Supported scopes are \u0060newProjects\u0060 and \u0060personalProjects\u0060. Another scope returns 400.\n\nRequires the \u0060executionLimit:read\u0060 API key scope.",
         "operationId": "GetExecutionLimitScopePolicy",
         "parameters": [
           {
@@ -4770,7 +4773,7 @@
           "ExecutionLimits"
         ],
         "summary": "Preview: Replace the execution limit policy of a scope",
-        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nGives the scope a named policy, or removes its policy when \u0060policyId\u0060 is \u0060null\u0060. Each new team project gets the policy of the \u0060newProjects\u0060 scope, while existing team projects keep their policy. Every personal project uses the policy of the \u0060personalProjects\u0060 scope, with each personal project counting its own executions. Supported scopes are \u0060newProjects\u0060 and \u0060personalProjects\u0060. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A \u0060GET\u0060 response is not a valid \u0060PUT\u0060 body: send \u0060policyId\u0060 only. The \u0060defaultProjectMaxExecutions\u0060 of the instance execution limit is a different setting, and this route does not change it.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nGives the scope a named policy. To remove the policy of the scope, use \u0060DELETE\u0060. Returns the policy of the scope in the same shape as \u0060GET\u0060. Each new team project gets the policy of the \u0060newProjects\u0060 scope, while existing team projects keep their policy. Every personal project uses the policy of the \u0060personalProjects\u0060 scope, with each personal project counting its own executions. Supported scopes are \u0060newProjects\u0060 and \u0060personalProjects\u0060. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A \u0060GET\u0060 response is not a valid \u0060PUT\u0060 body: send \u0060policyId\u0060 only.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
         "operationId": "PutExecutionLimitScopePolicy",
         "parameters": [
           {
@@ -4818,6 +4821,46 @@
           },
           "415": {
             "$ref": "#/components/responses/unsupportedMediaType"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "executionLimit:update"
+      },
+      "delete": {
+        "tags": [
+          "ExecutionLimits"
+        ],
+        "summary": "Preview: Remove the execution limit policy of a scope",
+        "description": "**Preview** \u2014 breaking changes may still occur without major version bump.\n\nRemoves the named policy of the scope. When you remove the policy of the \u0060newProjects\u0060 scope, new team projects get no policy, and existing team projects keep their policy. When you remove the policy of the \u0060personalProjects\u0060 scope, personal projects have no limit of their own. When the scope has no policy, returns 204 and changes nothing. Supported scopes are \u0060newProjects\u0060 and \u0060personalProjects\u0060. Another scope returns 400.\n\nRequires the \u0060executionLimit:update\u0060 API key scope.",
+        "operationId": "DeleteExecutionLimitScopePolicy",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "path",
+            "description": "The scope of the policy. \u0060newProjects\u0060 holds the policy of new team projects. \u0060personalProjects\u0060 holds the policy of all personal projects.",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/DeleteExecutionLimitScopePolicyScopeParameter"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Operation successful."
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
           },
           "429": {
             "$ref": "#/components/responses/tooManyRequests"
@@ -5384,7 +5427,7 @@
           {
             "name": "projectId",
             "in": "path",
-            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project.",
+            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project",
             "required": true,
             "schema": {
               "type": "string"
@@ -5413,7 +5456,7 @@
           {
             "name": "sortBy",
             "in": "query",
-            "description": "Sort order for results.",
+            "description": "Sort order for results",
             "schema": {
               "$ref": "#/components/schemas/ListFoldersSortByParameter"
             }
@@ -5480,7 +5523,7 @@
           {
             "name": "projectId",
             "in": "path",
-            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project.",
+            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project",
             "required": true,
             "schema": {
               "type": "string"
@@ -5559,7 +5602,7 @@
           {
             "name": "projectId",
             "in": "path",
-            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project.",
+            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project",
             "required": true,
             "schema": {
               "type": "string"
@@ -5568,7 +5611,7 @@
           {
             "name": "folderId",
             "in": "path",
-            "description": "The ID of the folder.",
+            "description": "The ID of the folder",
             "required": true,
             "schema": {
               "type": "string"
@@ -5612,7 +5655,7 @@
           {
             "name": "projectId",
             "in": "path",
-            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project.",
+            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project",
             "required": true,
             "schema": {
               "type": "string"
@@ -5621,7 +5664,7 @@
           {
             "name": "folderId",
             "in": "path",
-            "description": "The ID of the folder.",
+            "description": "The ID of the folder",
             "required": true,
             "schema": {
               "type": "string"
@@ -5681,7 +5724,7 @@
           {
             "name": "projectId",
             "in": "path",
-            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project.",
+            "description": "The ID of the project, or \u0060personal\u0060 for the calling user\u0027s own personal project",
             "required": true,
             "schema": {
               "type": "string"
@@ -5690,7 +5733,7 @@
           {
             "name": "folderId",
             "in": "path",
-            "description": "The ID of the folder.",
+            "description": "The ID of the folder",
             "required": true,
             "schema": {
               "type": "string"
@@ -5699,12 +5742,12 @@
           {
             "name": "transferToFolderId",
             "in": "query",
-            "description": "Optional target folder ID to move workflows and sub-folders into before deleting.",
+            "description": "Optional target folder ID to move workflows and sub-folders into before deleting",
             "schema": {
               "maxLength": 36,
               "minLength": 1,
               "type": "string",
-              "description": "Optional target folder ID to move workflows and sub-folders into before deleting."
+              "description": "Optional target folder ID to move workflows and sub-folders into before deleting"
             }
           }
         ],
@@ -6483,7 +6526,7 @@
           "N8nPackage"
         ],
         "summary": "Beta: Export agents, workflows, Skills, folders, projects, or Preferences as an n8n package",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nExport agents, workflows, and folders, or whole projects, as a gzipped tar\narchive (.n8np). Provide \u0060agentIds\u0060/\u0060workflowIds\u0060/\u0060folderIds\u0060, or \u0060projectIds\u0060.\nDo not combine these two groups. Each exported folder includes its nested\nfolders. Whole projects include their agents when the agents module is enabled.\nExplicit agent selections require the agents module. Empty projects export\nproject metadata only. \u0060versionPolicy\u0060 selects the version for both agents and\nworkflows and defaults to \u0060latest\u0060. \u0060dependencyPolicy\u0060 applies to both entity\ntypes and defaults to \u0060fail\u0060 when a required definition is absent from the\npackage. The response is streamed as \u0060application/gzip\u0060 with a \u0060Content-Disposition\u0060\nattachment header. Requires the n8n Packages feature to be licensed.\n\nAPI key scopes: \u0060agent:export\u0060 is required for explicitly selected agents.\n\u0060workflow:export\u0060 is required for explicitly selected workflows or folders.\n\u0060project:export\u0060 is sufficient for whole-project exports, including their\nagents and workflows. Included dependencies need no additional API key scope.\nThe caller\u0027s project permissions apply to all included entities. When\n\u0060includeVariableValues\u0060 is true (the default) and exported entities reference\nvariables, \u0060variable:list\u0060 is also required. Exports that reference no variables\ndo not need it.\n\nAgent definitions include referenced skills, custom tools, and schedules.\nKnowledge base files and runtime data are excluded.\n\nSelect Preferences with \u0060preferenceIds\u0060, or include project Preferences with \u0060includePreferences=true\u0060. Personal Preferences require explicit IDs and must belong to the caller. Project Preferences can belong to team or personal projects. Preference export also needs \u0060aiPreference:export\u0060. Packages with Preferences use format 2 and require a destination that supports this format. Older readers reject them. Packages without Preferences or explicit Skill selections keep format 1.\nUse \u0060skillIds\u0060 for selected project or instance Skills. Use \u0060includeSkills\u0060 with \u0060projectIds\u0060 to include all project Skills. These options require \u0060skill:export\u0060. Skills always export their latest saved content, frontmatter, and supported reference files. Source connections and credentials do not travel. Explicit selection uses package format 2. Older destinations reject that format.\n\nRequires one of these API key scopes: \u0060project:export\u0060, \u0060workflow:export\u0060, \u0060agent:export\u0060, \u0060aiPreference:export\u0060, \u0060skill:export\u0060.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nExport agents, workflows, and folders, or whole projects, as a gzipped tar\narchive (.n8np). Provide \u0060agentIds\u0060/\u0060workflowIds\u0060/\u0060folderIds\u0060, or \u0060projectIds\u0060.\nDo not combine these two groups. Each exported folder includes its nested\nfolders. Whole projects include their agents when the agents module is enabled.\nExplicit agent selections require the agents module. Empty projects export\nproject metadata only. \u0060versionPolicy\u0060 selects the version for both agents and\nworkflows and defaults to \u0060latest\u0060. \u0060dependencyPolicy\u0060 applies to both entity\ntypes and defaults to \u0060fail\u0060 when a required definition is absent from the\npackage. The response is streamed as \u0060application/gzip\u0060 with a \u0060Content-Disposition\u0060\nattachment header. Requires the n8n Packages feature to be licensed.\n\nAPI key scopes: \u0060agent:export\u0060 is required for explicitly selected agents.\n\u0060workflow:export\u0060 is required for explicitly selected workflows or folders.\n\u0060project:export\u0060 is sufficient for whole-project exports, including their\nagents and workflows. Included dependencies need no additional API key scope.\nThe caller\u0027s project permissions apply to all included entities. When\n\u0060includeVariableValues\u0060 is true (the default) and exported entities reference\nvariables, \u0060variable:list\u0060 is also required. Exports that reference no variables\ndo not need it.\n\nAgent definitions include referenced skills, custom tools, and schedules.\nKnowledge base files and runtime data are excluded.\n\nSelect Preferences with \u0060preferenceIds\u0060, or include project Preferences with \u0060includePreferences=true\u0060. Personal Preferences require explicit IDs and must belong to the caller. Project Preferences can belong to team or personal projects. Preference export also needs \u0060aiPreference:export\u0060. Packages with Preferences or a Skill selection use format 2, also when the selection finds no Skills. They require a destination that supports this format. Older readers reject them. Other packages keep format 1.\nUse \u0060skillIds\u0060 for selected project or instance Skills. Use \u0060includeSkills\u0060 with \u0060projectIds\u0060 to include all project Skills. These options require \u0060skill:export\u0060. Skills always export their latest saved content, frontmatter, and supported reference files. Synced Skills use saved content without contacting the source. Source connections, credentials, and pending updates do not travel.\n\nRequires one of these API key scopes: \u0060project:export\u0060, \u0060workflow:export\u0060, \u0060agent:export\u0060, \u0060aiPreference:export\u0060, \u0060skill:export\u0060.",
         "operationId": "ExportPackage",
         "parameters": [
           {
@@ -7613,7 +7656,7 @@
           {
             "name": "userId",
             "in": "path",
-            "description": "The ID of the user.",
+            "description": "The ID of the user",
             "required": true,
             "schema": {
               "type": "string"
@@ -7675,7 +7718,7 @@
           {
             "name": "userId",
             "in": "path",
-            "description": "The ID of the user.",
+            "description": "The ID of the user",
             "required": true,
             "schema": {
               "type": "string"
@@ -7708,7 +7751,7 @@
           "Promotions"
         ],
         "summary": "Beta: Get the promotion settings",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Instance owners and admins can always promote, approve, and apply.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns whether promotion reviews are on, whether every promote needs a review, and whether project environments are on. Instance owners and admins can always approve. Project admins and project editors can promote and apply in their own projects, and approve the reviews of their projects in which they made no promotion run.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "GetPromotionSettings",
         "responses": {
           "200": {
@@ -7741,7 +7784,7 @@
           "Promotions"
         ],
         "summary": "Beta: Update the promotion settings",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nChanges who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Send only the settings to change. A setting that you leave out keeps its value. Each who-can setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes. When reviewsEnabled is false, every promote pushes to the base branch, whatever the Promote environment and requireApproval say. When reviewsEnabled is true and requireApproval is alwaysRequired, every promote with a gitlab provider pushes a new branch and opens a merge request. A git provider has no reviews, so each Promote environment keeps its own setting. To turn project environments off, delete the project environments first. Otherwise the request returns 409 and saves nothing.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nChanges whether promotion reviews are on, whether every promote needs a review, and whether project environments are on. Send only the settings to change. A setting that you leave out keeps its value. When reviewsEnabled is false, every promote pushes to the base branch, whatever the Promote environment and requireApproval say. When reviewsEnabled is true and requireApproval is alwaysRequired, every promote with a gitlab provider pushes a new branch and opens a merge request. A git provider has no reviews, so each Promote environment keeps its own setting. To turn project environments off, delete the project environments first. Otherwise the request returns 409 and saves nothing.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "UpdatePromotionSettings",
         "requestBody": {
           "content": {
@@ -8477,7 +8520,7 @@
           "Promotions"
         ],
         "summary": "Beta: Delete a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nDeletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nDeletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423. While open promotion reviews of a Promote environment hold a linked project, the delete returns 409. Close them first.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "DeletePromotionEnvironment",
         "parameters": [
           {
@@ -8503,6 +8546,9 @@
           },
           "404": {
             "$ref": "#/components/responses/notFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/conflict"
           },
           "423": {
             "$ref": "#/components/responses/locked"
@@ -8691,7 +8737,7 @@
           "Promotions"
         ],
         "summary": "Beta: List package projects that are missing on this instance",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReads the package at the Apply branch tip and returns its team projects whose IDs do not exist on this instance. Projects are matched by ID, not by name. An ID that a personal project uses counts as existing. Create each project with \u0060POST /projects\u0060, using the returned id, name, icon, description, and customTelemetryTags. The new project is empty, and the caller becomes its project admin. Then use the project Apply flow to apply its resources. An empty \u0060data\u0060 means that no setup is needed. \u0060git\u0060 is null when the branch has no package yet. Requires an Apply environment with instance scope.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReads the package at the Apply branch tip and returns its team projects whose IDs do not exist on this instance. Projects are matched by ID, not by name. An ID that a personal project uses counts as existing. Create each project with \u0060POST /projects\u0060, using the returned id, name, icon, description, and customTelemetryTags. The new project is empty, and the caller becomes its project admin. For a project Apply environment, link the new project with \u0060POST /promotions/environments/{promotionEnvironmentId}/projects/{projectId}\u0060. Then use the project Apply flow to apply its resources. An empty \u0060data\u0060 means that no setup is needed. \u0060git\u0060 is null when the branch has no package yet. Requires an Apply environment.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
         "operationId": "GetPromotionEnvironmentMissingProjects",
         "parameters": [
           {
@@ -8741,13 +8787,69 @@
         "x-required-scope": "promotions:readEnvironments"
       }
     },
+    "/promotions/environments/{promotionEnvironmentId}/apply/package-projects": {
+      "get": {
+        "tags": [
+          "Promotions"
+        ],
+        "summary": "Beta: List the team projects in the package of an Apply environment",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReads the package at the Apply branch tip and returns its team projects. \u0060missing\u0060 is true when no project on this instance has the ID of the project. A project Apply environment can link a project only when its package holds exactly one project. Link it with \u0060POST /promotions/environments/{promotionEnvironmentId}/projects/{projectId}\u0060. When \u0060missing\u0060 is true, create the project with \u0060POST /projects\u0060 first. \u0060git\u0060 is null when the branch has no package yet. Requires an Apply environment.\n\nRequires the \u0060promotions:readEnvironments\u0060 API key scope.",
+        "operationId": "GetPromotionEnvironmentApplyPackageProjects",
+        "parameters": [
+          {
+            "name": "promotionEnvironmentId",
+            "in": "path",
+            "description": "The ID of the promotion environment.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operation successful.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetPromotionEnvironmentApplyPackageProjects200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/badRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/notFound"
+          },
+          "423": {
+            "$ref": "#/components/responses/locked"
+          },
+          "429": {
+            "$ref": "#/components/responses/tooManyRequests"
+          },
+          "503": {
+            "$ref": "#/components/responses/serviceUnavailable"
+          }
+        },
+        "x-required-scope": "promotions:readEnvironments"
+      }
+    },
     "/promotions/environments/{promotionEnvironmentId}/projects/{projectId}": {
       "post": {
         "tags": [
           "Promotions"
         ],
         "summary": "Beta: Link a project to a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLinks a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment. A link to a Promote environment first removes the project from the repository of the instance Promote environment, when that repository holds the project. n8n commits the removal to the base branch and pushes it. This commit does not use a promotion branch (\u0060createBranchOnPromotion\u0060) and does not wait for an approval. Another operation on the instance Promote environment returns 423. The provider credentials need push access to the base branch of the instance Promote environment. When the Git host rejects the push, for example on a protected branch, the link fails with 400 and nothing is saved. Other Git errors are those of a Promote (400 or 503).\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nLinks a team project to a project-scoped environment. A project can have one environment for each direction. A new link needs an environment without a linked project, else it returns 409. A direction without a project environment uses the default environment. Another operation on the environment returns 423. When n8n cannot check the lock, the link returns 503. A link to an Apply environment reads the Apply branch of its repository. The repository must hold this project and no other project, else the link fails with 400. Another operation on the default Apply environment returns 423. A link to an Apply environment writes nothing to Git. A link to a Promote environment first removes the project from the repository of the default Promote environment, when that repository holds the project. n8n commits the removal to the base branch and pushes it. This commit does not use a promotion branch (\u0060createBranchOnPromotion\u0060) and does not wait for an approval. Another operation on the default Promote environment returns 423. The provider credentials need push access to the base branch of the default Promote environment. When the Git host rejects the push, for example on a protected branch, the link fails with 400 and nothing is saved. Other Git errors are those of a Promote (400 or 503). Open promotion reviews of the default Promote environment that hold the project return 409. Close them first. When n8n pushed the commit but did not save the link, the request returns 503 or 500 and the message says so. Send the request again.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "AddProjectToPromotionEnvironment",
         "parameters": [
           {
@@ -8808,6 +8910,9 @@
           "429": {
             "$ref": "#/components/responses/tooManyRequests"
           },
+          "500": {
+            "$ref": "#/components/responses/internalServerError"
+          },
           "503": {
             "$ref": "#/components/responses/serviceUnavailable"
           }
@@ -8819,7 +8924,7 @@
           "Promotions"
         ],
         "summary": "Beta: Unlink a project from a promotion environment",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nUnlinks a team project from a project-scoped environment. The project then uses the default environment of that direction. The unlink changes nothing in Git, and the repository of the project environment keeps its last content. A project that is not linked returns 204. While project environments are off, the request returns 403. Without \u0060project:update\u0060 on the project, the request returns 403. When the project is linked to another environment of that direction, the request returns 409. Open promotion reviews of a Promote environment that hold the project return 409. Close them first. For a Promote unlink, another operation on the project environment returns 423.\n\nRequires the \u0060promotions:manageEnvironments\u0060 API key scope.",
         "operationId": "RemoveProjectFromPromotionEnvironment",
         "parameters": [
           {
@@ -8857,6 +8962,9 @@
           },
           "409": {
             "$ref": "#/components/responses/conflict"
+          },
+          "423": {
+            "$ref": "#/components/responses/locked"
           },
           "429": {
             "$ref": "#/components/responses/tooManyRequests"
@@ -9215,7 +9323,7 @@
           "Promotions"
         ],
         "summary": "Beta: Read the content of resources in the whole-instance Apply preview",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the content before and after the change for up to 50 resources of the whole-instance Apply preview. Send the \u0060commitSha\u0060 and the resource \u0060key\u0060 values from the preview. The branch side is read at that commit. The instance side is read now, so a \u0060revision\u0060 that differs from the preview means the resource changed after the preview. A data table that a deleted project owns but no workflow uses has its current content as \u0060before\u0060. \u0060missingKeys\u0060 lists requested resources that neither side holds anymore, and such credentials and variables, which have no content to show. Credential content holds expressions only. Variable values are left out, and \u0060valueHidden\u0060 is true, unless the user has the variable:list scope.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the content before and after the change for up to 50 resources of the whole-instance Apply preview. Send the \u0060commitSha\u0060 and the resource \u0060key\u0060 values from the preview. The branch side is read at that commit. The instance side is read now, so a \u0060revision\u0060 that differs from the preview means the resource changed after the preview. A data table that a deleted project owns but no workflow uses has its current content as \u0060before\u0060. \u0060missingKeys\u0060 lists requested resources that neither side holds anymore, such credentials and variables, which have no content to show, and credentials that the user cannot read. Credential content holds expressions only. Variable values are left out, and \u0060valueHidden\u0060 is true, unless the user has the variable:list scope.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
         "operationId": "GetInstanceApplyChangeDetails",
         "parameters": [
           {
@@ -9293,7 +9401,7 @@
           "Promotions"
         ],
         "summary": "Beta: Preview the changes of a project in one direction",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCompares a team project on this instance with the branch of its promotion environment for that direction. For \u0060promote\u0060 the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. A custom project role with the promotions:promote scope can promote its project, whatever the setting says. For \u0060apply\u0060 the preview is what applying the branch changes on this instance, and the key needs the promotions:apply scope. Instance owners and admins can always apply. Project admins and editors can apply into their project when the whoCanApply setting allows their role. A custom project role with the promotions:apply scope can apply into its project, whatever the setting says. \u0060resources\u0060 lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its \u0060key\u0060, \u0060type\u0060, \u0060id\u0060, \u0060change\u0060 and the \u0060parentKey\u0060 of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where \u0060selectable\u0060 is true by \u0060workflowIds\u0060 and \u0060folderIds\u0060; the project itself is always included. \u0060dependencies\u0060 links each workflow to the resources it uses; selecting the workflow sends a dependency when \u0060included\u0060 is true. A deleted promote workflow with \u0060movedToProject\u0060, or an added one with \u0060movedFromProject\u0060, moved between projects; promoting it is refused until it moves back. \u0060blocker\u0060 is set when an open review holds the changes of a Promote. For \u0060promote\u0060, \u0060missingDependencies\u0060 lists the credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that the branch does not hold after the Promote. \u0060warnings\u0060 lists the references to a credential, workflow or variable that does not exist on this instance. The two lists cover the whole project, so use \u0060consumers\u0060 to find the entries of a selection. An entry never gives the owner of the dependency. It gives the project in \u0060project\u0060 only when you can access that project. A Promote of workflows that have an entry in \u0060missingDependencies\u0060 needs confirmMissingDependencies. A warning needs no confirmation. For \u0060apply\u0060, \u0060check\u0060 lists what blocks the Apply. \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that a workflow of the project on the branch uses and that is not usable on this instance after the Apply. The list covers every workflow of the project on the branch, so use \u0060consumers\u0060 to find the entries of a selection. An entry with \u0060condition\u0060 depends on the selection: it holds only when the selection includes (\u0060target-selected\u0060) or does not include (\u0060target-not-selected\u0060) the workflow with the \u0060id\u0060 of the entry. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). \u0060revision\u0060 identifies this preview: send it as expectedPreviewRevision with Promote or Apply. \u0060commitSha\u0060 is the commit the preview was read from.\n\nRequires one of these API key scopes: \u0060promotions:promote\u0060, \u0060promotions:apply\u0060.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nCompares a team project on this instance with the branch of its promotion environment for that direction. For \u0060promote\u0060 the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project. A custom project role with the promotions:promote scope can promote its project. For \u0060apply\u0060 the preview is what applying the branch changes on this instance, and the key needs the promotions:apply scope. Instance owners and admins can always apply. Project admins and editors can apply into their project. A custom project role with the promotions:apply scope can apply into its project. \u0060resources\u0060 lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its \u0060key\u0060, \u0060type\u0060, \u0060id\u0060, \u0060change\u0060 and the \u0060parentKey\u0060 of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where \u0060selectable\u0060 is true by \u0060workflowIds\u0060 and \u0060folderIds\u0060; the project itself is always included. \u0060dependencies\u0060 links each workflow to the resources it uses; selecting the workflow sends a dependency when \u0060included\u0060 is true. A deleted promote workflow with \u0060movedToProject\u0060, or an added one with \u0060movedFromProject\u0060, moved between projects; promoting it is refused until it moves back. \u0060blocker\u0060 is set when an open review holds the changes of a Promote. For \u0060promote\u0060, \u0060missingDependencies\u0060 lists the credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that the branch does not hold after the Promote. \u0060warnings\u0060 lists the references to a credential, workflow or variable that does not exist on this instance. The two lists cover the whole project, so use \u0060consumers\u0060 to find the entries of a selection. An entry never gives the owner of the dependency. It gives the project in \u0060project\u0060 only when you can access that project. A Promote of workflows that have an entry in \u0060missingDependencies\u0060 needs confirmMissingDependencies. A warning needs no confirmation. For \u0060apply\u0060, \u0060check\u0060 lists what blocks the Apply. \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that a workflow of the project on the branch uses and that is not usable on this instance after the Apply. The list covers every workflow of the project on the branch, so use \u0060consumers\u0060 to find the entries of a selection. An entry with \u0060condition\u0060 depends on the selection: it holds only when the selection includes (\u0060target-selected\u0060) or does not include (\u0060target-not-selected\u0060) the workflow with the \u0060id\u0060 of the entry. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). \u0060revision\u0060 identifies this preview: send it as expectedPreviewRevision with Promote or Apply. \u0060commitSha\u0060 is the commit the preview was read from.\n\nRequires one of these API key scopes: \u0060promotions:promote\u0060, \u0060promotions:apply\u0060.",
         "operationId": "GetPromotionChanges",
         "parameters": [
           {
@@ -9446,7 +9554,7 @@
           "Promotions"
         ],
         "summary": "Beta: Promote a selection of a project\u0027s workflows and folders",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nPromotes a chosen set of a team project\u0027s workflows and folders to the branch of the project\u0027s Promote environment. The project\u0027s own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with \u0027Nothing to promote\u0027 means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project\u0027s change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status \u0060preview-changed\u0060 means the project on this instance or its branch changed since that review, and nothing was pushed. Promote does not write a credential of another project, or of a personal project, to the branch. A credential, sub-workflow or error workflow that a selected workflow uses is a missing dependency when a personal project owns it, or when another team project owns it and the branch does not hold it. When the selection has missing dependencies, send confirmMissingDependencies to promote without them. Without it, status \u0060missing-dependencies\u0060 returns them in \u0060missingDependencies\u0060, and nothing is pushed. With expectedPreviewRevision, the confirmation covers exactly the lists of the reviewed preview. Status \u0060promoted\u0060 includes counts and git, and lists the confirmed entries in \u0060missingDependencies\u0060. Inspect status before reading counts. When the requireApproval setting is alwaysRequired, the push always goes to a new branch, whatever the environment setting is. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. A custom project role with the promotions:promote scope can promote its project, whatever the setting says. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nPromotes a chosen set of a team project\u0027s workflows and folders to the branch of the project\u0027s Promote environment. The project\u0027s own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with \u0027Nothing to promote\u0027 means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project\u0027s change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status \u0060preview-changed\u0060 means the project on this instance or its branch changed since that review, and nothing was pushed. Promote does not write a credential of another project, or of a personal project, to the branch. A credential, sub-workflow or error workflow that a selected workflow uses is a missing dependency when a personal project owns it, or when another team project owns it and the branch does not hold it. When the selection has missing dependencies, send confirmMissingDependencies to promote without them. Without it, status \u0060missing-dependencies\u0060 returns them in \u0060missingDependencies\u0060, and nothing is pushed. With expectedPreviewRevision, the confirmation covers exactly the lists of the reviewed preview. Status \u0060promoted\u0060 includes counts and git, and lists the confirmed entries in \u0060missingDependencies\u0060. Inspect status before reading counts. When the requireApproval setting is alwaysRequired, the push always goes to a new branch, whatever the environment setting is. Instance owners and admins can always promote. Project admins and editors can promote their project. A custom project role with the promotions:promote scope can promote its project. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:promote\u0060 API key scope.",
         "operationId": "PromoteProjectSelection",
         "parameters": [
           {
@@ -9522,7 +9630,7 @@
           "Promotions"
         ],
         "summary": "Beta: Apply a selection of a project\u0027s workflows and folders",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nApplies selected changes from the project\u0027s Apply branch. The project\u0027s name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status \u0060source-changed\u0060 means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status \u0060preview-changed\u0060 means this instance changed since that review and nothing was imported. Status \u0060blocked\u0060 returns the blockers before import writes: bindings that need setup, conflicts with this instance, and missing dependencies (an entry of \u0060check.missingDependencies\u0060 with \u0060blocking: true\u0060, or an entry with \u0060blocking: false\u0060 that Continue did not confirm). \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). Resolve an entry with \u0060blocking: true\u0060 before you apply again. To apply without an entry with \u0060blocking: false\u0060, send \u0060confirmMissingDependencies: true\u0060 with Continue. Apply never creates a credential of another project. The workflow keeps its reference to the credential. Apply cannot move a selected workflow or a folder of this project between projects. It returns a \u0060moved\u0060 conflict in \u0060blocked\u0060 with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status \u0060applied\u0060 includes counts, warnings and \u0060missingDependencies\u0060: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Instance owners and admins can always apply. Project admins and editors can apply into their project when the whoCanApply setting allows their role. A custom project role with the promotions:apply scope can apply into its project, whatever the setting says. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nApplies selected changes from the project\u0027s Apply branch. The project\u0027s name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status \u0060source-changed\u0060 means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status \u0060preview-changed\u0060 means this instance changed since that review and nothing was imported. Status \u0060blocked\u0060 returns the blockers before import writes: bindings that need setup, conflicts with this instance, and missing dependencies (an entry of \u0060check.missingDependencies\u0060 with \u0060blocking: true\u0060, or an entry with \u0060blocking: false\u0060 that Continue did not confirm). \u0060check.missingDependencies\u0060 lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group \u0060needs-action\u0060 holds what you can resolve, and the group \u0060outside-access\u0060 holds what is in a project that you cannot access, or what the branch does not hold in a project (reason \u0060not-on-branch\u0060). Resolve an entry with \u0060blocking: true\u0060 before you apply again. To apply without an entry with \u0060blocking: false\u0060, send \u0060confirmMissingDependencies: true\u0060 with Continue. Apply never creates a credential of another project. The workflow keeps its reference to the credential. Apply cannot move a selected workflow or a folder of this project between projects. It returns a \u0060moved\u0060 conflict in \u0060blocked\u0060 with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status \u0060applied\u0060 includes counts, warnings and \u0060missingDependencies\u0060: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Instance owners and admins can always apply. Project admins and editors can apply into their project. A custom project role with the promotions:apply scope can apply into its project. Another operation on the same environment returns 423.\n\nRequires the \u0060promotions:apply\u0060 API key scope.",
         "operationId": "ApplyProjectSelection",
         "parameters": [
           {
@@ -9675,7 +9783,7 @@
           "Promotions"
         ],
         "summary": "Beta: List promotion reviews",
-        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the promotion reviews that the Inbox of the key owner shows. Instance owners and admins see all reviews. Other users see the reviews of the projects where their project role can read reviews, through the whoCanPromote or whoCanApprove setting, or through a custom project role with the promotions:readReviews scope. Only instance owners and admins see a review of a whole-instance promotion. \u0060state\u0060 selects the open or the closed reviews, as the Inbox tabs do. The list starts with the newest activity. The first page reads all open reviews from the Git host and records their new states. The next pages read only their own reviews and record no state, so paging does not move a review. An approval or a close between two pages can still move a review. \u0060title\u0060, \u0060webUrl\u0060, \u0060headCommitSha\u0060 and \u0060hasConflicts\u0060 come from the Git host. \u0060remoteError\u0060 tells why they are missing. Returns 403 when the instance does not use promotion reviews.\n\nRequires the \u0060promotions:readReviews\u0060 API key scope.",
+        "description": "**Beta** \u2014 breaking changes may still occur without major version bump.\n\nReturns the promotion reviews that the Inbox of the key owner shows. Instance owners and admins see all reviews. Other users see the reviews of the projects where their project role can read reviews, through the project admin or project editor role, or through a custom project role with the promotions:readReviews scope. Only instance owners and admins see a review of a whole-instance promotion. \u0060state\u0060 selects the open or the closed reviews, as the Inbox tabs do. The list starts with the newest activity. The first page reads all open reviews from the Git host and records their new states. The next pages read only their own reviews and record no state, so paging does not move a review. An approval or a close between two pages can still move a review. \u0060title\u0060, \u0060webUrl\u0060, \u0060headCommitSha\u0060 and \u0060hasConflicts\u0060 come from the Git host. \u0060remoteError\u0060 tells why they are missing. Returns 403 when the instance does not use promotion reviews.\n\nRequires the \u0060promotions:readReviews\u0060 API key scope.",
         "operationId": "GetPromotionReviews",
         "parameters": [
           {
@@ -11253,14 +11361,14 @@
         "tags": [
           "Tags"
         ],
-        "summary": "Retrieves a tag",
-        "description": "Retrieves a tag.\n\nRequires the \u0060tag:read\u0060 API key scope.",
+        "summary": "Retrieve a tag",
+        "description": "Retrieve a tag.\n\nRequires the \u0060tag:read\u0060 API key scope.",
         "operationId": "GetTag",
         "parameters": [
           {
             "name": "tagId",
             "in": "path",
-            "description": "The ID of the tag.",
+            "description": "The ID of the tag",
             "required": true,
             "schema": {
               "type": "string"
@@ -11304,7 +11412,7 @@
           {
             "name": "tagId",
             "in": "path",
-            "description": "The ID of the tag.",
+            "description": "The ID of the tag",
             "required": true,
             "schema": {
               "type": "string"
@@ -11361,13 +11469,13 @@
           "Tags"
         ],
         "summary": "Delete a tag",
-        "description": "Deletes a tag.\n\nRequires the \u0060tag:delete\u0060 API key scope.",
+        "description": "Delete a tag.\n\nRequires the \u0060tag:delete\u0060 API key scope.",
         "operationId": "DeleteTag",
         "parameters": [
           {
             "name": "tagId",
             "in": "path",
-            "description": "The ID of the tag.",
+            "description": "The ID of the tag",
             "required": true,
             "schema": {
               "type": "string"
@@ -11595,7 +11703,7 @@
           {
             "name": "userId",
             "in": "path",
-            "description": "The ID of the user.",
+            "description": "The ID of the user",
             "required": true,
             "schema": {
               "type": "string"
@@ -11646,7 +11754,7 @@
           {
             "name": "userId",
             "in": "path",
-            "description": "The ID of the user.",
+            "description": "The ID of the user",
             "required": true,
             "schema": {
               "type": "string"
@@ -11707,14 +11815,17 @@
           {
             "name": "projectId",
             "in": "query",
+            "description": "Return only the variables of this project. Use \u0060null\u0060 to return only global variables.",
             "schema": {
               "type": "string",
+              "description": "Return only the variables of this project. Use \u0060null\u0060 to return only global variables.",
               "example": "VmwOO9HeTEj20kxM"
             }
           },
           {
             "name": "state",
             "in": "query",
+            "description": "Use \u0060empty\u0060 to return only the variables that have no value",
             "schema": {
               "$ref": "#/components/schemas/EmptyState"
             }
@@ -11797,7 +11908,7 @@
         "x-required-scope": "variable:create"
       }
     },
-    "/variables/{id}": {
+    "/variables/{variableId}": {
       "put": {
         "tags": [
           "Variables"
@@ -11807,9 +11918,9 @@
         "operationId": "UpdateVariable",
         "parameters": [
           {
-            "name": "id",
+            "name": "variableId",
             "in": "path",
-            "description": "The ID of the variable.",
+            "description": "The ID of the variable",
             "required": true,
             "schema": {
               "type": "string"
@@ -11860,9 +11971,9 @@
         "operationId": "DeleteVariable",
         "parameters": [
           {
-            "name": "id",
+            "name": "variableId",
             "in": "path",
-            "description": "The ID of the variable.",
+            "description": "The ID of the variable",
             "required": true,
             "schema": {
               "type": "string"
@@ -13135,6 +13246,52 @@
           }
         }
       },
+      "ProjectAiPreferenceGenerated": {
+        "required": [
+          "scope",
+          "content",
+          "projectId"
+        ],
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/ProjectScope"
+          },
+          "content": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string",
+            "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
+          },
+          "projectId": {
+            "maxLength": 36,
+            "type": "string",
+            "description": "The ID of the project that owns the preference"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A preference for one project."
+      },
+      "InstanceAiPreferenceGenerated": {
+        "required": [
+          "scope",
+          "content"
+        ],
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/InstanceScope"
+          },
+          "content": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string",
+            "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A preference for all users of the instance."
+      },
       "AiPreferencePublicDtoGenerated": {
         "required": [
           "id",
@@ -13175,6 +13332,32 @@
             "type": "string"
           }
         }
+      },
+      "UpdateUserAiPreferenceGenerated": {
+        "required": [
+          "scope",
+          "content",
+          "userId"
+        ],
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "#/components/schemas/UserScope"
+          },
+          "content": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string",
+            "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
+          },
+          "userId": {
+            "type": "string",
+            "description": "The ID of the user that owns the preference",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A preference for one user."
       },
       "PolicyNameSelectorGenerated": {
         "required": [
@@ -13472,7 +13655,7 @@
           },
           "sizeBytes": {
             "type": "integer",
-            "description": "Physical storage in bytes, including indexes and internal overhead. Not reduced immediately by row deletion, and may be a few seconds stale."
+            "description": "Storage in bytes that the table uses, including its indexes. When all data tables together are near the storage limit, only the rows that exist are counted, so deleting rows reduces it. Otherwise it can stay the same after rows are deleted. The value may be a few seconds stale."
           }
         }
       },
@@ -13523,9 +13706,11 @@
         "required": [
           "id",
           "name",
+          "description",
           "periodUnit",
           "maxExecutions",
-          "projectCount"
+          "projectCount",
+          "scopes"
         ],
         "type": "object",
         "properties": {
@@ -13541,6 +13726,13 @@
             "description": "The name of the policy. Each policy has a different name.",
             "example": "Standard team"
           },
+          "description": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.",
+            "nullable": true,
+            "example": "Limits for the teams on the standard plan."
+          },
           "periodUnit": {
             "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGeneratedPeriodUnit"
           },
@@ -13555,8 +13747,18 @@
           "projectCount": {
             "minimum": 0,
             "type": "integer",
-            "description": "The number of projects that have this policy.",
+            "description": "The number of team projects that have this policy. Personal projects are not counted. See \u0060scopes\u0060.",
             "example": 3
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExecutionLimitPolicyDtoGeneratedScopesItem"
+            },
+            "description": "The scopes that use this policy, sorted by name. With \u0060newProjects\u0060, each new team project gets this policy. With \u0060personalProjects\u0060, all personal projects use this policy. The list is empty when no scope uses the policy.",
+            "example": [
+              "personalProjects"
+            ]
           }
         }
       },
@@ -13583,59 +13785,26 @@
       "ProjectExecutionLimitDtoGenerated": {
         "required": [
           "source",
-          "policyId",
-          "policyName",
-          "periodUnit",
-          "maxExecutions"
+          "policy"
         ],
         "type": "object",
         "properties": {
           "source": {
             "$ref": "#/components/schemas/ProjectExecutionLimitDtoGeneratedSource"
           },
-          "policyId": {
-            "type": "string",
-            "description": "The ID of the named policy when \u0060source\u0060 is \u0060policy\u0060, else null.",
-            "format": "uuid",
-            "nullable": true
-          },
-          "policyName": {
-            "type": "string",
-            "description": "The name of the named policy when \u0060source\u0060 is \u0060policy\u0060, else null.",
-            "nullable": true,
-            "example": "Standard team"
-          },
-          "periodUnit": {
-            "$ref": "#/components/schemas/ProjectExecutionLimitDtoGeneratedPeriodUnit"
-          },
-          "maxExecutions": {
-            "maximum": 2147483647,
-            "minimum": 1,
-            "type": "integer",
-            "description": "Maximum executions of the project per period, or null for no limit.",
-            "nullable": true,
-            "example": 10000
+          "policy": {
+            "$ref": "#/components/schemas/ProjectExecutionLimitDtoGeneratedPolicy"
           }
         }
       },
       "ExecutionLimitScopePolicyDtoGenerated": {
         "required": [
-          "policyId",
-          "policyName"
+          "policy"
         ],
         "type": "object",
         "properties": {
-          "policyId": {
-            "type": "string",
-            "description": "The ID of the policy, or null for no policy.",
-            "format": "uuid",
-            "nullable": true
-          },
-          "policyName": {
-            "type": "string",
-            "description": "The name of the policy, or null for no policy.",
-            "nullable": true,
-            "example": "Standard team"
+          "policy": {
+            "$ref": "#/components/schemas/ExecutionLimitScopePolicyDtoGeneratedPolicy"
           }
         }
       },
@@ -14601,24 +14770,12 @@
       },
       "PromotionSettingsPublicDtoGenerated": {
         "required": [
-          "whoCanPromote",
-          "whoCanApprove",
-          "whoCanApply",
           "reviewsEnabled",
           "requireApproval",
           "projectEnvironments"
         ],
         "type": "object",
         "properties": {
-          "whoCanPromote": {
-            "$ref": "#/components/schemas/PromotionSettingsPublicDtoGeneratedWhoCanPromote"
-          },
-          "whoCanApprove": {
-            "$ref": "#/components/schemas/PromotionSettingsPublicDtoGeneratedWhoCanApprove"
-          },
-          "whoCanApply": {
-            "$ref": "#/components/schemas/PromotionSettingsPublicDtoGeneratedWhoCanApply"
-          },
           "reviewsEnabled": {
             "type": "boolean",
             "description": "Whether promotion reviews are on. \u0060false\u0060: every promote pushes to the base branch, whatever the Promote environment and \u0060requireApproval\u0060 say. The default is \u0060true\u0060."
@@ -16890,6 +17047,86 @@
           }
         }
       },
+      "ProjectExecutionLimitDtoGeneratedPolicy": {
+        "required": [
+          "id",
+          "name",
+          "periodUnit",
+          "maxExecutions"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the named policy, or null when \u0060source\u0060 is \u0060project\u0060.",
+            "format": "uuid",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the named policy, or null when \u0060source\u0060 is \u0060project\u0060.",
+            "nullable": true,
+            "example": "Standard team"
+          },
+          "periodUnit": {
+            "$ref": "#/components/schemas/ProjectExecutionLimitDtoGeneratedPolicyPeriodUnit"
+          },
+          "maxExecutions": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum executions of the project per period, or null for no limit.",
+            "nullable": true,
+            "example": 10000
+          }
+        },
+        "description": "The limit of the project. Null when \u0060source\u0060 is \u0060none\u0060.",
+        "nullable": true
+      },
+      "ExecutionLimitScopePolicyDtoGeneratedPolicy": {
+        "required": [
+          "id",
+          "name",
+          "description",
+          "periodUnit",
+          "maxExecutions"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the policy.",
+            "format": "uuid"
+          },
+          "name": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The name of the policy. Each policy has a different name.",
+            "example": "Standard team"
+          },
+          "description": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.",
+            "nullable": true,
+            "example": "Limits for the teams on the standard plan."
+          },
+          "periodUnit": {
+            "$ref": "#/components/schemas/ExecutionLimitScopePolicyDtoGeneratedPolicyPeriodUnit"
+          },
+          "maxExecutions": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "description": "Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number.",
+            "nullable": true,
+            "example": 10000
+          }
+        },
+        "description": "The named policy of the scope, or null when the scope has no policy.",
+        "nullable": true
+      },
       "LogStreamingWebhookDestinationGeneratedCircuitBreaker": {
         "type": "object",
         "properties": {
@@ -17744,6 +17981,9 @@
           "scope": {
             "type": "string"
           },
+          "managedBy": {
+            "$ref": "#/components/schemas/ImportAgentPolicyViolationIssueGeneratedViolationsItemManagedBy"
+          },
           "matchedRuleId": {
             "type": "string"
           },
@@ -17851,6 +18091,9 @@
           "scope": {
             "type": "string"
           },
+          "managedBy": {
+            "$ref": "#/components/schemas/ImportPolicyViolationIssueGeneratedViolationsItemManagedBy"
+          },
           "matchedRuleId": {
             "type": "string"
           },
@@ -17903,6 +18146,9 @@
           },
           "scope": {
             "type": "string"
+          },
+          "managedBy": {
+            "$ref": "#/components/schemas/ImportCredentialPolicyViolationIssueGeneratedViolationsItemManagedBy"
           },
           "matchedRuleId": {
             "type": "string"
@@ -21814,6 +22060,9 @@
           },
           "value": {
             "type": "string"
+          },
+          "color": {
+            "type": "string"
           }
         }
       },
@@ -21863,6 +22112,9 @@
           },
           "value": {
             "type": "string"
+          },
+          "color": {
+            "type": "string"
           }
         }
       },
@@ -21892,6 +22144,9 @@
             "$ref": "#/components/schemas/PromotionProjectResourceDetailGeneratedAfterIconType"
           },
           "value": {
+            "type": "string"
+          },
+          "color": {
             "type": "string"
           }
         }
@@ -23354,62 +23609,89 @@
         }
       },
       "CreateAiPreferenceRequest": {
-        "required": [
-          "content",
-          "scope"
-        ],
-        "type": "object",
-        "properties": {
-          "content": {
-            "maxLength": 2000,
-            "minLength": 1,
-            "type": "string",
-            "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
-          },
-          "scope": {
-            "$ref": "#/components/schemas/CreateAiPreferenceRequestScope"
-          },
-          "projectId": {
-            "maxLength": 36,
-            "type": "string",
-            "nullable": true
-          },
-          "userId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
+        "x-client-original-discriminator": {
+          "propertyName": "scope",
+          "mapping": {
+            "user": "#/components/schemas/CreateUserAiPreferenceGenerated",
+            "project": "#/components/schemas/ProjectAiPreferenceGenerated",
+            "instance": "#/components/schemas/InstanceAiPreferenceGenerated"
           }
         },
-        "additionalProperties": false
+        "discriminator": {
+          "propertyName": "scope",
+          "mapping": {
+            "user": "#/components/schemas/CreateAiPreferenceRequestCreateUserAiPreferenceGenerated",
+            "project": "#/components/schemas/CreateAiPreferenceRequestProjectAiPreferenceGenerated",
+            "instance": "#/components/schemas/CreateAiPreferenceRequestInstanceAiPreferenceGenerated"
+          }
+        },
+        "x-client-original-tagged-union": {
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/CreateUserAiPreferenceGenerated"
+            },
+            {
+              "$ref": "#/components/schemas/ProjectAiPreferenceGenerated"
+            },
+            {
+              "$ref": "#/components/schemas/InstanceAiPreferenceGenerated"
+            }
+          ],
+          "x-client-original-discriminator": {
+            "propertyName": "scope",
+            "mapping": {
+              "user": "#/components/schemas/CreateUserAiPreferenceGenerated",
+              "project": "#/components/schemas/ProjectAiPreferenceGenerated",
+              "instance": "#/components/schemas/InstanceAiPreferenceGenerated"
+            }
+          },
+          "discriminator": {
+            "propertyName": "scope",
+            "mapping": {
+              "user": "#/components/schemas/CreateUserAiPreferenceGenerated",
+              "project": "#/components/schemas/ProjectAiPreferenceGenerated",
+              "instance": "#/components/schemas/InstanceAiPreferenceGenerated"
+            }
+          }
+        },
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope"
+        ]
       },
       "UpdateAiPreferenceRequest": {
-        "required": [
-          "content",
-          "scope"
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateUserAiPreferenceGenerated"
+          },
+          {
+            "$ref": "#/components/schemas/ProjectAiPreferenceGenerated"
+          },
+          {
+            "$ref": "#/components/schemas/InstanceAiPreferenceGenerated"
+          }
         ],
-        "type": "object",
-        "properties": {
-          "content": {
-            "maxLength": 2000,
-            "minLength": 1,
-            "type": "string",
-            "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
-          },
-          "scope": {
-            "$ref": "#/components/schemas/UpdateAiPreferenceRequestScope"
-          },
-          "projectId": {
-            "maxLength": 36,
-            "type": "string",
-            "nullable": true
-          },
-          "userId": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
+        "x-client-original-discriminator": {
+          "propertyName": "scope",
+          "mapping": {
+            "user": "#/components/schemas/UpdateUserAiPreferenceGenerated",
+            "project": "#/components/schemas/ProjectAiPreferenceGenerated",
+            "instance": "#/components/schemas/InstanceAiPreferenceGenerated"
           }
         },
-        "additionalProperties": false
+        "discriminator": {
+          "propertyName": "scope",
+          "mapping": {
+            "user": "#/components/schemas/UpdateUserAiPreferenceGenerated",
+            "project": "#/components/schemas/ProjectAiPreferenceGenerated",
+            "instance": "#/components/schemas/InstanceAiPreferenceGenerated"
+          }
+        }
       },
       "InstallPackageRequest": {
         "required": [
@@ -23814,7 +24096,7 @@
           },
           "isPartialData": {
             "type": "boolean",
-            "description": "If true, unredacts and merges existing credential data with the provided data. If false, replaces the entire data object.",
+            "description": "Whether to unredact and merge existing credential data with the provided data. If false, replaces the entire data object.",
             "default": false,
             "example": false
           }
@@ -23889,7 +24171,7 @@
         "properties": {
           "destinationProjectId": {
             "type": "string",
-            "description": "The ID of the project to transfer the credential to.",
+            "description": "The ID of the project to transfer the credential to",
             "example": "VmwOO9HeTEj20kxM"
           }
         }
@@ -23999,7 +24281,7 @@
           },
           "hasHeaders": {
             "type": "boolean",
-            "description": "Set to true if the first row of the CSV file holds the column names. Applies only when you set \u0060fileId\u0060. The default is true."
+            "description": "Whether the first row of the CSV file holds the column names. Applies only when you set \u0060fileId\u0060. The default is true."
           }
         }
       },
@@ -24129,12 +24411,12 @@
           },
           "returnData": {
             "type": "boolean",
-            "description": "Set to true to return the upserted row(s): the matching rows if updated, or the new row if one was inserted. Set to false to return true on success.",
+            "description": "Whether to return the upserted rows. This returns the matching rows after an update, or the new row after an insert. When this is off, the operation returns true on success.",
             "default": false
           },
           "dryRun": {
             "type": "boolean",
-            "description": "Set to true to preview the change without saving it.",
+            "description": "Whether to preview the change without saving it",
             "default": false
           }
         }
@@ -24168,12 +24450,12 @@
           },
           "returnData": {
             "type": "boolean",
-            "description": "Set to true to return the updated row(s). Set to false to return true on success.",
+            "description": "Whether to return the updated rows. When this is off, the operation returns true on success.",
             "default": false
           },
           "dryRun": {
             "type": "boolean",
-            "description": "Set to true to preview the change without saving it.",
+            "description": "Whether to preview the change without saving it",
             "default": false
           }
         }
@@ -24402,6 +24684,13 @@
             "description": "The name of the policy. Each policy has a different name.",
             "example": "Standard team"
           },
+          "description": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.",
+            "nullable": true,
+            "example": "Limits for the teams on the standard plan."
+          },
           "periodUnit": {
             "$ref": "#/components/schemas/CreateExecutionLimitPolicyRequestPeriodUnit"
           },
@@ -24425,6 +24714,13 @@
             "type": "string",
             "description": "The name of the policy. Each policy has a different name.",
             "example": "Standard team"
+          },
+          "description": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.",
+            "nullable": true,
+            "example": "Limits for the teams on the standard plan."
           },
           "periodUnit": {
             "$ref": "#/components/schemas/UpdateExecutionLimitPolicyRequestPeriodUnit"
@@ -24718,9 +25014,8 @@
         "properties": {
           "policyId": {
             "type": "string",
-            "description": "The ID of a named policy, or null to remove the policy of the scope.",
-            "format": "uuid",
-            "nullable": true
+            "description": "The ID of a named policy.",
+            "format": "uuid"
           }
         },
         "additionalProperties": false
@@ -25018,13 +25313,13 @@
           },
           "startedAfter": {
             "type": "string",
-            "description": "Only stop executions that started after this time.",
+            "description": "Only stop executions that started after this time",
             "format": "date-time",
             "example": "2024-01-01T00:00:00.000Z"
           },
           "startedBefore": {
             "type": "string",
-            "description": "Only stop executions that started before this time.",
+            "description": "Only stop executions that started before this time",
             "format": "date-time",
             "example": "2024-12-31T23:59:59.999Z"
           }
@@ -26133,6 +26428,11 @@
             "type": "boolean",
             "description": "Include all Skills owned by the selected projects. Requires projectIds and Skill read access."
           },
+          "includeSkillAvailability": {
+            "type": "boolean",
+            "description": "Preview. Only instances with the preview turned on accept this option. It writes each exported Skill with its n8n Assistant and MCP client availability, and the import sets both. The package then uses format 3. Defaults to false.",
+            "example": true
+          },
           "agentIds": {
             "maxItems": 300,
             "minItems": 1,
@@ -26581,7 +26881,14 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CreateProjectRequestCustomTelemetryTagsItem"
-            }
+            },
+            "description": "Custom attributes for the OpenTelemetry spans of the executions in this project. Each key must be unique and not empty. Example: \u0060[{\u0022key\u0022: \u0022team\u0022, \u0022value\u0022: \u0022marketing\u0022}]\u0060.",
+            "example": [
+              {
+                "key": "team",
+                "value": "marketing"
+              }
+            ]
           },
           "type": {
             "type": "string",
@@ -26738,15 +27045,6 @@
       "UpdatePromotionSettingsRequest": {
         "type": "object",
         "properties": {
-          "whoCanPromote": {
-            "$ref": "#/components/schemas/UpdatePromotionSettingsRequestWhoCanPromote"
-          },
-          "whoCanApprove": {
-            "$ref": "#/components/schemas/UpdatePromotionSettingsRequestWhoCanApprove"
-          },
-          "whoCanApply": {
-            "$ref": "#/components/schemas/UpdatePromotionSettingsRequestWhoCanApply"
-          },
           "reviewsEnabled": {
             "type": "boolean",
             "description": "Whether promotion reviews are on. \u0060false\u0060: every promote pushes to the base branch, whatever the Promote environment and \u0060requireApproval\u0060 say. The default is \u0060true\u0060."
@@ -27004,6 +27302,30 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetPromotionEnvironmentMissingProjects200ResponseDataItem"
+            }
+          }
+        }
+      },
+      "GetPromotionEnvironmentApplyPackageProjects200Response": {
+        "required": [
+          "environmentId",
+          "git",
+          "data"
+        ],
+        "type": "object",
+        "properties": {
+          "environmentId": {
+            "maxLength": 36,
+            "minLength": 1,
+            "type": "string"
+          },
+          "git": {
+            "$ref": "#/components/schemas/GetPromotionEnvironmentApplyPackageProjects200ResponseGit"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetPromotionEnvironmentApplyPackageProjects200ResponseDataItem"
             }
           }
         }
@@ -29685,7 +30007,7 @@
       },
       "CreateDataTableRowsRequestDataItemAdditionalProperties": {},
       "CreateDataTableRowsRequestReturnType": {
-        "description": "count: return only the number of rows inserted. id: return an array of objects with the id of each inserted row. all: return the full row data for all inserted rows.",
+        "description": "Count returns the number of inserted rows. The ID option returns the ID of each inserted row. All returns the full data of each inserted row.",
         "enum": [
           "all",
           "count",
@@ -31046,7 +31368,8 @@
       },
       "InstallPackage200ResponsePolicyRestrictions": {
         "required": [
-          "nodeTypes"
+          "nodeTypes",
+          "credentialTypes"
         ],
         "type": "object",
         "properties": {
@@ -31056,9 +31379,16 @@
               "$ref": "#/components/schemas/InstallPackage200ResponsePolicyRestrictionsNodeTypesItem"
             },
             "description": "Blocked node types from this package. Lists only the node types that are blocked."
+          },
+          "credentialTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem"
+            },
+            "description": "Blocked credential types from this package. Lists only the credential types that are blocked."
           }
         },
-        "description": "Node types from this package that a node type policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when node type policies are not licensed. An empty nodeTypes list means that no policy blocks a node type from this package."
+        "description": "Node types and credential types from this package that a policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when policies are not licensed. An empty list means that no policy blocks a type of that kind from this package."
       },
       "UpdatePackage200ResponseInstalledNodesItem": {
         "type": "object",
@@ -31347,7 +31677,7 @@
           },
           "sizeBytes": {
             "type": "integer",
-            "description": "Physical storage in bytes, including indexes and internal overhead. Not reduced immediately by row deletion, and may be a few seconds stale."
+            "description": "Storage in bytes that the table uses, including its indexes. When all data tables together are near the storage limit, only the rows that exist are counted, so deleting rows reduces it. Otherwise it can stay the same after rows are deleted. The value may be a few seconds stale."
           }
         }
       },
@@ -31450,7 +31780,7 @@
             }
           }
         },
-        "description": "Filter conditions to match rows for update."
+        "description": "Filter conditions that select the rows to update"
       },
       "UpdateDataTableRowsRequestData": {
         "type": "object",
@@ -31615,9 +31945,11 @@
         "required": [
           "id",
           "name",
+          "description",
           "periodUnit",
           "maxExecutions",
-          "projectCount"
+          "projectCount",
+          "scopes"
         ],
         "type": "object",
         "properties": {
@@ -31633,6 +31965,13 @@
             "description": "The name of the policy. Each policy has a different name.",
             "example": "Standard team"
           },
+          "description": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.",
+            "nullable": true,
+            "example": "Limits for the teams on the standard plan."
+          },
           "periodUnit": {
             "$ref": "#/components/schemas/ListExecutionLimitPolicies200ResponseDataItemPeriodUnit"
           },
@@ -31647,8 +31986,18 @@
           "projectCount": {
             "minimum": 0,
             "type": "integer",
-            "description": "The number of projects that have this policy.",
+            "description": "The number of team projects that have this policy. Personal projects are not counted. See \u0060scopes\u0060.",
             "example": 3
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListExecutionLimitPolicies200ResponseDataItemScopesItem"
+            },
+            "description": "The scopes that use this policy, sorted by name. With \u0060newProjects\u0060, each new team project gets this policy. With \u0060personalProjects\u0060, all personal projects use this policy. The list is empty when no scope uses the policy.",
+            "example": [
+              "personalProjects"
+            ]
           }
         }
       },
@@ -32684,7 +33033,12 @@
             "type": "string"
           }
         },
-        "nullable": true
+        "description": "The icon of the project. For an emoji, use \u0060{\u0022type\u0022: \u0022emoji\u0022, \u0022value\u0022: \u0022\uD83D\uDE80\u0022}\u0060. For an icon, use \u0060{\u0022type\u0022: \u0022icon\u0022, \u0022value\u0022: \u0022layers\u0022}\u0060. An icon can also have a \u0060color\u0060, for example \u0060--node--icon--color--blue\u0060.",
+        "nullable": true,
+        "example": {
+          "type": "emoji",
+          "value": "\uD83D\uDE80"
+        }
       },
       "CreateProjectRequestCustomTelemetryTagsItem": {
         "required": [
@@ -33027,6 +33381,54 @@
             "items": {
               "$ref": "#/components/schemas/GetPromotionEnvironmentMissingProjects200ResponseDataItemCustomTelemetryTagsItem"
             }
+          }
+        }
+      },
+      "GetPromotionEnvironmentApplyPackageProjects200ResponseGit": {
+        "required": [
+          "commitSha",
+          "branchName"
+        ],
+        "type": "object",
+        "properties": {
+          "commitSha": {
+            "type": "string"
+          },
+          "branchName": {
+            "type": "string"
+          }
+        },
+        "nullable": true
+      },
+      "GetPromotionEnvironmentApplyPackageProjects200ResponseDataItem": {
+        "required": [
+          "id",
+          "name",
+          "missing"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/GetPromotionEnvironmentApplyPackageProjects200ResponseDataItemIcon"
+          },
+          "description": {
+            "type": "string"
+          },
+          "customTelemetryTags": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetPromotionEnvironmentApplyPackageProjects200ResponseDataItemCustomTelemetryTagsItem"
+            }
+          },
+          "missing": {
+            "type": "boolean"
           }
         }
       },
@@ -37857,14 +38259,35 @@
         "properties": {
           "type": {
             "type": "string",
-            "description": "Full node type name, such as n8n-nodes-example.exampleNode."
+            "description": "Full type name: a node type such as n8n-nodes-example.exampleNode, or a credential type such as exampleApi."
           },
           "blockedOn": {
             "$ref": "#/components/schemas/InstallPackage200ResponsePolicyRestrictionsNodeTypesItemBlockedOn"
           },
           "optInAvailable": {
             "type": "boolean",
-            "description": "Whether a project can allow this node type. True when an instance policy blocks the node type unless a project allows it."
+            "description": "Whether a project can allow this type. True when an instance policy blocks the type unless a project allows it."
+          }
+        }
+      },
+      "InstallPackage200ResponsePolicyRestrictionsCredentialTypesItem": {
+        "required": [
+          "type",
+          "blockedOn",
+          "optInAvailable"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Full type name: a node type such as n8n-nodes-example.exampleNode, or a credential type such as exampleApi."
+          },
+          "blockedOn": {
+            "$ref": "#/components/schemas/InstallPackage200ResponsePolicyRestrictionsCredentialTypesItemBlockedOn"
+          },
+          "optInAvailable": {
+            "type": "boolean",
+            "description": "Whether a project can allow this type. True when an instance policy blocks the type unless a project allows it."
           }
         }
       },
@@ -38575,10 +38998,46 @@
           },
           "value": {
             "type": "string"
+          },
+          "color": {
+            "type": "string"
           }
         }
       },
       "GetPromotionEnvironmentMissingProjects200ResponseDataItemCustomTelemetryTagsItem": {
+        "required": [
+          "key",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        }
+      },
+      "GetPromotionEnvironmentApplyPackageProjects200ResponseDataItemIcon": {
+        "required": [
+          "type",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/GetPromotionEnvironmentApplyPackageProjects200ResponseDataItemIconType"
+          },
+          "value": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        }
+      },
+      "GetPromotionEnvironmentApplyPackageProjects200ResponseDataItemCustomTelemetryTagsItem": {
         "required": [
           "key",
           "value"
@@ -41410,6 +41869,9 @@
           "scope": {
             "type": "string"
           },
+          "managedBy": {
+            "$ref": "#/components/schemas/GetSourceControlStatus200ResponseDataItemContentImportPolicyViolationsItemManagedBy"
+          },
           "matchedRuleId": {
             "type": "string"
           },
@@ -41477,6 +41939,9 @@
           },
           "scope": {
             "type": "string"
+          },
+          "managedBy": {
+            "$ref": "#/components/schemas/PushSourceControl200ResponseDataItemContentImportPolicyViolationsItemManagedBy"
           },
           "matchedRuleId": {
             "type": "string"
@@ -41546,6 +42011,9 @@
           "scope": {
             "type": "string"
           },
+          "managedBy": {
+            "$ref": "#/components/schemas/PushSourceControl409ResponseConflictsItemContentImportPolicyViolationsItemManagedBy"
+          },
           "matchedRuleId": {
             "type": "string"
           },
@@ -41614,6 +42082,9 @@
           "scope": {
             "type": "string"
           },
+          "managedBy": {
+            "$ref": "#/components/schemas/PullSourceControl200ResponseItemContentImportPolicyViolationsItemManagedBy"
+          },
           "matchedRuleId": {
             "type": "string"
           },
@@ -41681,6 +42152,9 @@
           },
           "scope": {
             "type": "string"
+          },
+          "managedBy": {
+            "$ref": "#/components/schemas/PullSourceControl409ResponseItemContentImportPolicyViolationsItemManagedBy"
           },
           "matchedRuleId": {
             "type": "string"
@@ -42541,6 +43015,55 @@
           ]
         }
       },
+      "UserScope": {
+        "enum": [
+          "user"
+        ],
+        "type": "string",
+        "description": "Where the preference applies: \u0060user\u0060 for one user, \u0060project\u0060 for one project, or \u0060instance\u0060 for all users",
+        "x-ms-enum": {
+          "name": "UserScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "user",
+              "name": "User"
+            }
+          ]
+        }
+      },
+      "ProjectScope": {
+        "enum": [
+          "project"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ProjectScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "project",
+              "name": "Project"
+            }
+          ]
+        }
+      },
+      "InstanceScope": {
+        "enum": [
+          "instance"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "InstanceScope",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instance",
+              "name": "Instance"
+            }
+          ]
+        }
+      },
       "AiPreferencePublicDtoGeneratedScope": {
         "enum": [
           "user",
@@ -42785,6 +43308,27 @@
           ]
         }
       },
+      "ExecutionLimitPolicyDtoGeneratedScopesItem": {
+        "enum": [
+          "newProjects",
+          "personalProjects"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ExecutionLimitPolicyDtoGeneratedScopesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "newProjects",
+              "name": "NewProjects"
+            },
+            {
+              "value": "personalProjects",
+              "name": "PersonalProjects"
+            }
+          ]
+        }
+      },
       "InstanceExecutionLimitDtoGeneratedPeriodUnit": {
         "enum": [
           "day",
@@ -42840,43 +43384,6 @@
             }
           ]
         }
-      },
-      "ProjectExecutionLimitDtoGeneratedPeriodUnit": {
-        "description": "The period over which the project counts its executions. Null when \u0060source\u0060 is \u0060none\u0060.",
-        "example": "month",
-        "anyOf": [
-          {
-            "enum": [
-              "day",
-              "week",
-              "month"
-            ],
-            "type": "string",
-            "description": "The period over which the project counts its executions. Null when \u0060source\u0060 is \u0060none\u0060.",
-            "example": "month",
-            "x-ms-enum": {
-              "name": "ProjectExecutionLimitDtoGeneratedPeriodUnit",
-              "modelAsString": false,
-              "values": [
-                {
-                  "value": "day",
-                  "name": "Day"
-                },
-                {
-                  "value": "week",
-                  "name": "Week"
-                },
-                {
-                  "value": "month",
-                  "name": "Month"
-                }
-              ]
-            }
-          },
-          {
-            "$ref": "#/components/schemas/OpenApiNullValue"
-          }
-        ]
       },
       "ProjectSource": {
         "enum": [
@@ -43172,22 +43679,6 @@
             {
               "value": "destination-draft",
               "name": "DestinationDraft"
-            }
-          ]
-        }
-      },
-      "ProjectScope": {
-        "enum": [
-          "project"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "ProjectScope",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "project",
-              "name": "Project"
             }
           ]
         }
@@ -43697,10 +44188,11 @@
         "enum": [
           "not-on-instance",
           "access-required",
-          "incompatible-usage-scope"
+          "incompatible-usage-scope",
+          "used-in-several-projects"
         ],
         "type": "string",
-        "description": "For \u0060not_found\u0060 of a credential named by id, when the caller can read all credentials: \u0060not-on-instance\u0060 (no credential has the id), \u0060access-required\u0060 (the credential exists, but it is not shared with the target project), or \u0060incompatible-usage-scope\u0060 (the credential is not a project credential).",
+        "description": "For \u0060not_found\u0060 of a credential named by id. When the caller can read all credentials: \u0060not-on-instance\u0060 (no credential has the id), \u0060access-required\u0060 (the credential exists, but it is not shared with the target project), or \u0060incompatible-usage-scope\u0060 (the credential is not a project credential). For each caller: \u0060used-in-several-projects\u0060 (an earlier project of the package already uses the id for a credential that the import creates).",
         "x-ms-enum": {
           "name": "ImportCredentialUnresolvedIssueGeneratedReason",
           "modelAsString": false,
@@ -43716,6 +44208,10 @@
             {
               "value": "incompatible-usage-scope",
               "name": "IncompatibleUsageScope"
+            },
+            {
+              "value": "used-in-several-projects",
+              "name": "UsedInSeveralProjects"
             }
           ]
         }
@@ -44547,87 +45043,6 @@
             {
               "value": "grpc",
               "name": "Grpc"
-            }
-          ]
-        }
-      },
-      "PromotionSettingsPublicDtoGeneratedWhoCanPromote": {
-        "enum": [
-          "instanceAdmins",
-          "projectAdmins",
-          "projectAdminsAndEditors"
-        ],
-        "type": "string",
-        "description": "Who can promote a project and see its promotion reviews. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
-        "x-ms-enum": {
-          "name": "PromotionSettingsPublicDtoGeneratedWhoCanPromote",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "instanceAdmins",
-              "name": "InstanceAdmins"
-            },
-            {
-              "value": "projectAdmins",
-              "name": "ProjectAdmins"
-            },
-            {
-              "value": "projectAdminsAndEditors",
-              "name": "ProjectAdminsAndEditors"
-            }
-          ]
-        }
-      },
-      "PromotionSettingsPublicDtoGeneratedWhoCanApprove": {
-        "enum": [
-          "instanceAdmins",
-          "projectAdmins",
-          "projectAdminsAndEditors"
-        ],
-        "type": "string",
-        "description": "Who can see and approve the promotion reviews of a project. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
-        "x-ms-enum": {
-          "name": "PromotionSettingsPublicDtoGeneratedWhoCanApprove",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "instanceAdmins",
-              "name": "InstanceAdmins"
-            },
-            {
-              "value": "projectAdmins",
-              "name": "ProjectAdmins"
-            },
-            {
-              "value": "projectAdminsAndEditors",
-              "name": "ProjectAdminsAndEditors"
-            }
-          ]
-        }
-      },
-      "PromotionSettingsPublicDtoGeneratedWhoCanApply": {
-        "enum": [
-          "instanceAdmins",
-          "projectAdmins",
-          "projectAdminsAndEditors"
-        ],
-        "type": "string",
-        "description": "Who can apply changes into a project. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
-        "x-ms-enum": {
-          "name": "PromotionSettingsPublicDtoGeneratedWhoCanApply",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "instanceAdmins",
-              "name": "InstanceAdmins"
-            },
-            {
-              "value": "projectAdmins",
-              "name": "ProjectAdmins"
-            },
-            {
-              "value": "projectAdminsAndEditors",
-              "name": "ProjectAdminsAndEditors"
             }
           ]
         }
@@ -46579,6 +46994,62 @@
           ]
         }
       },
+      "ProjectExecutionLimitDtoGeneratedPolicyPeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period over which the project counts its executions.",
+        "example": "month",
+        "x-ms-enum": {
+          "name": "ProjectExecutionLimitDtoGeneratedPolicyPeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            }
+          ]
+        }
+      },
+      "ExecutionLimitScopePolicyDtoGeneratedPolicyPeriodUnit": {
+        "enum": [
+          "day",
+          "week",
+          "month"
+        ],
+        "type": "string",
+        "description": "The period over which each project counts its executions.",
+        "example": "month",
+        "x-ms-enum": {
+          "name": "ExecutionLimitScopePolicyDtoGeneratedPolicyPeriodUnit",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "day",
+              "name": "Day"
+            },
+            {
+              "value": "week",
+              "name": "Week"
+            },
+            {
+              "value": "month",
+              "name": "Month"
+            }
+          ]
+        }
+      },
       "LogStreamingWebhookDestinationGeneratedOptionsQueryParameterArrays": {
         "enum": [
           "indices",
@@ -46816,6 +47287,69 @@
             {
               "value": "skipped",
               "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "ImportAgentPolicyViolationIssueGeneratedViolationsItemManagedBy": {
+        "enum": [
+          "n8n",
+          "admin"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ImportAgentPolicyViolationIssueGeneratedViolationsItemManagedBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "n8n",
+              "name": "N8N"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
+            }
+          ]
+        }
+      },
+      "ImportPolicyViolationIssueGeneratedViolationsItemManagedBy": {
+        "enum": [
+          "n8n",
+          "admin"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ImportPolicyViolationIssueGeneratedViolationsItemManagedBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "n8n",
+              "name": "N8N"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
+            }
+          ]
+        }
+      },
+      "ImportCredentialPolicyViolationIssueGeneratedViolationsItemManagedBy": {
+        "enum": [
+          "n8n",
+          "admin"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ImportCredentialPolicyViolationIssueGeneratedViolationsItemManagedBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "n8n",
+              "name": "N8N"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
             }
           ]
         }
@@ -48190,58 +48724,6 @@
           ]
         }
       },
-      "CreateAiPreferenceRequestScope": {
-        "enum": [
-          "user",
-          "project",
-          "instance"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "CreateAiPreferenceRequestScope",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "user",
-              "name": "User"
-            },
-            {
-              "value": "project",
-              "name": "Project"
-            },
-            {
-              "value": "instance",
-              "name": "Instance"
-            }
-          ]
-        }
-      },
-      "UpdateAiPreferenceRequestScope": {
-        "enum": [
-          "user",
-          "project",
-          "instance"
-        ],
-        "type": "string",
-        "x-ms-enum": {
-          "name": "UpdateAiPreferenceRequestScope",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "user",
-              "name": "User"
-            },
-            {
-              "value": "project",
-              "name": "Project"
-            },
-            {
-              "value": "instance",
-              "name": "Instance"
-            }
-          ]
-        }
-      },
       "PutCredentialTypeInstancePolicyRequestDefaultAction": {
         "enum": [
           "allow",
@@ -49412,7 +49894,7 @@
           "create-with-values"
         ],
         "type": "string",
-        "description": "What to do when a credential reference cannot be resolved. \u0060create-stub\u0060 (default) creates empty credential placeholders in the target project for missing references. \u0060create-with-values\u0060 also creates them, seeded from the expression data bundled in the package (see the export option \u0060credentialExportPolicy\u0060); a reference the package carries no data for falls back to an empty stub. A credential created with package data is listed under \u0060credentials.seeded\u0060 when the package confirms that all source data was retained. Otherwise, also when the package has no completeness flag, it is listed under \u0060credentials.incomplete\u0060 and blocks workflow publishing with \u0060incomplete-credential\u0060. \u0060create-stub\u0060 and \u0060create-with-values\u0060 require the \u0060credential:create\u0060 scope when the import creates a credential. \u0060must-preexist\u0060 requires every referenced credential to already exist.",
+        "description": "What to do when a credential reference cannot be resolved. \u0060create-stub\u0060 (default) creates empty credential placeholders in the target project for missing references. \u0060create-with-values\u0060 also creates them, seeded from the expression data bundled in the package (see the export option \u0060credentialExportPolicy\u0060); a reference the package carries no data for falls back to an empty stub. A credential created with package data is listed under \u0060credentials.seeded\u0060 when the package confirms that all source data was retained. Otherwise, also when the package has no completeness flag, it is listed under \u0060credentials.incomplete\u0060 and blocks workflow publishing with \u0060incomplete-credential\u0060. \u0060create-stub\u0060 and \u0060create-with-values\u0060 require the \u0060credential:create\u0060 scope when the import creates a credential. Under the matching mode \u0060id-only\u0060, a created credential gets the source id, so a missing credential that several projects of a package use blocks the import before it writes, with the reason \u0060used-in-several-projects\u0060. \u0060must-preexist\u0060 requires every referenced credential to already exist.",
         "x-ms-enum": {
           "name": "ImportPackageFormDataRequestCredentialMissingMode",
           "modelAsString": false,
@@ -50116,87 +50598,6 @@
             {
               "value": "team",
               "name": "Team"
-            }
-          ]
-        }
-      },
-      "UpdatePromotionSettingsRequestWhoCanPromote": {
-        "enum": [
-          "instanceAdmins",
-          "projectAdmins",
-          "projectAdminsAndEditors"
-        ],
-        "type": "string",
-        "description": "Who can promote a project and see its promotion reviews. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
-        "x-ms-enum": {
-          "name": "UpdatePromotionSettingsRequestWhoCanPromote",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "instanceAdmins",
-              "name": "InstanceAdmins"
-            },
-            {
-              "value": "projectAdmins",
-              "name": "ProjectAdmins"
-            },
-            {
-              "value": "projectAdminsAndEditors",
-              "name": "ProjectAdminsAndEditors"
-            }
-          ]
-        }
-      },
-      "UpdatePromotionSettingsRequestWhoCanApprove": {
-        "enum": [
-          "instanceAdmins",
-          "projectAdmins",
-          "projectAdminsAndEditors"
-        ],
-        "type": "string",
-        "description": "Who can see and approve the promotion reviews of a project. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
-        "x-ms-enum": {
-          "name": "UpdatePromotionSettingsRequestWhoCanApprove",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "instanceAdmins",
-              "name": "InstanceAdmins"
-            },
-            {
-              "value": "projectAdmins",
-              "name": "ProjectAdmins"
-            },
-            {
-              "value": "projectAdminsAndEditors",
-              "name": "ProjectAdminsAndEditors"
-            }
-          ]
-        }
-      },
-      "UpdatePromotionSettingsRequestWhoCanApply": {
-        "enum": [
-          "instanceAdmins",
-          "projectAdmins",
-          "projectAdminsAndEditors"
-        ],
-        "type": "string",
-        "description": "Who can apply changes into a project. \u0060instanceAdmins\u0060: only instance owners and admins. \u0060projectAdmins\u0060: also project admins, in their projects. \u0060projectAdminsAndEditors\u0060: also project admins and editors, in their projects.",
-        "x-ms-enum": {
-          "name": "UpdatePromotionSettingsRequestWhoCanApply",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "instanceAdmins",
-              "name": "InstanceAdmins"
-            },
-            {
-              "value": "projectAdmins",
-              "name": "ProjectAdmins"
-            },
-            {
-              "value": "projectAdminsAndEditors",
-              "name": "ProjectAdminsAndEditors"
             }
           ]
         }
@@ -51546,6 +51947,27 @@
             {
               "value": "month",
               "name": "Month"
+            }
+          ]
+        }
+      },
+      "ListExecutionLimitPolicies200ResponseDataItemScopesItem": {
+        "enum": [
+          "newProjects",
+          "personalProjects"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ListExecutionLimitPolicies200ResponseDataItemScopesItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "newProjects",
+              "name": "NewProjects"
+            },
+            {
+              "value": "personalProjects",
+              "name": "PersonalProjects"
             }
           ]
         }
@@ -54614,6 +55036,28 @@
           ]
         }
       },
+      "InstallPackage200ResponsePolicyRestrictionsCredentialTypesItemBlockedOn": {
+        "enum": [
+          "instance",
+          "projects"
+        ],
+        "type": "string",
+        "description": "instance: blocked on the instance by default. projects: allowed on the instance, but blocked in one or more projects.",
+        "x-ms-enum": {
+          "name": "InstallPackage200ResponsePolicyRestrictionsCredentialTypesItemBlockedOn",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "instance",
+              "name": "Instance"
+            },
+            {
+              "value": "projects",
+              "name": "Projects"
+            }
+          ]
+        }
+      },
       "ListCredentialTypePolicyDocuments200ResponseDataItemRulesItemAction": {
         "enum": [
           "allow",
@@ -54750,6 +55194,27 @@
         "type": "string",
         "x-ms-enum": {
           "name": "GetPromotionEnvironmentMissingProjects200ResponseDataItemIconType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "emoji",
+              "name": "Emoji"
+            },
+            {
+              "value": "icon",
+              "name": "Icon"
+            }
+          ]
+        }
+      },
+      "GetPromotionEnvironmentApplyPackageProjects200ResponseDataItemIconType": {
+        "enum": [
+          "emoji",
+          "icon"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetPromotionEnvironmentApplyPackageProjects200ResponseDataItemIconType",
           "modelAsString": false,
           "values": [
             {
@@ -55439,6 +55904,111 @@
           ]
         }
       },
+      "GetSourceControlStatus200ResponseDataItemContentImportPolicyViolationsItemManagedBy": {
+        "enum": [
+          "n8n",
+          "admin"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "GetSourceControlStatus200ResponseDataItemContentImportPolicyViolationsItemManagedBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "n8n",
+              "name": "N8N"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
+            }
+          ]
+        }
+      },
+      "PushSourceControl200ResponseDataItemContentImportPolicyViolationsItemManagedBy": {
+        "enum": [
+          "n8n",
+          "admin"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PushSourceControl200ResponseDataItemContentImportPolicyViolationsItemManagedBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "n8n",
+              "name": "N8N"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
+            }
+          ]
+        }
+      },
+      "PushSourceControl409ResponseConflictsItemContentImportPolicyViolationsItemManagedBy": {
+        "enum": [
+          "n8n",
+          "admin"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PushSourceControl409ResponseConflictsItemContentImportPolicyViolationsItemManagedBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "n8n",
+              "name": "N8N"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
+            }
+          ]
+        }
+      },
+      "PullSourceControl200ResponseItemContentImportPolicyViolationsItemManagedBy": {
+        "enum": [
+          "n8n",
+          "admin"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PullSourceControl200ResponseItemContentImportPolicyViolationsItemManagedBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "n8n",
+              "name": "N8N"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
+            }
+          ]
+        }
+      },
+      "PullSourceControl409ResponseItemContentImportPolicyViolationsItemManagedBy": {
+        "enum": [
+          "n8n",
+          "admin"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "PullSourceControl409ResponseItemContentImportPolicyViolationsItemManagedBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "n8n",
+              "name": "N8N"
+            },
+            {
+              "value": "admin",
+              "name": "Admin"
+            }
+          ]
+        }
+      },
       "GetVariables200ResponseDataItemProjectIconType": {
         "enum": [
           "emoji",
@@ -55571,6 +56141,7 @@
           "instance"
         ],
         "type": "string",
+        "description": "Return only the preferences of this scope",
         "x-ms-enum": {
           "name": "ListAiPreferencesScopeParameter",
           "modelAsString": false,
@@ -55709,7 +56280,7 @@
           "cancelled"
         ],
         "type": "string",
-        "description": "Status to filter the test runs by.",
+        "description": "Status to filter the test runs by",
         "x-ms-enum": {
           "name": "GetTestRunsStatusParameter",
           "modelAsString": false,
@@ -55766,6 +56337,27 @@
         "type": "string",
         "x-ms-enum": {
           "name": "PutExecutionLimitScopePolicyScopeParameter",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "newProjects",
+              "name": "NewProjects"
+            },
+            {
+              "value": "personalProjects",
+              "name": "PersonalProjects"
+            }
+          ]
+        }
+      },
+      "DeleteExecutionLimitScopePolicyScopeParameter": {
+        "enum": [
+          "newProjects",
+          "personalProjects"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "DeleteExecutionLimitScopePolicyScopeParameter",
           "modelAsString": false,
           "values": [
             {
@@ -55973,7 +56565,7 @@
           "updatedAt:desc"
         ],
         "type": "string",
-        "description": "Sort order for results.",
+        "description": "Sort order for results",
         "x-ms-enum": {
           "name": "ListFoldersSortByParameter",
           "modelAsString": false,
@@ -56267,6 +56859,7 @@
           "empty"
         ],
         "type": "string",
+        "description": "Use \u0060empty\u0060 to return only the variables that have no value",
         "x-ms-enum": {
           "name": "EmptyState",
           "modelAsString": false,
@@ -59563,6 +60156,98 @@
           }
         ]
       },
+      "CreateAiPreferenceRequestCreateUserAiPreferenceGenerated": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateAiPreferenceRequest"
+          },
+          {
+            "required": [
+              "scope",
+              "content"
+            ],
+            "type": "object",
+            "properties": {
+              "scope": {
+                "$ref": "#/components/schemas/UserScope"
+              },
+              "content": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string",
+                "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
+              },
+              "userId": {
+                "type": "string",
+                "description": "The ID of the user that owns the preference. Leave empty to create the preference for yourself.",
+                "format": "uuid"
+              }
+            },
+            "additionalProperties": false,
+            "description": "A preference for one user."
+          }
+        ]
+      },
+      "CreateAiPreferenceRequestProjectAiPreferenceGenerated": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateAiPreferenceRequest"
+          },
+          {
+            "required": [
+              "scope",
+              "content",
+              "projectId"
+            ],
+            "type": "object",
+            "properties": {
+              "scope": {
+                "$ref": "#/components/schemas/ProjectScope"
+              },
+              "content": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string",
+                "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
+              },
+              "projectId": {
+                "maxLength": 36,
+                "type": "string",
+                "description": "The ID of the project that owns the preference"
+              }
+            },
+            "additionalProperties": false,
+            "description": "A preference for one project."
+          }
+        ]
+      },
+      "CreateAiPreferenceRequestInstanceAiPreferenceGenerated": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreateAiPreferenceRequest"
+          },
+          {
+            "required": [
+              "scope",
+              "content"
+            ],
+            "type": "object",
+            "properties": {
+              "scope": {
+                "$ref": "#/components/schemas/InstanceScope"
+              },
+              "content": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string",
+                "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
+              }
+            },
+            "additionalProperties": false,
+            "description": "A preference for all users of the instance."
+          }
+        ]
+      },
       "PutProjectExecutionLimitRequestPutProjectExecutionLimitFromProjectGenerated": {
         "allOf": [
           {
@@ -60955,6 +61640,31 @@
           "type": "string"
         }
       }
+    },
+    "CreateUserAiPreferenceGenerated": {
+      "required": [
+        "scope",
+        "content"
+      ],
+      "type": "object",
+      "properties": {
+        "scope": {
+          "$ref": "#/components/schemas/UserScope"
+        },
+        "content": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "type": "string",
+          "description": "One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user that owns the preference. Leave empty to create the preference for yourself.",
+          "format": "uuid"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A preference for one user."
     },
     "PutProjectExecutionLimitFromProjectGenerated": {
       "required": [

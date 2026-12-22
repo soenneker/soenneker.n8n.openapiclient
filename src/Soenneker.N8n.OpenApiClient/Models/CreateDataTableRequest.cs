@@ -51,7 +51,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string FileId { get => _explicitNullValueFileId; set { _explicitNullValueFileId = value; AdditionalData?.Remove("fileId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fileId"); else _explicitNullProperties?.Remove("fileId"); } }
         private string _explicitNullValueFileId = default!;
 #endif
-        /// <summary>Set to true if the first row of the CSV file holds the column names. Applies only when you set `fileId`. The default is true.</summary>
+        /// <summary>Whether the first row of the CSV file holds the column names. Applies only when you set `fileId`. The default is true.</summary>
         public bool? HasHeaders { get => _explicitNullValueHasHeaders; set { _explicitNullValueHasHeaders = value; AdditionalData?.Remove("hasHeaders"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hasHeaders"); else _explicitNullProperties?.Remove("hasHeaders"); } }
         private bool? _explicitNullValueHasHeaders = default!;
         /// <summary>Name of the data table</summary>

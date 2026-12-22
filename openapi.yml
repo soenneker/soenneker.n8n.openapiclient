@@ -10,7 +10,7 @@ info:
     name: Sustainable Use License
     url: https://github.com/n8n-io/n8n/blob/master/LICENSE.md
   version: 1.1.1
-  x-n8n-version: 3.7.4
+  x-n8n-version: 3.8.0
 externalDocs:
   description: n8n API documentation
   url: https://docs.n8n.io/api/
@@ -1678,14 +1678,18 @@ paths:
               - user
               - project
               - instance
+            description: Return only the preferences of this scope
           required: false
+          description: Return only the preferences of this scope
           name: scope
           in: query
         - schema:
             type: string
             minLength: 1
             maxLength: 36
+            description: Return only the preferences of this project. Use it with no scope or with the `project` scope.
           required: false
+          description: Return only the preferences of this project. Use it with no scope or with the `project` scope.
           name: projectId
           in: query
       responses:
@@ -1771,31 +1775,17 @@ paths:
         content:
           application/json:
             schema:
+              oneOf:
+                - $ref: '#/components/schemas/createUserAiPreference.generated'
+                - $ref: '#/components/schemas/projectAiPreference.generated'
+                - $ref: '#/components/schemas/instanceAiPreference.generated'
+              discriminator:
+                propertyName: scope
+                mapping:
+                  user: '#/components/schemas/createUserAiPreference.generated'
+                  project: '#/components/schemas/projectAiPreference.generated'
+                  instance: '#/components/schemas/instanceAiPreference.generated'
               type: object
-              properties:
-                content:
-                  type: string
-                  minLength: 1
-                  maxLength: 2000
-                  description: One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first.
-                scope:
-                  type: string
-                  enum:
-                    - user
-                    - project
-                    - instance
-                projectId:
-                  type: string
-                  nullable: true
-                  maxLength: 36
-                userId:
-                  type: string
-                  nullable: true
-                  format: uuid
-              required:
-                - content
-                - scope
-              additionalProperties: false
       responses:
         '201':
           description: Operation successful.
@@ -1835,7 +1825,7 @@ paths:
             type: string
             format: uuid
           required: true
-          description: The ID of the AI preference.
+          description: The ID of the AI preference
           name: aiPreferenceId
           in: path
       responses:
@@ -1868,7 +1858,7 @@ paths:
             type: string
             format: uuid
           required: true
-          description: The ID of the AI preference.
+          description: The ID of the AI preference
           name: aiPreferenceId
           in: path
       requestBody:
@@ -1876,31 +1866,17 @@ paths:
         content:
           application/json:
             schema:
+              oneOf:
+                - $ref: '#/components/schemas/updateUserAiPreference.generated'
+                - $ref: '#/components/schemas/projectAiPreference.generated'
+                - $ref: '#/components/schemas/instanceAiPreference.generated'
+              discriminator:
+                propertyName: scope
+                mapping:
+                  user: '#/components/schemas/updateUserAiPreference.generated'
+                  project: '#/components/schemas/projectAiPreference.generated'
+                  instance: '#/components/schemas/instanceAiPreference.generated'
               type: object
-              properties:
-                content:
-                  type: string
-                  minLength: 1
-                  maxLength: 2000
-                  description: One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first.
-                scope:
-                  type: string
-                  enum:
-                    - user
-                    - project
-                    - instance
-                projectId:
-                  type: string
-                  nullable: true
-                  maxLength: 36
-                userId:
-                  type: string
-                  nullable: true
-                  format: uuid
-              required:
-                - content
-                - scope
-              additionalProperties: false
       responses:
         '200':
           description: Operation successful.
@@ -1937,7 +1913,7 @@ paths:
             type: string
             format: uuid
           required: true
-          description: The ID of the AI preference.
+          description: The ID of the AI preference
           name: aiPreferenceId
           in: path
       responses:
@@ -2105,7 +2081,7 @@ paths:
                           properties:
                             type:
                               type: string
-                              description: Full node type name, such as n8n-nodes-example.exampleNode.
+                              description: 'Full type name: a node type such as n8n-nodes-example.exampleNode, or a credential type such as exampleApi.'
                             blockedOn:
                               type: string
                               enum:
@@ -2114,15 +2090,38 @@ paths:
                               description: 'instance: blocked on the instance by default. projects: allowed on the instance, but blocked in one or more projects.'
                             optInAvailable:
                               type: boolean
-                              description: Whether a project can allow this node type. True when an instance policy blocks the node type unless a project allows it.
+                              description: Whether a project can allow this type. True when an instance policy blocks the type unless a project allows it.
                           required:
                             - type
                             - blockedOn
                             - optInAvailable
                         description: Blocked node types from this package. Lists only the node types that are blocked.
+                      credentialTypes:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            type:
+                              type: string
+                              description: 'Full type name: a node type such as n8n-nodes-example.exampleNode, or a credential type such as exampleApi.'
+                            blockedOn:
+                              type: string
+                              enum:
+                                - instance
+                                - projects
+                              description: 'instance: blocked on the instance by default. projects: allowed on the instance, but blocked in one or more projects.'
+                            optInAvailable:
+                              type: boolean
+                              description: Whether a project can allow this type. True when an instance policy blocks the type unless a project allows it.
+                          required:
+                            - type
+                            - blockedOn
+                            - optInAvailable
+                        description: Blocked credential types from this package. Lists only the credential types that are blocked.
                     required:
                       - nodeTypes
-                    description: Node types from this package that a node type policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when node type policies are not licensed. An empty nodeTypes list means that no policy blocks a node type from this package.
+                      - credentialTypes
+                    description: Node types and credential types from this package that a policy blocks. The install does not fail because of a policy. Absent when no policy was evaluated, for example when policies are not licensed. An empty list means that no policy blocks a type of that kind from this package.
                 required:
                   - packageName
                   - installedVersion
@@ -3256,7 +3255,7 @@ paths:
                   type: boolean
                   default: false
                   example: false
-                  description: If true, unredacts and merges existing credential data with the provided data. If false, replaces the entire data object.
+                  description: Whether to unredact and merge existing credential data with the provided data. If false, replaces the entire data object.
       responses:
         '200':
           description: Operation successful.
@@ -3360,7 +3359,7 @@ paths:
       operationId: transferCredential
       tags:
         - Credential
-      summary: Transfer a credential to another project.
+      summary: Transfer a credential to another project
       description: |-
         Transfer a credential to another project.
 
@@ -3382,7 +3381,7 @@ paths:
               properties:
                 destinationProjectId:
                   type: string
-                  description: The ID of the project to transfer the credential to.
+                  description: The ID of the project to transfer the credential to
                   example: VmwOO9HeTEj20kxM
               required:
                 - destinationProjectId
@@ -3552,7 +3551,7 @@ paths:
         - DataTable
       summary: List all data tables
       description: |-
-        Retrieve a list of all data tables with optional filtering, sorting, and pagination. Each table includes `sizeBytes`, the value the `size` sort option orders by.
+        Retrieve a list of all data tables with optional filtering, sorting, and pagination. Each table includes `sizeBytes`. The `size` sort option orders by the disk space of each table. When the data tables are near the storage limit, the disk space can be higher than `sizeBytes`, so the order can differ from the `sizeBytes` values.
 
         Requires the `dataTable:list` API key scope.
       x-required-scope: dataTable:list
@@ -3653,7 +3652,7 @@ paths:
                           description: Timestamp when the table was last updated
                         sizeBytes:
                           type: integer
-                          description: Physical storage in bytes, including indexes and internal overhead. Not reduced immediately by row deletion, and may be a few seconds stale.
+                          description: Storage in bytes that the table uses, including its indexes. When all data tables together are near the storage limit, only the rows that exist are counted, so deleting rows reduces it. Otherwise it can stay the same after rows are deleted. The value may be a few seconds stale.
                       required:
                         - id
                         - name
@@ -3739,7 +3738,7 @@ paths:
                   description: ID of a CSV file that you uploaded in the n8n editor. If you set it, n8n fills the new table with the rows from that file. Only a session-authenticated caller can upload a file, so an API-key caller cannot use this field.
                 hasHeaders:
                   type: boolean
-                  description: Set to true if the first row of the CSV file holds the column names. Applies only when you set `fileId`. The default is true.
+                  description: Whether the first row of the CSV file holds the column names. Applies only when you set `fileId`. The default is true.
               required:
                 - name
                 - columns
@@ -4318,7 +4317,7 @@ paths:
                       enum:
                         - id
                   default: count
-                  description: 'count: return only the number of rows inserted. id: return an array of objects with the id of each inserted row. all: return the full row data for all inserted rows.'
+                  description: Count returns the number of inserted rows. The ID option returns the ID of each inserted row. All returns the full data of each inserted row.
               required:
                 - data
       responses:
@@ -4494,11 +4493,11 @@ paths:
                 returnData:
                   type: boolean
                   default: false
-                  description: 'Set to true to return the upserted row(s): the matching rows if updated, or the new row if one was inserted. Set to false to return true on success.'
+                  description: Whether to return the upserted rows. This returns the matching rows after an update, or the new row after an insert. When this is off, the operation returns true on success.
                 dryRun:
                   type: boolean
                   default: false
-                  description: Set to true to preview the change without saving it.
+                  description: Whether to preview the change without saving it
               required:
                 - filter
                 - data
@@ -4670,7 +4669,7 @@ paths:
                       minItems: 1
                   required:
                     - filters
-                  description: Filter conditions to match rows for update.
+                  description: Filter conditions that select the rows to update
                 data:
                   type: object
                   additionalProperties:
@@ -4685,11 +4684,11 @@ paths:
                 returnData:
                   type: boolean
                   default: false
-                  description: Set to true to return the updated row(s). Set to false to return true on success.
+                  description: Whether to return the updated rows. When this is off, the operation returns true on success.
                 dryRun:
                   type: boolean
                   default: false
-                  description: Set to true to preview the change without saving it.
+                  description: Whether to preview the change without saving it
               required:
                 - filter
                 - data
@@ -4843,7 +4842,7 @@ paths:
               - 'false'
             default: 'false'
           required: false
-          description: If true, return the deleted rows. If false, return true on success.
+          description: Whether to return the deleted rows. When this is off, the operation returns true on success.
           name: returnData
           in: query
         - schema:
@@ -4853,7 +4852,7 @@ paths:
               - 'false'
             default: 'false'
           required: false
-          description: If true, preview which rows would be deleted without actually deleting them.
+          description: Whether to preview which rows would be deleted without deleting them
           name: dryRun
           in: query
       responses:
@@ -5064,9 +5063,9 @@ paths:
               - completed
               - error
               - cancelled
-            description: Status to filter the test runs by.
+            description: Status to filter the test runs by
           required: false
-          description: Status to filter the test runs by.
+          description: Status to filter the test runs by
           name: status
           in: query
       responses:
@@ -5242,7 +5241,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the test run.
+          description: The ID of the test run
           name: runId
           in: path
       responses:
@@ -5345,7 +5344,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the test run.
+          description: The ID of the test run
           name: runId
           in: path
       responses:
@@ -5459,7 +5458,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the test run.
+          description: The ID of the test run
           name: runId
           in: path
       responses:
@@ -5503,7 +5502,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Returns the named execution limit policies, sorted by name, with the number of projects that have each policy.
+        Returns the named execution limit policies, sorted by name. Each policy has `projectCount`, the number of team projects that have it, and `scopes`, the scopes that use it.
 
         Requires the `executionLimit:read` API key scope.
       x-required-scope: executionLimit:read
@@ -5533,6 +5532,12 @@ paths:
                           maxLength: 128
                           description: The name of the policy. Each policy has a different name.
                           example: Standard team
+                        description:
+                          type: string
+                          nullable: true
+                          maxLength: 255
+                          description: An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.
+                          example: Limits for the teams on the standard plan.
                         periodUnit:
                           type: string
                           enum:
@@ -5551,14 +5556,26 @@ paths:
                         projectCount:
                           type: integer
                           minimum: 0
-                          description: The number of projects that have this policy.
+                          description: The number of team projects that have this policy. Personal projects are not counted. See `scopes`.
                           example: 3
+                        scopes:
+                          type: array
+                          items:
+                            type: string
+                            enum:
+                              - newProjects
+                              - personalProjects
+                          description: The scopes that use this policy, sorted by name. With `newProjects`, each new team project gets this policy. With `personalProjects`, all personal projects use this policy. The list is empty when no scope uses the policy.
+                          example:
+                            - personalProjects
                       required:
                         - id
                         - name
+                        - description
                         - periodUnit
                         - maxExecutions
                         - projectCount
+                        - scopes
                   nextCursor:
                     type: string
                     nullable: true
@@ -5583,7 +5600,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Creates a named policy with no projects. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.
+        Creates a named policy with no projects and no scopes, so `projectCount` is 0 and `scopes` is empty. The maximum cannot be above the instance limit when the policy period fits in the instance period. The name must not be used by another policy.
 
         Requires the `executionLimit:update` API key scope.
       x-required-scope: executionLimit:update
@@ -5602,6 +5619,12 @@ paths:
                   maxLength: 128
                   description: The name of the policy. Each policy has a different name.
                   example: Standard team
+                description:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                  description: An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.
+                  example: Limits for the teams on the standard plan.
                 periodUnit:
                   type: string
                   enum:
@@ -5654,7 +5677,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Returns one named policy and the number of projects that have it.
+        Returns one named policy, with `projectCount`, the number of team projects that have it, and `scopes`, the scopes that use it. When `scopes` has `personalProjects`, the policy applies to all personal projects.
 
         Requires the `executionLimit:read` API key scope.
       x-required-scope: executionLimit:read
@@ -5691,7 +5714,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Changes the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period.
+        Changes the given fields of a policy. Fields that are not in the body keep their values. A new period or maximum applies to each project of the policy. A changed maximum cannot be above the instance limit when the policy period fits in the instance period. The response has the current `projectCount` and `scopes` of the policy.
 
         Requires the `executionLimit:update` API key scope.
       x-required-scope: executionLimit:update
@@ -5715,6 +5738,12 @@ paths:
                   maxLength: 128
                   description: The name of the policy. Each policy has a different name.
                   example: Standard team
+                description:
+                  type: string
+                  nullable: true
+                  maxLength: 255
+                  description: An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.
+                  example: Limits for the teams on the standard plan.
                 periodUnit:
                   type: string
                   enum:
@@ -5798,7 +5827,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Creates a policy with the period and maximum of this policy and a new name. The copy has no projects.
+        Creates a policy with the description, the period, and the maximum of this policy and a new name. The copy has no projects and no scopes, so `projectCount` is 0 and `scopes` is empty.
 
         Requires the `executionLimit:update` API key scope.
       x-required-scope: executionLimit:update
@@ -6431,7 +6460,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Returns the limit that applies to a project. A team project has `source` `policy` (a named policy, with its ID and name), `project` (its own limits), or `none`. A personal project uses the `personalProjects` scope policy: `policy` when that scope has one, otherwise `none`. Returns 404 for an unknown project.
+        Returns the limit that applies to a project. A team project has `source` `policy` (a named policy), `project` (its own limits), or `none`. `policy` holds the `id`, `name`, `periodUnit`, and `maxExecutions` of the limit. When `source` is `project`, `policy.id` and `policy.name` are `null`. When `source` is `none`, `policy` is `null`. A personal project uses the `personalProjects` scope policy: `source` is `policy` when that scope has one, otherwise `none`. Returns 404 for an unknown project.
 
         Requires the `executionLimit:read` API key scope.
       x-required-scope: executionLimit:read
@@ -6467,7 +6496,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Sets where the limit of a team project comes from. `source: project` sets limits for this project only. `source: policy` gives the project a named policy. Either one replaces what the project had, and the last write wins. Limits set with `source: project` cannot be above the instance limit when the project period fits in the instance period. A `GET` response is not a valid `PUT` body. A personal project is rejected with 400.
+        Sets where the limit of a team project comes from. `source: project` sets limits for this project only. `source: policy` gives the project a named policy. Either one replaces what the project had, and the last write wins. Returns the limit of the project in the same shape as `GET`. Limits set with `source: project` cannot be above the instance limit when the project period fits in the instance period. A `GET` response is not a valid `PUT` body. A personal project is rejected with 400.
 
         Requires the `executionLimit:update` API key scope.
       x-required-scope: executionLimit:update
@@ -6556,7 +6585,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Returns the ID and name of the named policy of the scope. When the scope has no policy, both values are `null`. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.
+        Returns the named policy of the scope in `policy`, with its `id`, `name`, `description`, `periodUnit`, and `maxExecutions`. When the scope has no policy, `policy` is `null`. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.
 
         Requires the `executionLimit:read` API key scope.
       x-required-scope: executionLimit:read
@@ -6595,7 +6624,7 @@ paths:
       description: |-
         **Preview** — breaking changes may still occur without major version bump.
 
-        Gives the scope a named policy, or removes its policy when `policyId` is `null`. Each new team project gets the policy of the `newProjects` scope, while existing team projects keep their policy. Every personal project uses the policy of the `personalProjects` scope, with each personal project counting its own executions. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A `GET` response is not a valid `PUT` body: send `policyId` only. The `defaultProjectMaxExecutions` of the instance execution limit is a different setting, and this route does not change it.
+        Gives the scope a named policy. To remove the policy of the scope, use `DELETE`. Returns the policy of the scope in the same shape as `GET`. Each new team project gets the policy of the `newProjects` scope, while existing team projects keep their policy. Every personal project uses the policy of the `personalProjects` scope, with each personal project counting its own executions. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400. An unknown policy returns 404. The policy of the project-specific limits of a project returns 400. A `GET` response is not a valid `PUT` body: send `policyId` only.
 
         Requires the `executionLimit:update` API key scope.
       x-required-scope: executionLimit:update
@@ -6618,9 +6647,8 @@ paths:
               properties:
                 policyId:
                   type: string
-                  nullable: true
                   format: uuid
-                  description: The ID of a named policy, or null to remove the policy of the scope.
+                  description: The ID of a named policy.
               required:
                 - policyId
               additionalProperties: false
@@ -6641,6 +6669,41 @@ paths:
           $ref: '#/components/responses/notFound'
         '415':
           $ref: '#/components/responses/unsupportedMediaType'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+        '503':
+          $ref: '#/components/responses/serviceUnavailable'
+    delete:
+      operationId: deleteExecutionLimitScopePolicy
+      tags:
+        - ExecutionLimits
+      summary: 'Preview: Remove the execution limit policy of a scope'
+      description: |-
+        **Preview** — breaking changes may still occur without major version bump.
+
+        Removes the named policy of the scope. When you remove the policy of the `newProjects` scope, new team projects get no policy, and existing team projects keep their policy. When you remove the policy of the `personalProjects` scope, personal projects have no limit of their own. When the scope has no policy, returns 204 and changes nothing. Supported scopes are `newProjects` and `personalProjects`. Another scope returns 400.
+
+        Requires the `executionLimit:update` API key scope.
+      x-required-scope: executionLimit:update
+      parameters:
+        - schema:
+            type: string
+            enum:
+              - newProjects
+              - personalProjects
+          required: true
+          description: The scope of the policy. `newProjects` holds the policy of new team projects. `personalProjects` holds the policy of all personal projects.
+          name: scope
+          in: path
+      responses:
+        '204':
+          description: Operation successful.
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
         '429':
           $ref: '#/components/responses/tooManyRequests'
         '503':
@@ -7411,12 +7474,12 @@ paths:
                 startedAfter:
                   type: string
                   format: date-time
-                  description: Only stop executions that started after this time.
+                  description: Only stop executions that started after this time
                   example: 2024-01-01T00:00:00.000Z
                 startedBefore:
                   type: string
                   format: date-time
-                  description: Only stop executions that started before this time.
+                  description: Only stop executions that started before this time
                   example: 2024-12-31T23:59:59.999Z
               required:
                 - status
@@ -7731,7 +7794,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the project, or `personal` for the calling user's own personal project.
+          description: The ID of the project, or `personal` for the calling user's own personal project
           name: projectId
           in: path
         - schema:
@@ -7759,9 +7822,9 @@ paths:
               - createdAt:desc
               - updatedAt:asc
               - updatedAt:desc
-            description: Sort order for results.
+            description: Sort order for results
           required: false
-          description: Sort order for results.
+          description: Sort order for results
           name: sortBy
           in: query
         - schema:
@@ -7929,7 +7992,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the project, or `personal` for the calling user's own personal project.
+          description: The ID of the project, or `personal` for the calling user's own personal project
           name: projectId
           in: path
       requestBody:
@@ -8015,13 +8078,13 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the project, or `personal` for the calling user's own personal project.
+          description: The ID of the project, or `personal` for the calling user's own personal project
           name: projectId
           in: path
         - schema:
             type: string
           required: true
-          description: The ID of the folder.
+          description: The ID of the folder
           name: folderId
           in: path
       responses:
@@ -8087,13 +8150,13 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the project, or `personal` for the calling user's own personal project.
+          description: The ID of the project, or `personal` for the calling user's own personal project
           name: projectId
           in: path
         - schema:
             type: string
           required: true
-          description: The ID of the folder.
+          description: The ID of the folder
           name: folderId
           in: path
       requestBody:
@@ -8173,22 +8236,22 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the project, or `personal` for the calling user's own personal project.
+          description: The ID of the project, or `personal` for the calling user's own personal project
           name: projectId
           in: path
         - schema:
             type: string
           required: true
-          description: The ID of the folder.
+          description: The ID of the folder
           name: folderId
           in: path
         - schema:
             type: string
             minLength: 1
             maxLength: 36
-            description: Optional target folder ID to move workflows and sub-folders into before deleting.
+            description: Optional target folder ID to move workflows and sub-folders into before deleting
           required: false
-          description: Optional target folder ID to move workflows and sub-folders into before deleting.
+          description: Optional target folder ID to move workflows and sub-folders into before deleting
           name: transferToFolderId
           in: query
       responses:
@@ -9096,7 +9159,7 @@ paths:
                     - create-stub
                     - create-with-values
                   default: create-stub
-                  description: What to do when a credential reference cannot be resolved. `create-stub` (default) creates empty credential placeholders in the target project for missing references. `create-with-values` also creates them, seeded from the expression data bundled in the package (see the export option `credentialExportPolicy`); a reference the package carries no data for falls back to an empty stub. A credential created with package data is listed under `credentials.seeded` when the package confirms that all source data was retained. Otherwise, also when the package has no completeness flag, it is listed under `credentials.incomplete` and blocks workflow publishing with `incomplete-credential`. `create-stub` and `create-with-values` require the `credential:create` scope when the import creates a credential. `must-preexist` requires every referenced credential to already exist.
+                  description: What to do when a credential reference cannot be resolved. `create-stub` (default) creates empty credential placeholders in the target project for missing references. `create-with-values` also creates them, seeded from the expression data bundled in the package (see the export option `credentialExportPolicy`); a reference the package carries no data for falls back to an empty stub. A credential created with package data is listed under `credentials.seeded` when the package confirms that all source data was retained. Otherwise, also when the package has no completeness flag, it is listed under `credentials.incomplete` and blocks workflow publishing with `incomplete-credential`. `create-stub` and `create-with-values` require the `credential:create` scope when the import creates a credential. Under the matching mode `id-only`, a created credential gets the source id, so a missing credential that several projects of a package use blocks the import before it writes, with the reason `used-in-several-projects`. `must-preexist` requires every referenced credential to already exist.
                 credentialConflictPolicy:
                   type: string
                   enum:
@@ -10019,8 +10082,8 @@ paths:
         Agent definitions include referenced skills, custom tools, and schedules.
         Knowledge base files and runtime data are excluded.
 
-        Select Preferences with `preferenceIds`, or include project Preferences with `includePreferences=true`. Personal Preferences require explicit IDs and must belong to the caller. Project Preferences can belong to team or personal projects. Preference export also needs `aiPreference:export`. Packages with Preferences use format 2 and require a destination that supports this format. Older readers reject them. Packages without Preferences or explicit Skill selections keep format 1.
-        Use `skillIds` for selected project or instance Skills. Use `includeSkills` with `projectIds` to include all project Skills. These options require `skill:export`. Skills always export their latest saved content, frontmatter, and supported reference files. Source connections and credentials do not travel. Explicit selection uses package format 2. Older destinations reject that format.
+        Select Preferences with `preferenceIds`, or include project Preferences with `includePreferences=true`. Personal Preferences require explicit IDs and must belong to the caller. Project Preferences can belong to team or personal projects. Preference export also needs `aiPreference:export`. Packages with Preferences or a Skill selection use format 2, also when the selection finds no Skills. They require a destination that supports this format. Older readers reject them. Other packages keep format 1.
+        Use `skillIds` for selected project or instance Skills. Use `includeSkills` with `projectIds` to include all project Skills. These options require `skill:export`. Skills always export their latest saved content, frontmatter, and supported reference files. Synced Skills use saved content without contacting the source. Source connections, credentials, and pending updates do not travel.
 
         Requires one of these API key scopes: `project:export`, `workflow:export`, `agent:export`, `aiPreference:export`, `skill:export`.
       x-required-scope: project:export,workflow:export,agent:export,aiPreference:export,skill:export
@@ -10055,6 +10118,10 @@ paths:
                 includeSkills:
                   type: boolean
                   description: Include all Skills owned by the selected projects. Requires projectIds and Skill read access.
+                includeSkillAvailability:
+                  type: boolean
+                  description: Preview. Only instances with the preview turned on accept this option. It writes each exported Skill with its n8n Assistant and MCP client availability, and the import sets both. The package then uses format 3. Defaults to false.
+                  example: true
                 agentIds:
                   type: array
                   items:
@@ -11272,6 +11339,10 @@ paths:
                   required:
                     - type
                     - value
+                  description: 'The icon of the project. For an emoji, use `{"type": "emoji", "value": "🚀"}`. For an icon, use `{"type": "icon", "value": "layers"}`. An icon can also have a `color`, for example `--node--icon--color--blue`.'
+                  example:
+                    type: emoji
+                    value: 🚀
                 description:
                   type: string
                   nullable: true
@@ -11289,6 +11360,10 @@ paths:
                     required:
                       - key
                       - value
+                  description: 'Custom attributes for the OpenTelemetry spans of the executions in this project. Each key must be unique and not empty. Example: `[{"key": "team", "value": "marketing"}]`.'
+                  example:
+                    - key: team
+                      value: marketing
                 type:
                   type: string
                   readOnly: true
@@ -11669,7 +11744,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the user.
+          description: The ID of the user
           name: userId
           in: path
       requestBody:
@@ -11721,7 +11796,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the user.
+          description: The ID of the user
           name: userId
           in: path
       responses:
@@ -11744,7 +11819,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Returns who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Instance owners and admins can always promote, approve, and apply.
+        Returns whether promotion reviews are on, whether every promote needs a review, and whether project environments are on. Instance owners and admins can always approve. Project admins and project editors can promote and apply in their own projects, and approve the reviews of their projects in which they made no promotion run.
 
         Requires the `promotions:manageEnvironments` API key scope.
       x-required-scope: promotions:manageEnvironments
@@ -11771,7 +11846,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Changes who can promote, approve, and apply in their own projects, whether every promote needs a review, and whether project environments are on. Send only the settings to change. A setting that you leave out keeps its value. Each who-can setting gives its scopes to the project admin and project editor roles. Custom project roles keep their own scopes. When reviewsEnabled is false, every promote pushes to the base branch, whatever the Promote environment and requireApproval say. When reviewsEnabled is true and requireApproval is alwaysRequired, every promote with a gitlab provider pushes a new branch and opens a merge request. A git provider has no reviews, so each Promote environment keeps its own setting. To turn project environments off, delete the project environments first. Otherwise the request returns 409 and saves nothing.
+        Changes whether promotion reviews are on, whether every promote needs a review, and whether project environments are on. Send only the settings to change. A setting that you leave out keeps its value. When reviewsEnabled is false, every promote pushes to the base branch, whatever the Promote environment and requireApproval say. When reviewsEnabled is true and requireApproval is alwaysRequired, every promote with a gitlab provider pushes a new branch and opens a merge request. A git provider has no reviews, so each Promote environment keeps its own setting. To turn project environments off, delete the project environments first. Otherwise the request returns 409 and saves nothing.
 
         Requires the `promotions:manageEnvironments` API key scope.
       x-required-scope: promotions:manageEnvironments
@@ -11782,27 +11857,6 @@ paths:
             schema:
               type: object
               properties:
-                whoCanPromote:
-                  type: string
-                  enum:
-                    - instanceAdmins
-                    - projectAdmins
-                    - projectAdminsAndEditors
-                  description: 'Who can promote a project and see its promotion reviews. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
-                whoCanApprove:
-                  type: string
-                  enum:
-                    - instanceAdmins
-                    - projectAdmins
-                    - projectAdminsAndEditors
-                  description: 'Who can see and approve the promotion reviews of a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
-                whoCanApply:
-                  type: string
-                  enum:
-                    - instanceAdmins
-                    - projectAdmins
-                    - projectAdminsAndEditors
-                  description: 'Who can apply changes into a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
                 reviewsEnabled:
                   type: boolean
                   description: 'Whether promotion reviews are on. `false`: every promote pushes to the base branch, whatever the Promote environment and `requireApproval` say. The default is `true`.'
@@ -12658,7 +12712,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Deletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423.
+        Deletes the environment with its project links and local checkout. Its provider is kept. Nothing in the Git repository changes. The open promotion reviews of the environment close in n8n. Their merge requests stay open on the Git host. Another operation on the same environment returns 423. While open promotion reviews of a Promote environment hold a linked project, the delete returns 409. Close them first.
 
         Requires the `promotions:manageEnvironments` API key scope.
       x-required-scope: promotions:manageEnvironments
@@ -12679,6 +12733,8 @@ paths:
           $ref: '#/components/responses/forbidden'
         '404':
           $ref: '#/components/responses/notFound'
+        '409':
+          $ref: '#/components/responses/conflict'
         '423':
           $ref: '#/components/responses/locked'
         '429':
@@ -12826,7 +12882,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Reads the package at the Apply branch tip and returns its team projects whose IDs do not exist on this instance. Projects are matched by ID, not by name. An ID that a personal project uses counts as existing. Create each project with `POST /projects`, using the returned id, name, icon, description, and customTelemetryTags. The new project is empty, and the caller becomes its project admin. Then use the project Apply flow to apply its resources. An empty `data` means that no setup is needed. `git` is null when the branch has no package yet. Requires an Apply environment with instance scope.
+        Reads the package at the Apply branch tip and returns its team projects whose IDs do not exist on this instance. Projects are matched by ID, not by name. An ID that a personal project uses counts as existing. Create each project with `POST /projects`, using the returned id, name, icon, description, and customTelemetryTags. The new project is empty, and the caller becomes its project admin. For a project Apply environment, link the new project with `POST /promotions/environments/{promotionEnvironmentId}/projects/{projectId}`. Then use the project Apply flow to apply its resources. An empty `data` means that no setup is needed. `git` is null when the branch has no package yet. Requires an Apply environment.
 
         Requires the `promotions:readEnvironments` API key scope.
       x-required-scope: promotions:readEnvironments
@@ -12881,6 +12937,8 @@ paths:
                                 - icon
                             value:
                               type: string
+                            color:
+                              type: string
                           required:
                             - type
                             - value
@@ -12919,6 +12977,113 @@ paths:
           $ref: '#/components/responses/tooManyRequests'
         '503':
           $ref: '#/components/responses/serviceUnavailable'
+  /promotions/environments/{promotionEnvironmentId}/apply/package-projects:
+    get:
+      operationId: getPromotionEnvironmentApplyPackageProjects
+      tags:
+        - Promotions
+      summary: 'Beta: List the team projects in the package of an Apply environment'
+      description: |-
+        **Beta** — breaking changes may still occur without major version bump.
+
+        Reads the package at the Apply branch tip and returns its team projects. `missing` is true when no project on this instance has the ID of the project. A project Apply environment can link a project only when its package holds exactly one project. Link it with `POST /promotions/environments/{promotionEnvironmentId}/projects/{projectId}`. When `missing` is true, create the project with `POST /projects` first. `git` is null when the branch has no package yet. Requires an Apply environment.
+
+        Requires the `promotions:readEnvironments` API key scope.
+      x-required-scope: promotions:readEnvironments
+      parameters:
+        - schema:
+            type: string
+            format: uuid
+          required: true
+          description: The ID of the promotion environment.
+          name: promotionEnvironmentId
+          in: path
+      responses:
+        '200':
+          description: Operation successful.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  environmentId:
+                    type: string
+                    minLength: 1
+                    maxLength: 36
+                  git:
+                    type: object
+                    nullable: true
+                    properties:
+                      commitSha:
+                        type: string
+                      branchName:
+                        type: string
+                    required:
+                      - commitSha
+                      - branchName
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                          minLength: 1
+                        name:
+                          type: string
+                        icon:
+                          type: object
+                          properties:
+                            type:
+                              type: string
+                              enum:
+                                - emoji
+                                - icon
+                            value:
+                              type: string
+                            color:
+                              type: string
+                          required:
+                            - type
+                            - value
+                        description:
+                          type: string
+                        customTelemetryTags:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              key:
+                                type: string
+                              value:
+                                type: string
+                            required:
+                              - key
+                              - value
+                        missing:
+                          type: boolean
+                      required:
+                        - id
+                        - name
+                        - missing
+                required:
+                  - environmentId
+                  - git
+                  - data
+        '400':
+          $ref: '#/components/responses/badRequest'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '403':
+          $ref: '#/components/responses/forbidden'
+        '404':
+          $ref: '#/components/responses/notFound'
+        '423':
+          $ref: '#/components/responses/locked'
+        '429':
+          $ref: '#/components/responses/tooManyRequests'
+        '503':
+          $ref: '#/components/responses/serviceUnavailable'
   /promotions/environments/{promotionEnvironmentId}/projects/{projectId}:
     post:
       operationId: addProjectToPromotionEnvironment
@@ -12928,7 +13093,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Links a team project to a project-scoped environment. A project can have one environment for each direction. A direction without a project environment uses the instance environment. A link to a Promote environment first removes the project from the repository of the instance Promote environment, when that repository holds the project. n8n commits the removal to the base branch and pushes it. This commit does not use a promotion branch (`createBranchOnPromotion`) and does not wait for an approval. Another operation on the instance Promote environment returns 423. The provider credentials need push access to the base branch of the instance Promote environment. When the Git host rejects the push, for example on a protected branch, the link fails with 400 and nothing is saved. Other Git errors are those of a Promote (400 or 503).
+        Links a team project to a project-scoped environment. A project can have one environment for each direction. A new link needs an environment without a linked project, else it returns 409. A direction without a project environment uses the default environment. Another operation on the environment returns 423. When n8n cannot check the lock, the link returns 503. A link to an Apply environment reads the Apply branch of its repository. The repository must hold this project and no other project, else the link fails with 400. Another operation on the default Apply environment returns 423. A link to an Apply environment writes nothing to Git. A link to a Promote environment first removes the project from the repository of the default Promote environment, when that repository holds the project. n8n commits the removal to the base branch and pushes it. This commit does not use a promotion branch (`createBranchOnPromotion`) and does not wait for an approval. Another operation on the default Promote environment returns 423. The provider credentials need push access to the base branch of the default Promote environment. When the Git host rejects the push, for example on a protected branch, the link fails with 400 and nothing is saved. Other Git errors are those of a Promote (400 or 503). Open promotion reviews of the default Promote environment that hold the project return 409. Close them first. When n8n pushed the commit but did not save the link, the request returns 503 or 500 and the message says so. Send the request again.
 
         Requires the `promotions:manageEnvironments` API key scope.
       x-required-scope: promotions:manageEnvironments
@@ -12982,6 +13147,8 @@ paths:
           $ref: '#/components/responses/locked'
         '429':
           $ref: '#/components/responses/tooManyRequests'
+        '500':
+          $ref: '#/components/responses/internalServerError'
         '503':
           $ref: '#/components/responses/serviceUnavailable'
     delete:
@@ -12991,6 +13158,8 @@ paths:
       summary: 'Beta: Unlink a project from a promotion environment'
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
+
+        Unlinks a team project from a project-scoped environment. The project then uses the default environment of that direction. The unlink changes nothing in Git, and the repository of the project environment keeps its last content. A project that is not linked returns 204. While project environments are off, the request returns 403. Without `project:update` on the project, the request returns 403. When the project is linked to another environment of that direction, the request returns 409. Open promotion reviews of a Promote environment that hold the project return 409. Close them first. For a Promote unlink, another operation on the project environment returns 423.
 
         Requires the `promotions:manageEnvironments` API key scope.
       x-required-scope: promotions:manageEnvironments
@@ -13019,6 +13188,8 @@ paths:
           $ref: '#/components/responses/notFound'
         '409':
           $ref: '#/components/responses/conflict'
+        '423':
+          $ref: '#/components/responses/locked'
         '429':
           $ref: '#/components/responses/tooManyRequests'
         '503':
@@ -13511,7 +13682,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Returns the content before and after the change for up to 50 resources of the whole-instance Apply preview. Send the `commitSha` and the resource `key` values from the preview. The branch side is read at that commit. The instance side is read now, so a `revision` that differs from the preview means the resource changed after the preview. A data table that a deleted project owns but no workflow uses has its current content as `before`. `missingKeys` lists requested resources that neither side holds anymore, and such credentials and variables, which have no content to show. Credential content holds expressions only. Variable values are left out, and `valueHidden` is true, unless the user has the variable:list scope.
+        Returns the content before and after the change for up to 50 resources of the whole-instance Apply preview. Send the `commitSha` and the resource `key` values from the preview. The branch side is read at that commit. The instance side is read now, so a `revision` that differs from the preview means the resource changed after the preview. A data table that a deleted project owns but no workflow uses has its current content as `before`. `missingKeys` lists requested resources that neither side holds anymore, such credentials and variables, which have no content to show, and credentials that the user cannot read. Credential content holds expressions only. Variable values are left out, and `valueHidden` is true, unless the user has the variable:list scope.
 
         Requires the `promotions:apply` API key scope.
       x-required-scope: promotions:apply
@@ -13584,7 +13755,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Compares a team project on this instance with the branch of its promotion environment for that direction. For `promote` the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. A custom project role with the promotions:promote scope can promote its project, whatever the setting says. For `apply` the preview is what applying the branch changes on this instance, and the key needs the promotions:apply scope. Instance owners and admins can always apply. Project admins and editors can apply into their project when the whoCanApply setting allows their role. A custom project role with the promotions:apply scope can apply into its project, whatever the setting says. `resources` lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its `key`, `type`, `id`, `change` and the `parentKey` of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where `selectable` is true by `workflowIds` and `folderIds`; the project itself is always included. `dependencies` links each workflow to the resources it uses; selecting the workflow sends a dependency when `included` is true. A deleted promote workflow with `movedToProject`, or an added one with `movedFromProject`, moved between projects; promoting it is refused until it moves back. `blocker` is set when an open review holds the changes of a Promote. For `promote`, `missingDependencies` lists the credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that the branch does not hold after the Promote. `warnings` lists the references to a credential, workflow or variable that does not exist on this instance. The two lists cover the whole project, so use `consumers` to find the entries of a selection. An entry never gives the owner of the dependency. It gives the project in `project` only when you can access that project. A Promote of workflows that have an entry in `missingDependencies` needs confirmMissingDependencies. A warning needs no confirmation. For `apply`, `check` lists what blocks the Apply. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that a workflow of the project on the branch uses and that is not usable on this instance after the Apply. The list covers every workflow of the project on the branch, so use `consumers` to find the entries of a selection. An entry with `condition` depends on the selection: it holds only when the selection includes (`target-selected`) or does not include (`target-not-selected`) the workflow with the `id` of the entry. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). `revision` identifies this preview: send it as expectedPreviewRevision with Promote or Apply. `commitSha` is the commit the preview was read from.
+        Compares a team project on this instance with the branch of its promotion environment for that direction. For `promote` the preview is what a promotion sends to the branch, and the key needs the promotions:promote scope. Instance owners and admins can always promote. Project admins and editors can promote their project. A custom project role with the promotions:promote scope can promote its project. For `apply` the preview is what applying the branch changes on this instance, and the key needs the promotions:apply scope. Instance owners and admins can always apply. Project admins and editors can apply into their project. A custom project role with the promotions:apply scope can apply into its project. `resources` lists the changed projects, folders, workflows, credentials, data tables, variables and tags, each with its `key`, `type`, `id`, `change` and the `parentKey` of the project or folder that holds it. It also lists unchanged resources that give context, such as parent folders. Select the workflows and folders where `selectable` is true by `workflowIds` and `folderIds`; the project itself is always included. `dependencies` links each workflow to the resources it uses; selecting the workflow sends a dependency when `included` is true. A deleted promote workflow with `movedToProject`, or an added one with `movedFromProject`, moved between projects; promoting it is refused until it moves back. `blocker` is set when an open review holds the changes of a Promote. For `promote`, `missingDependencies` lists the credentials, sub-workflows and error workflows of other projects that the workflows of this project use, and that the branch does not hold after the Promote. `warnings` lists the references to a credential, workflow or variable that does not exist on this instance. The two lists cover the whole project, so use `consumers` to find the entries of a selection. An entry never gives the owner of the dependency. It gives the project in `project` only when you can access that project. A Promote of workflows that have an entry in `missingDependencies` needs confirmMissingDependencies. A warning needs no confirmation. For `apply`, `check` lists what blocks the Apply. `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that a workflow of the project on the branch uses and that is not usable on this instance after the Apply. The list covers every workflow of the project on the branch, so use `consumers` to find the entries of a selection. An entry with `condition` depends on the selection: it holds only when the selection includes (`target-selected`) or does not include (`target-not-selected`) the workflow with the `id` of the entry. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). `revision` identifies this preview: send it as expectedPreviewRevision with Promote or Apply. `commitSha` is the commit the preview was read from.
 
         Requires one of these API key scopes: `promotions:promote`, `promotions:apply`.
       x-required-scope: promotions:promote,promotions:apply
@@ -13890,7 +14061,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Promotes a chosen set of a team project's workflows and folders to the branch of the project's Promote environment. The project's own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with 'Nothing to promote' means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project's change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status `preview-changed` means the project on this instance or its branch changed since that review, and nothing was pushed. Promote does not write a credential of another project, or of a personal project, to the branch. A credential, sub-workflow or error workflow that a selected workflow uses is a missing dependency when a personal project owns it, or when another team project owns it and the branch does not hold it. When the selection has missing dependencies, send confirmMissingDependencies to promote without them. Without it, status `missing-dependencies` returns them in `missingDependencies`, and nothing is pushed. With expectedPreviewRevision, the confirmation covers exactly the lists of the reviewed preview. Status `promoted` includes counts and git, and lists the confirmed entries in `missingDependencies`. Inspect status before reading counts. When the requireApproval setting is alwaysRequired, the push always goes to a new branch, whatever the environment setting is. Instance owners and admins can always promote. Project admins and editors can promote their project when the whoCanPromote setting allows their role. A custom project role with the promotions:promote scope can promote its project, whatever the setting says. Another operation on the same environment returns 423.
+        Promotes a chosen set of a team project's workflows and folders to the branch of the project's Promote environment. The project's own details (name, icon, description and telemetry tags) are always written, so a request without workflowIds and folderIds promotes only the project. A selected folder is written with the folders above it; a renamed or moved folder moves the workflows inside it on the branch, without changing their content. Status 400 with 'Nothing to promote' means the branch already matches the selection. Send ids only; the server reads each one now, so the push carries the current state. Live and archived workflows the project owns are exported, so an archived id stays on the branch as archived; an id whose workflow is gone from the instance leaves the branch, matching the project's change list. A workflow that moved into or out of the project since the branch was written is refused with 400; move it back first. A deletion the branch does not hold under this project rejects the whole request before any write. Requires a Promote environment to resolve for the project (its own Promote environment, otherwise the instance Promote environment). Optionally send expectedPreviewRevision with the revision of the reviewed Promote preview. Status `preview-changed` means the project on this instance or its branch changed since that review, and nothing was pushed. Promote does not write a credential of another project, or of a personal project, to the branch. A credential, sub-workflow or error workflow that a selected workflow uses is a missing dependency when a personal project owns it, or when another team project owns it and the branch does not hold it. When the selection has missing dependencies, send confirmMissingDependencies to promote without them. Without it, status `missing-dependencies` returns them in `missingDependencies`, and nothing is pushed. With expectedPreviewRevision, the confirmation covers exactly the lists of the reviewed preview. Status `promoted` includes counts and git, and lists the confirmed entries in `missingDependencies`. Inspect status before reading counts. When the requireApproval setting is alwaysRequired, the push always goes to a new branch, whatever the environment setting is. Instance owners and admins can always promote. Project admins and editors can promote their project. A custom project role with the promotions:promote scope can promote its project. Another operation on the same environment returns 423.
 
         Requires the `promotions:promote` API key scope.
       x-required-scope: promotions:promote
@@ -13977,7 +14148,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Applies selected changes from the project's Apply branch. The project's name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status `source-changed` means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status `preview-changed` means this instance changed since that review and nothing was imported. Status `blocked` returns the blockers before import writes: bindings that need setup, conflicts with this instance, and missing dependencies (an entry of `check.missingDependencies` with `blocking: true`, or an entry with `blocking: false` that Continue did not confirm). `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). Resolve an entry with `blocking: true` before you apply again. To apply without an entry with `blocking: false`, send `confirmMissingDependencies: true` with Continue. Apply never creates a credential of another project. The workflow keeps its reference to the credential. Apply cannot move a selected workflow or a folder of this project between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status `applied` includes counts, warnings and `missingDependencies`: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Instance owners and admins can always apply. Project admins and editors can apply into their project when the whoCanApply setting allows their role. A custom project role with the promotions:apply scope can apply into its project, whatever the setting says. Another operation on the same environment returns 423.
+        Applies selected changes from the project's Apply branch. The project's name, icon, description and telemetry tags always come from the branch, so a request without workflowIds and folderIds applies only the project. The server imports the selected workflow IDs present on the branch for this project. It removes a selected workflow owned by this project when the branch does not hold it. Duplicate or invalid IDs reject the whole request. Unselected content stays unchanged. A selected workflow or folder is created, or moved within the project to match the branch, together with the folders above it, and those folders take the name on the branch; other folders stay as they are. Optionally send expectedSource with the environmentId, branchName, and full commitSha from the reviewed change preview. Status `source-changed` means the source changed since that review and nothing was imported. Optionally send expectedPreviewRevision with the revision of the reviewed Apply preview. Status `preview-changed` means this instance changed since that review and nothing was imported. Status `blocked` returns the blockers before import writes: bindings that need setup, conflicts with this instance, and missing dependencies (an entry of `check.missingDependencies` with `blocking: true`, or an entry with `blocking: false` that Continue did not confirm). `check.missingDependencies` lists every credential, variable, sub-workflow and error workflow that the applied workflows use and that is not usable on this instance after the Apply. The group `needs-action` holds what you can resolve, and the group `outside-access` holds what is in a project that you cannot access, or what the branch does not hold in a project (reason `not-on-branch`). Resolve an entry with `blocking: true` before you apply again. To apply without an entry with `blocking: false`, send `confirmMissingDependencies: true` with Continue. Apply never creates a credential of another project. The workflow keeps its reference to the credential. Apply cannot move a selected workflow or a folder of this project between projects. It returns a `moved` conflict in `blocked` with both projects. For a personal project, the conflict gives only the ID. Retain environmentId and git for Continue. Status `applied` includes counts, warnings and `missingDependencies`: the confirmed entries, which are still missing on this instance. Inspect status before reading counts. Requires an Apply environment for the project: its own Apply environment, otherwise the instance Apply environment. The importer checks user write permissions. Instance owners and admins can always apply. Project admins and editors can apply into their project. A custom project role with the promotions:apply scope can apply into its project. Another operation on the same environment returns 423.
 
         Requires the `promotions:apply` API key scope.
       x-required-scope: promotions:apply
@@ -14180,7 +14351,7 @@ paths:
       description: |-
         **Beta** — breaking changes may still occur without major version bump.
 
-        Returns the promotion reviews that the Inbox of the key owner shows. Instance owners and admins see all reviews. Other users see the reviews of the projects where their project role can read reviews, through the whoCanPromote or whoCanApprove setting, or through a custom project role with the promotions:readReviews scope. Only instance owners and admins see a review of a whole-instance promotion. `state` selects the open or the closed reviews, as the Inbox tabs do. The list starts with the newest activity. The first page reads all open reviews from the Git host and records their new states. The next pages read only their own reviews and record no state, so paging does not move a review. An approval or a close between two pages can still move a review. `title`, `webUrl`, `headCommitSha` and `hasConflicts` come from the Git host. `remoteError` tells why they are missing. Returns 403 when the instance does not use promotion reviews.
+        Returns the promotion reviews that the Inbox of the key owner shows. Instance owners and admins see all reviews. Other users see the reviews of the projects where their project role can read reviews, through the project admin or project editor role, or through a custom project role with the promotions:readReviews scope. Only instance owners and admins see a review of a whole-instance promotion. `state` selects the open or the closed reviews, as the Inbox tabs do. The list starts with the newest activity. The first page reads all open reviews from the Git host and records their new states. The next pages read only their own reviews and record no state, so paging does not move a review. An approval or a close between two pages can still move a review. `title`, `webUrl`, `headCommitSha` and `hasConflicts` come from the Git host. `remoteError` tells why they are missing. Returns 403 when the instance does not use promotion reviews.
 
         Requires the `promotions:readReviews` API key scope.
       x-required-scope: promotions:readReviews
@@ -16019,6 +16190,11 @@ paths:
                                     type: string
                                   scope:
                                     type: string
+                                  managedBy:
+                                    type: string
+                                    enum:
+                                      - n8n
+                                      - admin
                                   matchedRuleId:
                                     type: string
                                   projectId:
@@ -16252,6 +16428,11 @@ paths:
                                     type: string
                                   scope:
                                     type: string
+                                  managedBy:
+                                    type: string
+                                    enum:
+                                      - n8n
+                                      - admin
                                   matchedRuleId:
                                     type: string
                                   projectId:
@@ -16432,6 +16613,11 @@ paths:
                                     type: string
                                   scope:
                                     type: string
+                                  managedBy:
+                                    type: string
+                                    enum:
+                                      - n8n
+                                      - admin
                                   matchedRuleId:
                                     type: string
                                   projectId:
@@ -16643,6 +16829,11 @@ paths:
                                 type: string
                               scope:
                                 type: string
+                              managedBy:
+                                type: string
+                                enum:
+                                  - n8n
+                                  - admin
                               matchedRuleId:
                                 type: string
                               projectId:
@@ -16816,6 +17007,11 @@ paths:
                                 type: string
                               scope:
                                 type: string
+                              managedBy:
+                                type: string
+                                enum:
+                                  - n8n
+                                  - admin
                               matchedRuleId:
                                 type: string
                               projectId:
@@ -17201,9 +17397,9 @@ paths:
       operationId: getTag
       tags:
         - Tags
-      summary: Retrieves a tag
+      summary: Retrieve a tag
       description: |-
-        Retrieves a tag.
+        Retrieve a tag.
 
         Requires the `tag:read` API key scope.
       x-required-scope: tag:read
@@ -17211,7 +17407,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the tag.
+          description: The ID of the tag
           name: tagId
           in: path
       responses:
@@ -17243,7 +17439,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the tag.
+          description: The ID of the tag
           name: tagId
           in: path
       requestBody:
@@ -17317,7 +17513,7 @@ paths:
         - Tags
       summary: Delete a tag
       description: |-
-        Deletes a tag.
+        Delete a tag.
 
         Requires the `tag:delete` API key scope.
       x-required-scope: tag:delete
@@ -17325,7 +17521,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the tag.
+          description: The ID of the tag
           name: tagId
           in: path
       responses:
@@ -17653,7 +17849,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the user.
+          description: The ID of the user
           name: userId
           in: path
         - schema:
@@ -17691,7 +17887,7 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the user.
+          description: The ID of the user
           name: userId
           in: path
       requestBody:
@@ -17744,14 +17940,18 @@ paths:
         - schema:
             type: string
             example: VmwOO9HeTEj20kxM
+            description: Return only the variables of this project. Use `null` to return only global variables.
           required: false
+          description: Return only the variables of this project. Use `null` to return only global variables.
           name: projectId
           in: query
         - schema:
             type: string
             enum:
               - empty
+            description: Use `empty` to return only the variables that have no value
           required: false
+          description: Use `empty` to return only the variables that have no value
           name: state
           in: query
       responses:
@@ -17930,7 +18130,7 @@ paths:
           $ref: '#/components/responses/unprocessableEntity'
         '429':
           $ref: '#/components/responses/tooManyRequests'
-  /variables/{id}:
+  /variables/{variableId}:
     put:
       operationId: updateVariable
       tags:
@@ -17945,8 +18145,8 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the variable.
-          name: id
+          description: The ID of the variable
+          name: variableId
           in: path
       requestBody:
         required: true
@@ -18008,8 +18208,8 @@ paths:
         - schema:
             type: string
           required: true
-          description: The ID of the variable.
-          name: id
+          description: The ID of the variable
+          name: variableId
           in: path
       responses:
         '204':
@@ -23666,6 +23866,67 @@ components:
         - tools
         - activeVersion
         - parentFolder
+    createUserAiPreference.generated:
+      type: object
+      properties:
+        scope:
+          type: string
+          enum:
+            - user
+          description: 'Where the preference applies: `user` for one user, `project` for one project, or `instance` for all users'
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first.
+        userId:
+          type: string
+          format: uuid
+          description: The ID of the user that owns the preference. Leave empty to create the preference for yourself.
+      required:
+        - scope
+        - content
+      additionalProperties: false
+      description: A preference for one user.
+    projectAiPreference.generated:
+      type: object
+      properties:
+        scope:
+          type: string
+          enum:
+            - project
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first.
+        projectId:
+          type: string
+          maxLength: 36
+          description: The ID of the project that owns the preference
+      required:
+        - scope
+        - content
+        - projectId
+      additionalProperties: false
+      description: A preference for one project.
+    instanceAiPreference.generated:
+      type: object
+      properties:
+        scope:
+          type: string
+          enum:
+            - instance
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first.
+      required:
+        - scope
+        - content
+      additionalProperties: false
+      description: A preference for all users of the instance.
     aiPreferencePublicDto.generated:
       type: object
       properties:
@@ -23706,6 +23967,29 @@ components:
         - source
         - createdAt
         - updatedAt
+    updateUserAiPreference.generated:
+      type: object
+      properties:
+        scope:
+          type: string
+          enum:
+            - user
+          description: 'Where the preference applies: `user` for one user, `project` for one project, or `instance` for all users'
+        content:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: One instruction, written as the user would say it. At most 2000 characters. A scope that already holds 50 preferences refuses a new one, so edit or delete one first.
+        userId:
+          type: string
+          format: uuid
+          description: The ID of the user that owns the preference
+      required:
+        - scope
+        - content
+        - userId
+      additionalProperties: false
+      description: A preference for one user.
     policyNameSelector.generated:
       type: object
       properties:
@@ -24129,7 +24413,7 @@ components:
           description: Timestamp when the table was last updated
         sizeBytes:
           type: integer
-          description: Physical storage in bytes, including indexes and internal overhead. Not reduced immediately by row deletion, and may be a few seconds stale.
+          description: Storage in bytes that the table uses, including its indexes. When all data tables together are near the storage limit, only the rows that exist are counted, so deleting rows reduces it. Otherwise it can stay the same after rows are deleted. The value may be a few seconds stale.
       required:
         - id
         - name
@@ -24190,6 +24474,12 @@ components:
           maxLength: 128
           description: The name of the policy. Each policy has a different name.
           example: Standard team
+        description:
+          type: string
+          nullable: true
+          maxLength: 255
+          description: An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.
+          example: Limits for the teams on the standard plan.
         periodUnit:
           type: string
           enum:
@@ -24208,14 +24498,26 @@ components:
         projectCount:
           type: integer
           minimum: 0
-          description: The number of projects that have this policy.
+          description: The number of team projects that have this policy. Personal projects are not counted. See `scopes`.
           example: 3
+        scopes:
+          type: array
+          items:
+            type: string
+            enum:
+              - newProjects
+              - personalProjects
+          description: The scopes that use this policy, sorted by name. With `newProjects`, each new team project gets this policy. With `personalProjects`, all personal projects use this policy. The list is empty when no scope uses the policy.
+          example:
+            - personalProjects
       required:
         - id
         - name
+        - description
         - periodUnit
         - maxExecutions
         - projectCount
+        - scopes
     instanceExecutionLimitDto.generated:
       type: object
       properties:
@@ -24248,39 +24550,44 @@ components:
             - policy
           description: 'Where the limit of the project comes from: `none` (no limit), `project` (the limits of this project only) or `policy` (a named policy).'
           example: policy
-        policyId:
-          type: string
+        policy:
+          type: object
           nullable: true
-          format: uuid
-          description: The ID of the named policy when `source` is `policy`, else null.
-        policyName:
-          type: string
-          nullable: true
-          description: The name of the named policy when `source` is `policy`, else null.
-          example: Standard team
-        periodUnit:
-          type: string
-          nullable: true
-          enum:
-            - day
-            - week
-            - month
-            - null
-          description: The period over which the project counts its executions. Null when `source` is `none`.
-          example: month
-        maxExecutions:
-          type: integer
-          nullable: true
-          minimum: 1
-          maximum: 2147483647
-          description: Maximum executions of the project per period, or null for no limit.
-          example: 10000
+          properties:
+            id:
+              type: string
+              nullable: true
+              format: uuid
+              description: The ID of the named policy, or null when `source` is `project`.
+            name:
+              type: string
+              nullable: true
+              description: The name of the named policy, or null when `source` is `project`.
+              example: Standard team
+            periodUnit:
+              type: string
+              enum:
+                - day
+                - week
+                - month
+              description: The period over which the project counts its executions.
+              example: month
+            maxExecutions:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 2147483647
+              description: Maximum executions of the project per period, or null for no limit.
+              example: 10000
+          required:
+            - id
+            - name
+            - periodUnit
+            - maxExecutions
+          description: The limit of the project. Null when `source` is `none`.
       required:
         - source
-        - policyId
-        - policyName
-        - periodUnit
-        - maxExecutions
+        - policy
     putProjectExecutionLimitFromProject.generated:
       type: object
       properties:
@@ -24328,19 +24635,50 @@ components:
     executionLimitScopePolicyDto.generated:
       type: object
       properties:
-        policyId:
-          type: string
+        policy:
+          type: object
           nullable: true
-          format: uuid
-          description: The ID of the policy, or null for no policy.
-        policyName:
-          type: string
-          nullable: true
-          description: The name of the policy, or null for no policy.
-          example: Standard team
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: The ID of the policy.
+            name:
+              type: string
+              minLength: 1
+              maxLength: 128
+              description: The name of the policy. Each policy has a different name.
+              example: Standard team
+            description:
+              type: string
+              nullable: true
+              maxLength: 255
+              description: An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.
+              example: Limits for the teams on the standard plan.
+            periodUnit:
+              type: string
+              enum:
+                - day
+                - week
+                - month
+              description: The period over which each project counts its executions.
+              example: month
+            maxExecutions:
+              type: integer
+              nullable: true
+              minimum: 1
+              maximum: 2147483647
+              description: Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number.
+              example: 10000
+          required:
+            - id
+            - name
+            - description
+            - periodUnit
+            - maxExecutions
+          description: The named policy of the scope, or null when the scope has no policy.
       required:
-        - policyId
-        - policyName
+        - policy
     executionTagsPublicDto.generated:
       type: array
       items:
@@ -26375,6 +26713,11 @@ components:
                 type: string
               scope:
                 type: string
+              managedBy:
+                type: string
+                enum:
+                  - n8n
+                  - admin
               matchedRuleId:
                 type: string
               projectId:
@@ -26603,7 +26946,8 @@ components:
             - not-on-instance
             - access-required
             - incompatible-usage-scope
-          description: 'For `not_found` of a credential named by id, when the caller can read all credentials: `not-on-instance` (no credential has the id), `access-required` (the credential exists, but it is not shared with the target project), or `incompatible-usage-scope` (the credential is not a project credential).'
+            - used-in-several-projects
+          description: 'For `not_found` of a credential named by id. When the caller can read all credentials: `not-on-instance` (no credential has the id), `access-required` (the credential exists, but it is not shared with the target project), or `incompatible-usage-scope` (the credential is not a project credential). For each caller: `used-in-several-projects` (an earlier project of the package already uses the id for a credential that the import creates).'
         sourceId:
           type: string
         targetId:
@@ -27260,6 +27604,11 @@ components:
                 type: string
               scope:
                 type: string
+              managedBy:
+                type: string
+                enum:
+                  - n8n
+                  - admin
               matchedRuleId:
                 type: string
               projectId:
@@ -27342,6 +27691,11 @@ components:
                 type: string
               scope:
                 type: string
+              managedBy:
+                type: string
+                enum:
+                  - n8n
+                  - admin
               matchedRuleId:
                 type: string
               projectId:
@@ -27711,27 +28065,6 @@ components:
     promotionSettingsPublicDto.generated:
       type: object
       properties:
-        whoCanPromote:
-          type: string
-          enum:
-            - instanceAdmins
-            - projectAdmins
-            - projectAdminsAndEditors
-          description: 'Who can promote a project and see its promotion reviews. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
-        whoCanApprove:
-          type: string
-          enum:
-            - instanceAdmins
-            - projectAdmins
-            - projectAdminsAndEditors
-          description: 'Who can see and approve the promotion reviews of a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
-        whoCanApply:
-          type: string
-          enum:
-            - instanceAdmins
-            - projectAdmins
-            - projectAdminsAndEditors
-          description: 'Who can apply changes into a project. `instanceAdmins`: only instance owners and admins. `projectAdmins`: also project admins, in their projects. `projectAdminsAndEditors`: also project admins and editors, in their projects.'
         reviewsEnabled:
           type: boolean
           description: 'Whether promotion reviews are on. `false`: every promote pushes to the base branch, whatever the Promote environment and `requireApproval` say. The default is `true`.'
@@ -27745,9 +28078,6 @@ components:
           type: boolean
           description: Whether project environments are on for this instance.
       required:
-        - whoCanPromote
-        - whoCanApprove
-        - whoCanApply
         - reviewsEnabled
         - requireApproval
         - projectEnvironments
@@ -30340,6 +30670,8 @@ components:
                       - icon
                   value:
                     type: string
+                  color:
+                    type: string
                 required:
                   - type
                   - value
@@ -30703,6 +31035,8 @@ components:
                     - icon
                 value:
                   type: string
+                color:
+                  type: string
               required:
                 - type
                 - value
@@ -30742,6 +31076,8 @@ components:
                     - emoji
                     - icon
                 value:
+                  type: string
+                color:
                   type: string
               required:
                 - type

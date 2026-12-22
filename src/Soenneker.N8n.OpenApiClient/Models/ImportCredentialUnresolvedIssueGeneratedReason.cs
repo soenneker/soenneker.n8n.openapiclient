@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
-    /// <summary>For `not_found` of a credential named by id, when the caller can read all credentials: `not-on-instance` (no credential has the id), `access-required` (the credential exists, but it is not shared with the target project), or `incompatible-usage-scope` (the credential is not a project credential).</summary>
+    /// <summary>For `not_found` of a credential named by id. When the caller can read all credentials: `not-on-instance` (no credential has the id), `access-required` (the credential exists, but it is not shared with the target project), or `incompatible-usage-scope` (the credential is not a project credential). For each caller: `used-in-several-projects` (an earlier project of the package already uses the id for a credential that the import creates).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ImportCredentialUnresolvedIssueGeneratedReason
     {
@@ -18,6 +18,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
         [EnumMember(Value = "incompatible-usage-scope")]
         #pragma warning disable CS1591
         IncompatibleUsageScope,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "used-in-several-projects")]
+        #pragma warning disable CS1591
+        UsedInSeveralProjects,
         #pragma warning restore CS1591
     }
 }

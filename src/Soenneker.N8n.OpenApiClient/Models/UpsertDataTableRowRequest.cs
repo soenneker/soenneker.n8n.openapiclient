@@ -39,7 +39,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.UpsertDataTableRowRequestData Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.UpsertDataTableRowRequestData _explicitNullValueData = default!;
 #endif
-        /// <summary>Set to true to preview the change without saving it.</summary>
+        /// <summary>Whether to preview the change without saving it</summary>
         public bool? DryRun { get => _explicitNullValueDryRun; set { _explicitNullValueDryRun = value; AdditionalData?.Remove("dryRun"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dryRun"); else _explicitNullProperties?.Remove("dryRun"); } }
         private bool? _explicitNullValueDryRun = default!;
         /// <summary>Filter conditions to match an existing row. If no row matches, n8n inserts a new row.</summary>
@@ -52,7 +52,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.UpsertDataTableRowRequestFilter Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.UpsertDataTableRowRequestFilter _explicitNullValueFilter = default!;
 #endif
-        /// <summary>Set to true to return the upserted row(s): the matching rows if updated, or the new row if one was inserted. Set to false to return true on success.</summary>
+        /// <summary>Whether to return the upserted rows. This returns the matching rows after an update, or the new row after an insert. When this is off, the operation returns true on success.</summary>
         public bool? ReturnData { get => _explicitNullValueReturnData; set { _explicitNullValueReturnData = value; AdditionalData?.Remove("returnData"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("returnData"); else _explicitNullProperties?.Remove("returnData"); } }
         private bool? _explicitNullValueReturnData = default!;
         /// <summary>

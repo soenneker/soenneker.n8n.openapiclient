@@ -92,7 +92,7 @@ namespace Soenneker.N8n.OpenApiClient.DataTables.Item.Rows.Delete
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DeleteRequestBuilderDeleteQueryParameters 
         {
-            /// <summary>If true, preview which rows would be deleted without actually deleting them.</summary>
+            /// <summary>Whether to preview which rows would be deleted without deleting them</summary>
             [QueryParameter("dryRun")]
             public global::Soenneker.N8n.OpenApiClient.Models.DeleteDataTableRowsDryRunParameter? DryRun { get; set; }
             /// <summary>JSON string of filter conditions. Required to prevent accidental deletion of all data.</summary>
@@ -105,7 +105,7 @@ namespace Soenneker.N8n.OpenApiClient.DataTables.Item.Rows.Delete
             [QueryParameter("filter")]
             public string Filter { get; set; }
 #endif
-            /// <summary>If true, return the deleted rows. If false, return true on success.</summary>
+            /// <summary>Whether to return the deleted rows. When this is off, the operation returns true on success.</summary>
             [QueryParameter("returnData")]
             public global::Soenneker.N8n.OpenApiClient.Models.DeleteDataTableRowsReturnDataParameter? ReturnData { get; set; }
         }

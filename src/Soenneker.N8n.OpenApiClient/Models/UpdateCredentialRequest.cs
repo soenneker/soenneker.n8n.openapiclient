@@ -58,7 +58,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>Whether this credential is available globally</summary>
         public bool? IsGlobal { get => _explicitNullValueIsGlobal; set { _explicitNullValueIsGlobal = value; AdditionalData?.Remove("isGlobal"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isGlobal"); else _explicitNullProperties?.Remove("isGlobal"); } }
         private bool? _explicitNullValueIsGlobal = default!;
-        /// <summary>If true, unredacts and merges existing credential data with the provided data. If false, replaces the entire data object.</summary>
+        /// <summary>Whether to unredact and merge existing credential data with the provided data. If false, replaces the entire data object.</summary>
         public bool? IsPartialData { get => _explicitNullValueIsPartialData; set { _explicitNullValueIsPartialData = value; AdditionalData?.Remove("isPartialData"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isPartialData"); else _explicitNullProperties?.Remove("isPartialData"); } }
         private bool? _explicitNullValueIsPartialData = default!;
         /// <summary>Whether this credential has resolvable fields</summary>

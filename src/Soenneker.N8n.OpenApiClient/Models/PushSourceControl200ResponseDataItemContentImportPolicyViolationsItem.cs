@@ -23,6 +23,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("kind") is { } nullNodeKind && nullNodeKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Kind = null;
             if (parseNode.GetChildNode("limit") is null) { _explicitNullValueLimit = default!; _explicitNullProperties?.Remove("limit"); }
             else if (parseNode.GetChildNode("limit") is { } nullNodeLimit && nullNodeLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Limit = null;
+            if (parseNode.GetChildNode("managedBy") is null) { _explicitNullValueManagedBy = default!; _explicitNullProperties?.Remove("managedBy"); }
+            else if (parseNode.GetChildNode("managedBy") is { } nullNodeManagedBy && nullNodeManagedBy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ManagedBy = null;
             if (parseNode.GetChildNode("matchedRuleId") is null) { _explicitNullValueMatchedRuleId = default!; _explicitNullProperties?.Remove("matchedRuleId"); }
             else if (parseNode.GetChildNode("matchedRuleId") is { } nullNodeMatchedRuleId && nullNodeMatchedRuleId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MatchedRuleId = null;
             if (parseNode.GetChildNode("message") is null) { _explicitNullValueMessage = default!; _explicitNullProperties?.Remove("message"); }
@@ -72,6 +74,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>The limit property</summary>
         public double? Limit { get => _explicitNullValueLimit; set { _explicitNullValueLimit = value; AdditionalData?.Remove("limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("limit"); else _explicitNullProperties?.Remove("limit"); } }
         private double? _explicitNullValueLimit = default!;
+        /// <summary>The managedBy property</summary>
+        public global::Soenneker.N8n.OpenApiClient.Models.PushSourceControl200ResponseDataItemContentImportPolicyViolationsItemManagedBy? ManagedBy { get => _explicitNullValueManagedBy; set { _explicitNullValueManagedBy = value; AdditionalData?.Remove("managedBy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("managedBy"); else _explicitNullProperties?.Remove("managedBy"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.PushSourceControl200ResponseDataItemContentImportPolicyViolationsItemManagedBy? _explicitNullValueManagedBy = default!;
         /// <summary>The matchedRuleId property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -191,11 +196,12 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "checkId", n => { CheckId = n.GetStringValue(); } },
                 { "kind", n => { Kind = n.GetStringValue(); } },
                 { "limit", n => { Limit = n.GetDoubleValue(); } },
+                { "managedBy", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PushSourceControl200ResponseDataItemContentImportPolicyViolationsItemManagedBy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueManagedBy = default; _explicitNullProperties?.Remove("managedBy"); AdditionalData["managedBy"] = unknown; } else { ManagedBy = parsed; AdditionalData.Remove("managedBy"); } } },
                 { "matchedRuleId", n => { MatchedRuleId = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "optInAvailable", n => { OptInAvailable = n.GetBoolValue(); } },
@@ -219,6 +225,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteStringValue("checkId", CheckId);
             writer.WriteStringValue("kind", Kind);
             writer.WriteDoubleValue("limit", Limit);
+            writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.PushSourceControl200ResponseDataItemContentImportPolicyViolationsItemManagedBy>("managedBy", ManagedBy);
             writer.WriteStringValue("matchedRuleId", MatchedRuleId);
             writer.WriteStringValue("message", Message);
             writer.WriteBoolValue("optInAvailable", OptInAvailable);

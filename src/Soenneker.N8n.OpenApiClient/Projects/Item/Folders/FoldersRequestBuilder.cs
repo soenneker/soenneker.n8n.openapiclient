@@ -19,7 +19,7 @@ namespace Soenneker.N8n.OpenApiClient.Projects.Item.Folders
     public partial class FoldersRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.projects.item.folders.item collection</summary>
-        /// <param name="position">The ID of the folder.</param>
+        /// <param name="position">The ID of the folder</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Projects.Item.Folders.Item.WithFolderItemRequestBuilder"/></returns>
         public global::Soenneker.N8n.OpenApiClient.Projects.Item.Folders.Item.WithFolderItemRequestBuilder this[string position]
         {
@@ -184,7 +184,7 @@ namespace Soenneker.N8n.OpenApiClient.Projects.Item.Folders
             [QueryParameter("skip")]
             public string Skip { get; set; }
 #endif
-            /// <summary>Sort order for results.</summary>
+            /// <summary>Sort order for results</summary>
             [QueryParameter("sortBy")]
             public global::Soenneker.N8n.OpenApiClient.Models.ListFoldersSortByParameter? SortBy { get; set; }
             /// <summary>Number of items to return. Defaults to 10.</summary>

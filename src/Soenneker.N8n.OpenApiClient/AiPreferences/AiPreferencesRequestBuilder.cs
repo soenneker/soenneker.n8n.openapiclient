@@ -19,7 +19,7 @@ namespace Soenneker.N8n.OpenApiClient.AiPreferences
     public partial class AiPreferencesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.aiPreferences.item collection</summary>
-        /// <param name="position">The ID of the AI preference.</param>
+        /// <param name="position">The ID of the AI preference</param>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.AiPreferences.Item.WithAiPreferenceItemRequestBuilder"/></returns>
         public global::Soenneker.N8n.OpenApiClient.AiPreferences.Item.WithAiPreferenceItemRequestBuilder this[Guid position]
         {
@@ -167,23 +167,19 @@ namespace Soenneker.N8n.OpenApiClient.AiPreferences
             /// <summary>The maximum number of items to return.</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }
+            /// <summary>Return only the preferences of this project. Use it with no scope or with the `project` scope.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("projectId")]
             public string? ProjectId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("projectId")]
             public string ProjectId { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Return only the preferences of this scope</summary>
             [QueryParameter("scope")]
             public global::Soenneker.N8n.OpenApiClient.Models.ListAiPreferencesScopeParameter? Scope { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }

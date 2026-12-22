@@ -29,6 +29,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("includeArchived") is { } nullNodeIncludeArchived && nullNodeIncludeArchived.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeArchived = null;
             if (parseNode.GetChildNode("includePreferences") is null) { _explicitNullValueIncludePreferences = default!; _explicitNullProperties?.Remove("includePreferences"); }
             else if (parseNode.GetChildNode("includePreferences") is { } nullNodeIncludePreferences && nullNodeIncludePreferences.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludePreferences = null;
+            if (parseNode.GetChildNode("includeSkillAvailability") is null) { _explicitNullValueIncludeSkillAvailability = default!; _explicitNullProperties?.Remove("includeSkillAvailability"); }
+            else if (parseNode.GetChildNode("includeSkillAvailability") is { } nullNodeIncludeSkillAvailability && nullNodeIncludeSkillAvailability.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeSkillAvailability = null;
             if (parseNode.GetChildNode("includeSkills") is null) { _explicitNullValueIncludeSkills = default!; _explicitNullProperties?.Remove("includeSkills"); }
             else if (parseNode.GetChildNode("includeSkills") is { } nullNodeIncludeSkills && nullNodeIncludeSkills.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludeSkills = null;
             if (parseNode.GetChildNode("includeTags") is null) { _explicitNullValueIncludeTags = default!; _explicitNullProperties?.Remove("includeTags"); }
@@ -79,6 +81,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>Include the Preferences of selected team or personal projects. Requires projectIds. Defaults to false. Instance and user-scoped Preferences require explicit preferenceIds. Requires package format 2 support on the destination.</summary>
         public bool? IncludePreferences { get => _explicitNullValueIncludePreferences; set { _explicitNullValueIncludePreferences = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includePreferences"); else _explicitNullProperties?.Remove("includePreferences"); } }
         private bool? _explicitNullValueIncludePreferences = default!;
+        /// <summary>Preview. Only instances with the preview turned on accept this option. It writes each exported Skill with its n8n Assistant and MCP client availability, and the import sets both. The package then uses format 3. Defaults to false.</summary>
+        public bool? IncludeSkillAvailability { get => _explicitNullValueIncludeSkillAvailability; set { _explicitNullValueIncludeSkillAvailability = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeSkillAvailability"); else _explicitNullProperties?.Remove("includeSkillAvailability"); } }
+        private bool? _explicitNullValueIncludeSkillAvailability = default!;
         /// <summary>Include all Skills owned by the selected projects. Requires projectIds and Skill read access.</summary>
         public bool? IncludeSkills { get => _explicitNullValueIncludeSkills; set { _explicitNullValueIncludeSkills = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("includeSkills"); else _explicitNullProperties?.Remove("includeSkills"); } }
         private bool? _explicitNullValueIncludeSkills = default!;
@@ -156,7 +161,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "agentIds", n => { AgentIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "credentialExportPolicy", n => { CredentialExportPolicy = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ExportPackageRequestCredentialExportPolicy>(); } },
@@ -164,6 +169,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "folderIds", n => { FolderIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "includeArchived", n => { IncludeArchived = n.GetBoolValue(); } },
                 { "includePreferences", n => { IncludePreferences = n.GetBoolValue(); } },
+                { "includeSkillAvailability", n => { IncludeSkillAvailability = n.GetBoolValue(); } },
                 { "includeSkills", n => { IncludeSkills = n.GetBoolValue(); } },
                 { "includeTags", n => { IncludeTags = n.GetBoolValue(); } },
                 { "includeVariableValues", n => { IncludeVariableValues = n.GetBoolValue(); } },
@@ -187,6 +193,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("folderIds", FolderIds);
             writer.WriteBoolValue("includeArchived", IncludeArchived);
             writer.WriteBoolValue("includePreferences", IncludePreferences);
+            writer.WriteBoolValue("includeSkillAvailability", IncludeSkillAvailability);
             writer.WriteBoolValue("includeSkills", IncludeSkills);
             writer.WriteBoolValue("includeTags", IncludeTags);
             writer.WriteBoolValue("includeVariableValues", IncludeVariableValues);

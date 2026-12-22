@@ -17,6 +17,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
+            else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
             if (parseNode.GetChildNode("maxExecutions") is null) { _explicitNullValueMaxExecutions = default!; _explicitNullProperties?.Remove("maxExecutions"); }
             else if (parseNode.GetChildNode("maxExecutions") is { } nullNodeMaxExecutions && nullNodeMaxExecutions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxExecutions = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
@@ -25,6 +27,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("periodUnit") is { } nullNodePeriodUnit && nullNodePeriodUnit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PeriodUnit = null;
         }
 
+        /// <summary>An optional description of the policy, or null when the policy has none. Spaces at the start and the end are removed. A description with no other characters is stored as null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
+        private string? _explicitNullValueDescription = default!;
+#nullable restore
+#else
+        public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
+        private string _explicitNullValueDescription = default!;
+#endif
         /// <summary>Maximum executions for each project of the policy per period, or null for no limit. The projects do not share this number.</summary>
         public int? MaxExecutions { get => _explicitNullValueMaxExecutions; set { _explicitNullValueMaxExecutions = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maxExecutions"); else _explicitNullProperties?.Remove("maxExecutions"); } }
         private int? _explicitNullValueMaxExecutions = default!;
@@ -57,8 +69,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "maxExecutions", n => { MaxExecutions = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "periodUnit", n => { PeriodUnit = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.CreateExecutionLimitPolicyRequestPeriodUnit>(); } },
@@ -71,6 +84,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("description", Description);
             writer.WriteIntValue("maxExecutions", MaxExecutions);
             writer.WriteStringValue("name", Name);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.CreateExecutionLimitPolicyRequestPeriodUnit>("periodUnit", PeriodUnit);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

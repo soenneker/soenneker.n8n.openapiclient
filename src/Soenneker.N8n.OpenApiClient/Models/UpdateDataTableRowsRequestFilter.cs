@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
     /// <summary>
-    /// Filter conditions to match rows for update.
+    /// Filter conditions that select the rows to update
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpdateDataTableRowsRequestFilter : IAdditionalDataHolder, IParsable

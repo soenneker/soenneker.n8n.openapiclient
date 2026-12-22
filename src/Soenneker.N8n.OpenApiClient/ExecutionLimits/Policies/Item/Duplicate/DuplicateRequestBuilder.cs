@@ -34,7 +34,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.Item.Duplicate
         {
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Creates a policy with the period and maximum of this policy and a new name. The copy has no projects.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Creates a policy with the description, the period, and the maximum of this policy and a new name. The copy has no projects and no scopes, so `projectCount` is 0 and `scopes` is empty.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated"/></returns>
         /// <param name="body">The request body</param>
@@ -61,7 +61,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Policies.Item.Duplicate
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.ExecutionLimitPolicyDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Creates a policy with the period and maximum of this policy and a new name. The copy has no projects.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Creates a policy with the description, the period, and the maximum of this policy and a new name. The copy has no projects and no scopes, so `projectCount` is 0 and `scopes` is empty.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

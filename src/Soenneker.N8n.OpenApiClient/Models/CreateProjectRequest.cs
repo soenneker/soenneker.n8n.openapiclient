@@ -29,7 +29,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
         }
 
-        /// <summary>The customTelemetryTags property</summary>
+        /// <summary>Custom attributes for the OpenTelemetry spans of the executions in this project. Each key must be unique and not empty. Example: `[{&quot;key&quot;: &quot;team&quot;, &quot;value&quot;: &quot;marketing&quot;}]`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.N8n.OpenApiClient.Models.CreateProjectRequestCustomTelemetryTagsItem>? CustomTelemetryTags { get => _explicitNullValueCustomTelemetryTags; set { _explicitNullValueCustomTelemetryTags = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customTelemetryTags"); else _explicitNullProperties?.Remove("customTelemetryTags"); } }
@@ -49,7 +49,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>The icon property</summary>
+        /// <summary>The icon of the project. For an emoji, use `{&quot;type&quot;: &quot;emoji&quot;, &quot;value&quot;: &quot;🚀&quot;}`. For an icon, use `{&quot;type&quot;: &quot;icon&quot;, &quot;value&quot;: &quot;layers&quot;}`. An icon can also have a `color`, for example `--node--icon--color--blue`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.N8n.OpenApiClient.Models.CreateProjectRequestIcon? Icon { get => _explicitNullValueIcon; set { _explicitNullValueIcon = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("icon"); else _explicitNullProperties?.Remove("icon"); } }

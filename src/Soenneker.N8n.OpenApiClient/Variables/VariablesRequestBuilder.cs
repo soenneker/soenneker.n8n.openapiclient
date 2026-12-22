@@ -19,15 +19,15 @@ namespace Soenneker.N8n.OpenApiClient.Variables
     public partial class VariablesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.N8n.OpenApiClient.variables.item collection</summary>
-        /// <param name="position">The ID of the variable.</param>
-        /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Variables.Item.VariablesItemRequestBuilder"/></returns>
-        public global::Soenneker.N8n.OpenApiClient.Variables.Item.VariablesItemRequestBuilder this[string position]
+        /// <param name="position">The ID of the variable</param>
+        /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Variables.Item.WithVariableItemRequestBuilder"/></returns>
+        public global::Soenneker.N8n.OpenApiClient.Variables.Item.WithVariableItemRequestBuilder this[string position]
         {
             get
             {
                 var urlTplParams = new Dictionary<string, object>(PathParameters);
-                urlTplParams.Add("id", position);
-                return new global::Soenneker.N8n.OpenApiClient.Variables.Item.VariablesItemRequestBuilder(urlTplParams, RequestAdapter);
+                urlTplParams.Add("variableId", position);
+                return new global::Soenneker.N8n.OpenApiClient.Variables.Item.WithVariableItemRequestBuilder(urlTplParams, RequestAdapter);
             }
         }
         /// <summary>
@@ -166,23 +166,19 @@ namespace Soenneker.N8n.OpenApiClient.Variables
             /// <summary>The maximum number of items to return.</summary>
             [QueryParameter("limit")]
             public double? Limit { get; set; }
+            /// <summary>Return only the variables of this project. Use `null` to return only global variables.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            #pragma warning disable CS1591
             [QueryParameter("projectId")]
             public string? ProjectId { get; set; }
-            #pragma warning restore CS1591
 #nullable restore
 #else
-            #pragma warning disable CS1591
             [QueryParameter("projectId")]
             public string ProjectId { get; set; }
-            #pragma warning restore CS1591
 #endif
-            #pragma warning disable CS1591
+            /// <summary>Use `empty` to return only the variables that have no value</summary>
             [QueryParameter("state")]
             public global::Soenneker.N8n.OpenApiClient.Models.EmptyState? State { get; set; }
-            #pragma warning restore CS1591
         }
     }
 }

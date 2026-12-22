@@ -64,7 +64,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the limit that applies to a project. A team project has `source` `policy` (a named policy, with its ID and name), `project` (its own limits), or `none`. A personal project uses the `personalProjects` scope policy: `policy` when that scope has one, otherwise `none`. Returns 404 for an unknown project.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the limit that applies to a project. A team project has `source` `policy` (a named policy), `project` (its own limits), or `none`. `policy` holds the `id`, `name`, `periodUnit`, and `maxExecutions` of the limit. When `source` is `project`, `policy.id` and `policy.name` are `null`. When `source` is `none`, `policy` is `null`. A personal project uses the `personalProjects` scope policy: `source` is `policy` when that scope has one, otherwise `none`. Returns 404 for an unknown project.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGenerated"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -89,7 +89,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Item
             return await RequestAdapter.SendAsync<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGenerated>(requestInfo, global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGenerated.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Sets where the limit of a team project comes from. `source: project` sets limits for this project only. `source: policy` gives the project a named policy. Either one replaces what the project had, and the last write wins. Limits set with `source: project` cannot be above the instance limit when the project period fits in the instance period. A `GET` response is not a valid `PUT` body. A personal project is rejected with 400.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Sets where the limit of a team project comes from. `source: project` sets limits for this project only. `source: policy` gives the project a named policy. Either one replaces what the project had, and the last write wins. Returns the limit of the project in the same shape as `GET`. Limits set with `source: project` cannot be above the instance limit when the project period fits in the instance period. A `GET` response is not a valid `PUT` body. A personal project is rejected with 400.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGenerated"/></returns>
         /// <param name="body">The request body</param>
@@ -135,7 +135,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Item
             return requestInfo;
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Returns the limit that applies to a project. A team project has `source` `policy` (a named policy, with its ID and name), `project` (its own limits), or `none`. A personal project uses the `personalProjects` scope policy: `policy` when that scope has one, otherwise `none`. Returns 404 for an unknown project.Requires the `executionLimit:read` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Returns the limit that applies to a project. A team project has `source` `policy` (a named policy), `project` (its own limits), or `none`. `policy` holds the `id`, `name`, `periodUnit`, and `maxExecutions` of the limit. When `source` is `project`, `policy.id` and `policy.name` are `null`. When `source` is `none`, `policy` is `null`. A personal project uses the `personalProjects` scope policy: `source` is `policy` when that scope has one, otherwise `none`. Returns 404 for an unknown project.Requires the `executionLimit:read` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -154,7 +154,7 @@ namespace Soenneker.N8n.OpenApiClient.ExecutionLimits.Projects.Item
             return requestInfo;
         }
         /// <summary>
-        /// **Preview** — breaking changes may still occur without major version bump.Sets where the limit of a team project comes from. `source: project` sets limits for this project only. `source: policy` gives the project a named policy. Either one replaces what the project had, and the last write wins. Limits set with `source: project` cannot be above the instance limit when the project period fits in the instance period. A `GET` response is not a valid `PUT` body. A personal project is rejected with 400.Requires the `executionLimit:update` API key scope.
+        /// **Preview** — breaking changes may still occur without major version bump.Sets where the limit of a team project comes from. `source: project` sets limits for this project only. `source: policy` gives the project a named policy. Either one replaces what the project had, and the last write wins. Returns the limit of the project in the same shape as `GET`. Limits set with `source: project` cannot be above the instance limit when the project period fits in the instance period. A `GET` response is not a valid `PUT` body. A personal project is rejected with 400.Requires the `executionLimit:update` API key scope.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

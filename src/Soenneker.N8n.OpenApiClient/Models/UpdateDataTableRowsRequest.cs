@@ -39,10 +39,10 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.UpdateDataTableRowsRequestData Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.UpdateDataTableRowsRequestData _explicitNullValueData = default!;
 #endif
-        /// <summary>Set to true to preview the change without saving it.</summary>
+        /// <summary>Whether to preview the change without saving it</summary>
         public bool? DryRun { get => _explicitNullValueDryRun; set { _explicitNullValueDryRun = value; AdditionalData?.Remove("dryRun"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dryRun"); else _explicitNullProperties?.Remove("dryRun"); } }
         private bool? _explicitNullValueDryRun = default!;
-        /// <summary>Filter conditions to match rows for update.</summary>
+        /// <summary>Filter conditions that select the rows to update</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.N8n.OpenApiClient.Models.UpdateDataTableRowsRequestFilter? Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
@@ -52,7 +52,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public global::Soenneker.N8n.OpenApiClient.Models.UpdateDataTableRowsRequestFilter Filter { get => _explicitNullValueFilter; set { _explicitNullValueFilter = value; AdditionalData?.Remove("filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("filter"); else _explicitNullProperties?.Remove("filter"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.UpdateDataTableRowsRequestFilter _explicitNullValueFilter = default!;
 #endif
-        /// <summary>Set to true to return the updated row(s). Set to false to return true on success.</summary>
+        /// <summary>Whether to return the updated rows. When this is off, the operation returns true on success.</summary>
         public bool? ReturnData { get => _explicitNullValueReturnData; set { _explicitNullValueReturnData = value; AdditionalData?.Remove("returnData"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("returnData"); else _explicitNullProperties?.Remove("returnData"); } }
         private bool? _explicitNullValueReturnData = default!;
         /// <summary>

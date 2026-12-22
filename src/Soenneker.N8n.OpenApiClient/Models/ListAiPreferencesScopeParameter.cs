@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.N8n.OpenApiClient.Models
 {
+    /// <summary>Return only the preferences of this scope</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum ListAiPreferencesScopeParameter
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "user")]
         #pragma warning disable CS1591

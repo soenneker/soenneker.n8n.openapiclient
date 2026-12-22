@@ -23,7 +23,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The ID of the project to transfer the credential to.</summary>
+        /// <summary>The ID of the project to transfer the credential to</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DestinationProjectId { get => _explicitNullValueDestinationProjectId; set { _explicitNullValueDestinationProjectId = value; AdditionalData?.Remove("destinationProjectId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("destinationProjectId"); else _explicitNullProperties?.Remove("destinationProjectId"); } }

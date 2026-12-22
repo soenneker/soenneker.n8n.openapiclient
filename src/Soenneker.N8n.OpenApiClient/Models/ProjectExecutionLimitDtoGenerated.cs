@@ -17,45 +17,23 @@ namespace Soenneker.N8n.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("maxExecutions") is null) { _explicitNullValueMaxExecutions = default!; _explicitNullProperties?.Remove("maxExecutions"); }
-            else if (parseNode.GetChildNode("maxExecutions") is { } nullNodeMaxExecutions && nullNodeMaxExecutions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MaxExecutions = null;
-            if (parseNode.GetChildNode("periodUnit") is null) { _explicitNullValuePeriodUnit = default!; _explicitNullProperties?.Remove("periodUnit"); }
-            else if (parseNode.GetChildNode("periodUnit") is { } nullNodePeriodUnit && nullNodePeriodUnit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PeriodUnit = null;
-            if (parseNode.GetChildNode("policyId") is null) { _explicitNullValuePolicyId = default!; _explicitNullProperties?.Remove("policyId"); }
-            else if (parseNode.GetChildNode("policyId") is { } nullNodePolicyId && nullNodePolicyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PolicyId = null;
-            if (parseNode.GetChildNode("policyName") is null) { _explicitNullValuePolicyName = default!; _explicitNullProperties?.Remove("policyName"); }
-            else if (parseNode.GetChildNode("policyName") is { } nullNodePolicyName && nullNodePolicyName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PolicyName = null;
+            if (parseNode.GetChildNode("policy") is null) { _explicitNullValuePolicy = default!; _explicitNullProperties?.Remove("policy"); }
+            else if (parseNode.GetChildNode("policy") is { } nullNodePolicy && nullNodePolicy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Policy = null;
             if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
             else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Maximum executions of the project per period, or null for no limit.</summary>
-        public int? MaxExecutions { get => _explicitNullValueMaxExecutions; set { _explicitNullValueMaxExecutions = value; AdditionalData?.Remove("maxExecutions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maxExecutions"); else _explicitNullProperties?.Remove("maxExecutions"); } }
-        private int? _explicitNullValueMaxExecutions = default!;
-        /// <summary>The period over which the project counts its executions. Null when `source` is `none`.</summary>
+        /// <summary>The limit of the project. Null when `source` is `none`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit? PeriodUnit { get => _explicitNullValuePeriodUnit; set { _explicitNullValuePeriodUnit = value; AdditionalData?.Remove("periodUnit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("periodUnit"); else _explicitNullProperties?.Remove("periodUnit"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit? _explicitNullValuePeriodUnit = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPolicy? Policy { get => _explicitNullValuePolicy; set { _explicitNullValuePolicy = value; AdditionalData?.Remove("policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policy"); else _explicitNullProperties?.Remove("policy"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPolicy? _explicitNullValuePolicy = default!;
 #nullable restore
 #else
-        public global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit PeriodUnit { get => _explicitNullValuePeriodUnit; set { _explicitNullValuePeriodUnit = value; AdditionalData?.Remove("periodUnit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("periodUnit"); else _explicitNullProperties?.Remove("periodUnit"); } }
-        private global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit _explicitNullValuePeriodUnit = default!;
-#endif
-        /// <summary>The ID of the named policy when `source` is `policy`, else null.</summary>
-        public Guid? PolicyId { get => _explicitNullValuePolicyId; set { _explicitNullValuePolicyId = value; AdditionalData?.Remove("policyId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyId"); else _explicitNullProperties?.Remove("policyId"); } }
-        private Guid? _explicitNullValuePolicyId = default!;
-        /// <summary>The name of the named policy when `source` is `policy`, else null.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? PolicyName { get => _explicitNullValuePolicyName; set { _explicitNullValuePolicyName = value; AdditionalData?.Remove("policyName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyName"); else _explicitNullProperties?.Remove("policyName"); } }
-        private string? _explicitNullValuePolicyName = default!;
-#nullable restore
-#else
-        public string PolicyName { get => _explicitNullValuePolicyName; set { _explicitNullValuePolicyName = value; AdditionalData?.Remove("policyName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policyName"); else _explicitNullProperties?.Remove("policyName"); } }
-        private string _explicitNullValuePolicyName = default!;
+        public global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPolicy Policy { get => _explicitNullValuePolicy; set { _explicitNullValuePolicy = value; AdditionalData?.Remove("policy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("policy"); else _explicitNullProperties?.Remove("policy"); } }
+        private global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPolicy _explicitNullValuePolicy = default!;
 #endif
         /// <summary>Where the limit of the project comes from: `none` (no limit), `project` (the limits of this project only) or `policy` (a named policy).</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedSource? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; AdditionalData?.Remove("source"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
@@ -83,12 +61,9 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>
             {
-                { "maxExecutions", n => { MaxExecutions = n.GetIntValue(); } },
-                { "periodUnit", n => { PeriodUnit = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit>(global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit.CreateFromDiscriminatorValue); } },
-                { "policyId", n => { PolicyId = n.GetGuidValue(); } },
-                { "policyName", n => { PolicyName = n.GetStringValue(); } },
+                { "policy", n => { Policy = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPolicy>(global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPolicy.CreateFromDiscriminatorValue); } },
                 { "source", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedSource>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSource = default; _explicitNullProperties?.Remove("source"); AdditionalData["source"] = unknown; } else { Source = parsed; AdditionalData.Remove("source"); } } },
             };
         }
@@ -99,10 +74,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("maxExecutions", MaxExecutions);
-            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPeriodUnit>("periodUnit", PeriodUnit);
-            writer.WriteGuidValue("policyId", PolicyId);
-            writer.WriteStringValue("policyName", PolicyName);
+            writer.WriteObjectValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedPolicy>("policy", Policy);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.ProjectExecutionLimitDtoGeneratedSource>("source", Source);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
