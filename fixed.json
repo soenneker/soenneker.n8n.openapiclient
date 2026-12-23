@@ -12,7 +12,7 @@
       "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
     },
     "version": "1.1.1",
-    "x-n8n-version": "3.8.0"
+    "x-n8n-version": "3.8.1"
   },
   "servers": [
     {
@@ -34249,6 +34249,10 @@
           "owner": {
             "$ref": "#/components/schemas/GetSourceControlStatus200ResponseDataItemOwner"
           },
+          "transferTo": {
+            "type": "string",
+            "nullable": true
+          },
           "publishingError": {
             "type": "string"
           },
@@ -34341,6 +34345,10 @@
           "owner": {
             "$ref": "#/components/schemas/PushSourceControl200ResponseDataItemOwner"
           },
+          "transferTo": {
+            "type": "string",
+            "nullable": true
+          },
           "publishingError": {
             "type": "string"
           },
@@ -34416,6 +34424,10 @@
           },
           "owner": {
             "$ref": "#/components/schemas/PushSourceControl409ResponseConflictsItemOwner"
+          },
+          "transferTo": {
+            "type": "string",
+            "nullable": true
           },
           "publishingError": {
             "type": "string"
@@ -37529,6 +37541,10 @@
           "owner": {
             "$ref": "#/components/schemas/PullSourceControl200ResponseSchemaItemOwner"
           },
+          "transferTo": {
+            "type": "string",
+            "nullable": true
+          },
           "publishingError": {
             "type": "string"
           },
@@ -37604,6 +37620,10 @@
           },
           "owner": {
             "$ref": "#/components/schemas/PullSourceControl409ResponseSchemaItemOwner"
+          },
+          "transferTo": {
+            "type": "string",
+            "nullable": true
           },
           "publishingError": {
             "type": "string"
@@ -66403,6 +66423,10 @@
         "owner": {
           "$ref": "#/components/schemas/PullSourceControl200ResponseItemOwner"
         },
+        "transferTo": {
+          "type": "string",
+          "nullable": true
+        },
         "publishingError": {
           "type": "string"
         },
@@ -66478,6 +66502,10 @@
         },
         "owner": {
           "$ref": "#/components/schemas/PullSourceControl409ResponseItemOwner"
+        },
+        "transferTo": {
+          "type": "string",
+          "nullable": true
         },
         "publishingError": {
           "type": "string"

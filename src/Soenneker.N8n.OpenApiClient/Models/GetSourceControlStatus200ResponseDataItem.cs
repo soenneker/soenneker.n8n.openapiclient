@@ -49,6 +49,8 @@ namespace Soenneker.N8n.OpenApiClient.Models
             else if (parseNode.GetChildNode("remoteFolderPath") is { } nullNodeRemoteFolderPath && nullNodeRemoteFolderPath.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RemoteFolderPath = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("transferTo") is null) { _explicitNullValueTransferTo = default!; _explicitNullProperties?.Remove("transferTo"); }
+            else if (parseNode.GetChildNode("transferTo") is { } nullNodeTransferTo && nullNodeTransferTo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TransferTo = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
             if (parseNode.GetChildNode("updatedAt") is null) { _explicitNullValueUpdatedAt = default!; _explicitNullProperties?.Remove("updatedAt"); }
@@ -175,6 +177,16 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <summary>The status property</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemStatus? _explicitNullValueStatus = default!;
+        /// <summary>The transferTo property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TransferTo { get => _explicitNullValueTransferTo; set { _explicitNullValueTransferTo = value; AdditionalData?.Remove("transferTo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transferTo"); else _explicitNullProperties?.Remove("transferTo"); } }
+        private string? _explicitNullValueTransferTo = default!;
+#nullable restore
+#else
+        public string TransferTo { get => _explicitNullValueTransferTo; set { _explicitNullValueTransferTo = value; AdditionalData?.Remove("transferTo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transferTo"); else _explicitNullProperties?.Remove("transferTo"); } }
+        private string _explicitNullValueTransferTo = default!;
+#endif
         /// <summary>The type property</summary>
         public global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemType? _explicitNullValueType = default!;
@@ -211,7 +223,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "conflict", n => { Conflict = n.GetBoolValue(); } },
                 { "contentImportPolicy", n => { ContentImportPolicy = n.GetObjectValue<global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemContentImportPolicy>(global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemContentImportPolicy.CreateFromDiscriminatorValue); } },
@@ -229,6 +241,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
                 { "pushed", n => { Pushed = n.GetBoolValue(); } },
                 { "remoteFolderPath", n => { RemoteFolderPath = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
+                { "transferTo", n => { TransferTo = n.GetStringValue(); } },
                 { "type", n => { var parsed = n.GetEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueType = default; _explicitNullProperties?.Remove("type"); AdditionalData["type"] = unknown; } else { Type = parsed; AdditionalData.Remove("type"); } } },
                 { "updatedAt", n => { UpdatedAt = n.GetStringValue(); } },
             };
@@ -256,6 +269,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
             writer.WriteBoolValue("pushed", Pushed);
             writer.WriteCollectionOfPrimitiveValues<string>("remoteFolderPath", RemoteFolderPath);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemStatus>("status", Status);
+            writer.WriteStringValue("transferTo", TransferTo);
             writer.WriteEnumValue<global::Soenneker.N8n.OpenApiClient.Models.GetSourceControlStatus200ResponseDataItemType>("type", Type);
             writer.WriteStringValue("updatedAt", UpdatedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
