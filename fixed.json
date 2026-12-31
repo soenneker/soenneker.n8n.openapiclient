@@ -12,7 +12,7 @@
       "url": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
     },
     "version": "1.1.1",
-    "x-n8n-version": "3.8.4"
+    "x-n8n-version": "3.8.5"
   },
   "servers": [
     {
@@ -25035,7 +25035,7 @@
           },
           "nextCursor": {
             "type": "string",
-            "description": "Paginate through executions by setting the cursor parameter to a nextCursor attribute returned by a previous request. Default value fetches the first \u0022page\u0022 of the collection.",
+            "description": "Paginate through executions by setting the cursor parameter to a nextCursor attribute returned by a previous request. Default value fetches the first \u0022page\u0022 of the collection. A page can be empty and still have a nextCursor. Continue until nextCursor is null.",
             "nullable": true,
             "example": "eyJsYXN0SWQiOiIxMDAwIiwibGltaXQiOjEwMH0="
           }

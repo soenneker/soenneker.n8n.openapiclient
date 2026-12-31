@@ -35,7 +35,7 @@ namespace Soenneker.N8n.OpenApiClient.Models
         public List<global::Soenneker.N8n.OpenApiClient.Models.GetExecutions200ResponseDataItem> Data { get => _explicitNullValueData; set { _explicitNullValueData = value; AdditionalData?.Remove("data"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("data"); else _explicitNullProperties?.Remove("data"); } }
         private List<global::Soenneker.N8n.OpenApiClient.Models.GetExecutions200ResponseDataItem> _explicitNullValueData = default!;
 #endif
-        /// <summary>Paginate through executions by setting the cursor parameter to a nextCursor attribute returned by a previous request. Default value fetches the first &quot;page&quot; of the collection.</summary>
+        /// <summary>Paginate through executions by setting the cursor parameter to a nextCursor attribute returned by a previous request. Default value fetches the first &quot;page&quot; of the collection. A page can be empty and still have a nextCursor. Continue until nextCursor is null.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NextCursor { get => _explicitNullValueNextCursor; set { _explicitNullValueNextCursor = value; AdditionalData?.Remove("nextCursor"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nextCursor"); else _explicitNullProperties?.Remove("nextCursor"); } }
